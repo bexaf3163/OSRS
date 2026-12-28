@@ -11213,7 +11213,7 @@
       {"t": "Climb down the ladder of the Grand Tree to go to Glough.", "s": "Climb down the ladder of the Grand Tree to go to Glough.", "at": [2466, 3495, 2], "hl": {"obj": [56232]}, "k": "climbGrandTreeF2ToF1"},
       {"t": "Climb down the ladder of the Grand Tree to go to Glough.", "s": "Climb down the ladder of the Grand Tree to go to Glough.", "at": [2466, 3495, 1], "hl": {"obj": [56233]}, "k": "climbGrandTreeF1ToF0"},
       {"t": "Climb the ladder to Glough's house, south-east of the Grand Tree.", "s": "Climb the ladder to Glough's house, south-east of the Grand Tree.", "at": [2476, 3463, 0], "hl": {"obj": [16683]}, "k": "returnToGlough"},
-      {"t": "Search the cupboard in Glough's house for his journal.", "s": "Search the cupboard in Glough's house for his journal.", "hl": {"obj": [2434]}, "k": "findGloughJournal"}
+      {"t": "Search the cupboard in Glough's house for his journal.", "s": "Search the cupboard in Glough's house for his journal.", "at": [2476, 3465, 1], "hl": {"obj": [2434]}, "k": "findGloughJournal"}
      ],
      "items": []
     },
@@ -11432,27 +11432,8 @@
         ]
        }
       },
-      {
-       "t": "Climb the tree to the watchtower in Glough's house.",
-       "s": "Climb the tree to the watchtower",
-       "k": "climbUpToWatchtower",
-       "hl": {
-        "obj": [
-         2447
-        ]
-       }
-      },
-      {
-       "t": "Go down the trap door. Be prepared for the fight against a Black Demon (level 172).",
-       "s": "Go down the trapdoor; prepare for the Black demon (level 172)",
-       "hl": {
-        "obj": [
-         26243
-        ]
-       },
-       "pre": [{"item": "Lobster", "id": 379, "n": 10, "alt": ["Trout", "Salmon", "Tuna", "Swordfish", "Monkfish", "Shark"], "t": "The Black demon (level 172) hits hard; fight it from range and eat before you are low"}],
-       "k": "climbDownTrapDoor"
-      },
+      {"t": "Climb the tree to the watchtower in Glough's house.", "s": "Climb the tree to the watchtower", "k": "climbUpToWatchtower", "at": [2484, 3464, 1], "hl": {"obj": [2447]}},
+      {"t": "Go down the trap door. Be prepared for the fight against a Black Demon (level 172).", "s": "Go down the trapdoor; prepare for the Black demon (level 172)", "at": [2487, 3464, 2], "hl": {"obj": [26243]}, "pre": [{"item": "Lobster", "id": 379, "n": 10, "alt": ["Trout", "Salmon", "Tuna", "Swordfish", "Monkfish", "Shark"], "t": "The Black demon (level 172) hits hard; fight it from range and eat before you are low"}], "k": "climbDownTrapDoor"},
       {
        "t": "Kill the black Demon. You can safespot from where Glough stands.",
        "s": "Kill the Black demon: stand north of the stairs, attack from range",
@@ -11492,16 +11473,7 @@
         ]
        }
       },
-      {
-       "t": "Climb the tree to the watchtower in Glough's house.",
-       "s": "Climb the tree to the watchtower",
-       "k": "climbUpToWatchtower",
-       "hl": {
-        "obj": [
-         2447
-        ]
-       }
-      },
+      {"t": "Climb the tree to the watchtower in Glough's house.", "s": "Climb the tree to the watchtower", "k": "climbUpToWatchtower", "at": [2484, 3464, 1], "hl": {"obj": [2447]}},
       {
        "t": "Talk to King Narnode deeper in the cave.",
        "s": "Talk to King Narnode in the cave",
@@ -11545,26 +11517,8 @@
         ]
        }
       },
-      {
-       "t": "Climb the tree to the watchtower in Glough's house.",
-       "s": "Climb the tree to the watchtower",
-       "k": "climbUpToWatchtower",
-       "hl": {
-        "obj": [
-         2447
-        ]
-       }
-      },
-      {
-       "t": "Go down the trapdoor again.",
-       "s": "Go down the trapdoor again",
-       "k": "climbDownTrapDoorAfterFight",
-       "hl": {
-        "obj": [
-         26243
-        ]
-       }
-      },
+      {"t": "Climb the tree to the watchtower in Glough's house.", "s": "Climb the tree to the watchtower", "k": "climbUpToWatchtower", "at": [2484, 3464, 1], "hl": {"obj": [2447]}},
+      {"t": "Go down the trapdoor again.", "s": "Go down the trapdoor again", "k": "climbDownTrapDoorAfterFight", "at": [2487, 3464, 2], "hl": {"obj": [26243]}},
       {
        "t": "Search the roots under the Grand Tree until you find the Daconia stone. If you lose the rock, it will be in the same root again.",
        "s": "Search the roots under the Grand Tree for the last daconia rock",
@@ -16426,16 +16380,7 @@
         ]
        }
       },
-      {
-       "t": "Search only the marked chests in the dungeon. Unmarked chests contain monsters and may poison you.",
-       "s": "Search only the marked chests; unmarked ones hold monsters or poison",
-       "k": "searchChests",
-       "hl": {
-        "obj": [
-         25385
-        ]
-       }
-      },
+      {"t": "Search only the marked chests in the dungeon. Unmarked chests contain monsters and may poison you.", "s": "Search only the marked chests; unmarked ones hold monsters or poison", "k": "searchChests", "at": [2364, 9355, 0], "hl": {"obj": [25385]}},
       {
        "t": "Either kill or trap the guard on the marked tile to the north, then search the goblin stove.",
        "s": "Kill or trap the guard to the north, then search the goblin stove",
@@ -18276,16 +18221,7 @@
         ]
        }
       },
-      {
-       "t": "Go upstairs and talk to Merlin.",
-       "s": "Go upstairs and talk to Merlin.",
-       "k": "openMerlinDoor",
-       "hl": {
-        "obj": [
-         24
-        ]
-       }
-      },
+      {"t": "Go upstairs and talk to Merlin.", "s": "Go upstairs and talk to Merlin.", "k": "openMerlinDoor", "at": [2764, 3503, 1], "hl": {"obj": [24]}},
       {
        "t": "Go upstairs and talk to Merlin.",
        "s": "Go upstairs and talk to Merlin.",
@@ -18366,16 +18302,7 @@
         0
        ]
       },
-      {
-       "t": "Enter Draynor Manor.",
-       "s": "Enter Draynor Manor.",
-       "k": "enterDraynorManor",
-       "hl": {
-        "obj": [
-         135
-        ]
-       }
-      },
+      {"t": "Enter Draynor Manor.", "s": "Enter Draynor Manor.", "k": "enterDraynorManor", "at": [3109, 3353, 0], "hl": {"obj": [135]}},
       {
        "t": "Go up the stairs in Draynor Manor.",
        "s": "Go up the stairs in Draynor Manor.",
@@ -18406,16 +18333,7 @@
         ]
        }
       },
-      {
-       "t": "Open the door to the Magic Whistles.",
-       "s": "Open the door to the Magic Whistles.",
-       "k": "openWhistleDoor",
-       "hl": {
-        "obj": [
-         22
-        ]
-       }
-      },
+      {"t": "Open the door to the Magic Whistles.", "s": "Open the door to the Magic Whistles.", "k": "openWhistleDoor", "at": [3106, 3361, 2], "hl": {"obj": [22]}},
       {
        "t": "Pickup 2 Magic Whistles.",
        "s": "Pickup 2 Magic Whistles.",
@@ -18556,16 +18474,7 @@
         0
        ]
       },
-      {
-       "t": "Enter Draynor Manor.",
-       "s": "Enter Draynor Manor.",
-       "k": "enterDraynorManor",
-       "hl": {
-        "obj": [
-         135
-        ]
-       }
-      },
+      {"t": "Enter Draynor Manor.", "s": "Enter Draynor Manor.", "k": "enterDraynorManor", "at": [3109, 3353, 0], "hl": {"obj": [135]}},
       {
        "t": "Go up the stairs in Draynor Manor.",
        "s": "Go up the stairs in Draynor Manor.",
@@ -18596,16 +18505,7 @@
         ]
        }
       },
-      {
-       "t": "Open the door to the Magic Whistles.",
-       "s": "Open the door to the Magic Whistles.",
-       "k": "openWhistleDoor",
-       "hl": {
-        "obj": [
-         22
-        ]
-       }
-      },
+      {"t": "Open the door to the Magic Whistles.", "s": "Open the door to the Magic Whistles.", "k": "openWhistleDoor", "at": [3106, 3361, 2], "hl": {"obj": [22]}},
       {
        "t": "Pickup 2 Magic Whistles.",
        "s": "Pickup 2 Magic Whistles.",
@@ -18796,16 +18696,7 @@
         ]
        }
       },
-      {
-       "t": "Climb the ladder on the 1st floor.",
-       "s": "Climb the ladder on the 1st floor.",
-       "k": "goUpNewCastleLadder",
-       "hl": {
-        "obj": [
-         16683
-        ]
-       }
-      },
+      {"t": "Climb the ladder on the 1st floor.", "s": "Climb the ladder on the 1st floor.", "k": "goUpNewCastleLadder", "at": [2651, 4684, 1], "hl": {"obj": [16683]}},
       {
        "t": "Pick up the Holy Grail.",
        "s": "Pick up the Holy Grail.",
@@ -43677,16 +43568,7 @@
         ]
        }
       },
-      {
-       "t": "Try picking up the canopic jars in the north west room until a level 75-81 enemy spawns. Kill them. You can safespot them on the central table.",
-       "s": "Pick up a canopic jar in the north-west room; kill the spawn (75-81)",
-       "k": "pickUpAnyJar",
-       "hl": {
-        "obj": [
-         6634
-        ]
-       }
-      },
+      {"t": "Try picking up the canopic jars in the north west room until a level 75-81 enemy spawns. Kill them. You can safespot them on the central table.", "s": "Pick up a canopic jar in the north-west room; kill the spawn (75-81)", "k": "pickUpAnyJar", "at": [3286, 9194, 0], "hl": {"obj": [6634]}},
       {
        "t": "Attempt to pick up the Crondis Canopic Jar, and kill Apparition (level 75) when they appear. They will attack with magic.",
        "s": "Take the Crondis jar; kill the Apparition (level 75, magic)",
@@ -43717,16 +43599,7 @@
         ]
        }
       },
-      {
-       "t": "Try picking up the canopic jars in the north west room again.",
-       "s": "Try picking up the canopic jars in the north west room again.",
-       "k": "pickUpAnyJarAgain",
-       "hl": {
-        "obj": [
-         6634
-        ]
-       }
-      },
+      {"t": "Try picking up the canopic jars in the north west room again.", "s": "Try picking up the canopic jars in the north west room again.", "k": "pickUpAnyJarAgain", "at": [3286, 9194, 0], "hl": {"obj": [6634]}},
       {
        "t": "Pick up the Crondis Canopic Jar.",
        "s": "Pick up the Crondis Canopic Jar.",
@@ -43822,16 +43695,7 @@
         ]
        }
       },
-      {
-       "t": "Try picking up the canopic jars in the north west room until a level 75-81 enemy spawns. Kill them. You can safespot them on the central table.",
-       "s": "Pick up a canopic jar in the north-west room; kill the spawn (75-81)",
-       "k": "pickUpAnyJar",
-       "hl": {
-        "obj": [
-         6634
-        ]
-       }
-      },
+      {"t": "Try picking up the canopic jars in the north west room until a level 75-81 enemy spawns. Kill them. You can safespot them on the central table.", "s": "Pick up a canopic jar in the north-west room; kill the spawn (75-81)", "k": "pickUpAnyJar", "at": [3286, 9194, 0], "hl": {"obj": [6634]}},
       {
        "t": "Attempt to pick up the Crondis Canopic Jar, and kill Apparition (level 75) when they appear. They will attack with magic.",
        "s": "Take the Crondis jar; kill the Apparition (level 75, magic)",
@@ -43862,16 +43726,7 @@
         ]
        }
       },
-      {
-       "t": "Try picking up the canopic jars in the north west room again.",
-       "s": "Try picking up the canopic jars in the north west room again.",
-       "k": "pickUpAnyJarAgain",
-       "hl": {
-        "obj": [
-         6634
-        ]
-       }
-      },
+      {"t": "Try picking up the canopic jars in the north west room again.", "s": "Try picking up the canopic jars in the north west room again.", "k": "pickUpAnyJarAgain", "at": [3286, 9194, 0], "hl": {"obj": [6634]}},
       {
        "t": "Pick up the Crondis Canopic Jar.",
        "s": "Pick up the Crondis Canopic Jar.",
@@ -43967,16 +43822,7 @@
         ]
        }
       },
-      {
-       "t": "Try picking up the canopic jars in the north west room until a level 75-81 enemy spawns. Kill them. You can safespot them on the central table.",
-       "s": "Pick up a canopic jar in the north-west room; kill the spawn (75-81)",
-       "k": "pickUpAnyJar",
-       "hl": {
-        "obj": [
-         6634
-        ]
-       }
-      },
+      {"t": "Try picking up the canopic jars in the north west room until a level 75-81 enemy spawns. Kill them. You can safespot them on the central table.", "s": "Pick up a canopic jar in the north-west room; kill the spawn (75-81)", "k": "pickUpAnyJar", "at": [3286, 9194, 0], "hl": {"obj": [6634]}},
       {
        "t": "Attempt to pick up the Crondis Canopic Jar, and kill Apparition (level 75) when they appear. They will attack with magic.",
        "s": "Take the Crondis jar; kill the Apparition (level 75, magic)",
@@ -44007,16 +43853,7 @@
         ]
        }
       },
-      {
-       "t": "Try picking up the canopic jars in the north west room again.",
-       "s": "Try picking up the canopic jars in the north west room again.",
-       "k": "pickUpAnyJarAgain",
-       "hl": {
-        "obj": [
-         6634
-        ]
-       }
-      },
+      {"t": "Try picking up the canopic jars in the north west room again.", "s": "Try picking up the canopic jars in the north west room again.", "k": "pickUpAnyJarAgain", "at": [3286, 9194, 0], "hl": {"obj": [6634]}},
       {
        "t": "Pick up the Crondis Canopic Jar.",
        "s": "Pick up the Crondis Canopic Jar.",
@@ -44112,16 +43949,7 @@
         ]
        }
       },
-      {
-       "t": "Try picking up the canopic jars in the north west room until a level 75-81 enemy spawns. Kill them. You can safespot them on the central table.",
-       "s": "Pick up a canopic jar in the north-west room; kill the spawn (75-81)",
-       "k": "pickUpAnyJar",
-       "hl": {
-        "obj": [
-         6634
-        ]
-       }
-      },
+      {"t": "Try picking up the canopic jars in the north west room until a level 75-81 enemy spawns. Kill them. You can safespot them on the central table.", "s": "Pick up a canopic jar in the north-west room; kill the spawn (75-81)", "k": "pickUpAnyJar", "at": [3286, 9194, 0], "hl": {"obj": [6634]}},
       {
        "t": "Attempt to pick up the Crondis Canopic Jar, and kill Apparition (level 75) when they appear. They will attack with magic.",
        "s": "Take the Crondis jar; kill the Apparition (level 75, magic)",
@@ -44152,16 +43980,7 @@
         ]
        }
       },
-      {
-       "t": "Try picking up the canopic jars in the north west room again.",
-       "s": "Try picking up the canopic jars in the north west room again.",
-       "k": "pickUpAnyJarAgain",
-       "hl": {
-        "obj": [
-         6634
-        ]
-       }
-      },
+      {"t": "Try picking up the canopic jars in the north west room again.", "s": "Try picking up the canopic jars in the north west room again.", "k": "pickUpAnyJarAgain", "at": [3286, 9194, 0], "hl": {"obj": [6634]}},
       {
        "t": "Pick up the Crondis Canopic Jar.",
        "s": "Pick up the Crondis Canopic Jar.",
@@ -44257,16 +44076,7 @@
         ]
        }
       },
-      {
-       "t": "Try picking up the canopic jars in the north west room until a level 75-81 enemy spawns. Kill them. You can safespot them on the central table.",
-       "s": "Pick up a canopic jar in the north-west room; kill the spawn (75-81)",
-       "k": "pickUpAnyJar",
-       "hl": {
-        "obj": [
-         6634
-        ]
-       }
-      },
+      {"t": "Try picking up the canopic jars in the north west room until a level 75-81 enemy spawns. Kill them. You can safespot them on the central table.", "s": "Pick up a canopic jar in the north-west room; kill the spawn (75-81)", "k": "pickUpAnyJar", "at": [3286, 9194, 0], "hl": {"obj": [6634]}},
       {
        "t": "Attempt to pick up the Crondis Canopic Jar, and kill Apparition (level 75) when they appear. They will attack with magic.",
        "s": "Take the Crondis jar; kill the Apparition (level 75, magic)",
@@ -44297,16 +44107,7 @@
         ]
        }
       },
-      {
-       "t": "Try picking up the canopic jars in the north west room again.",
-       "s": "Try picking up the canopic jars in the north west room again.",
-       "k": "pickUpAnyJarAgain",
-       "hl": {
-        "obj": [
-         6634
-        ]
-       }
-      },
+      {"t": "Try picking up the canopic jars in the north west room again.", "s": "Try picking up the canopic jars in the north west room again.", "k": "pickUpAnyJarAgain", "at": [3286, 9194, 0], "hl": {"obj": [6634]}},
       {
        "t": "Pick up the Crondis Canopic Jar.",
        "s": "Pick up the Crondis Canopic Jar.",
@@ -54244,16 +54045,7 @@
         ]
        }
       },
-      {
-       "t": "Cool the preform to the lower range of the yellow heat section on the waterfall.",
-       "s": "Cool the preform on the waterfall to the low yellow heat.",
-       "k": "coolPreformToGrindstone",
-       "hl": {
-        "obj": [
-         44632
-        ]
-       }
-      },
+      {"t": "Cool the preform to the lower range of the yellow heat section on the waterfall.", "s": "Cool the preform on the waterfall to the low yellow heat.", "k": "coolPreformToGrindstone", "at": [3357, 11488, 0], "hl": {"obj": [44632]}},
       {
        "t": "Dunk the preform in the lava pool until it's at the bottom of the yellow heat section.",
        "s": "Dunk the preform in the lava up to the bottom of the yellow heat.",
@@ -54284,16 +54076,7 @@
         ]
        }
       },
-      {
-       "t": "Cool the preform to the top of the range of the green heat section on the waterfall.",
-       "s": "Cool the preform on the waterfall to the top of the green heat.",
-       "k": "coolPreformToPolish",
-       "hl": {
-        "obj": [
-         44632
-        ]
-       }
-      },
+      {"t": "Cool the preform to the top of the range of the green heat section on the waterfall.", "s": "Cool the preform on the waterfall to the top of the green heat.", "k": "coolPreformToPolish", "at": [3357, 11488, 0], "hl": {"obj": [44632]}},
       {
        "t": "Dunk the preform in the lava pool until it's at the top of the green heat section.",
        "s": "Dunk the preform in the lava up to the top of the green heat.",
@@ -54324,46 +54107,10 @@
         ]
        }
       },
-      {
-       "t": "Take a Bucket from the Pile of Buckets",
-       "s": "Take a Bucket from the Pile of Buckets",
-       "k": "takeBucket",
-       "hl": {
-        "obj": [
-         33309
-        ]
-       }
-      },
-      {
-       "t": "Fill the bucket with water by using it on the Waterfall.",
-       "s": "Fill the bucket with water by using it on the Waterfall.",
-       "k": "fillBucketWaterfall",
-       "hl": {
-        "obj": [
-         44632
-        ]
-       }
-      },
-      {
-       "t": "Pick up the sword from the mould with a bucket of water or ice gloves equipped.",
-       "s": "Pick the sword from the mould with a bucket of water or ice gloves.",
-       "k": "coolDownSword",
-       "hl": {
-        "obj": [
-         44777
-        ]
-       }
-      },
-      {
-       "t": "Pour the full Crucible into the mould.",
-       "s": "Pour the full Crucible into the mould.",
-       "k": "pourMetal",
-       "hl": {
-        "obj": [
-         44776
-        ]
-       }
-      },
+      {"t": "Take a Bucket from the Pile of Buckets", "s": "Take a Bucket from the Pile of Buckets", "k": "takeBucket", "at": [3361, 11483, 0], "hl": {"obj": [33309]}},
+      {"t": "Fill the bucket with water by using it on the Waterfall.", "s": "Fill the bucket with water by using it on the Waterfall.", "k": "fillBucketWaterfall", "at": [3357, 11488, 0], "hl": {"obj": [44632]}},
+      {"t": "Pick up the sword from the mould with a bucket of water or ice gloves equipped.", "s": "Pick the sword from the mould with a bucket of water or ice gloves.", "k": "coolDownSword", "at": [3370, 11488, 0], "hl": {"obj": [44777]}},
+      {"t": "Pour the full Crucible into the mould.", "s": "Pour the full Crucible into the mould.", "k": "pourMetal", "at": [3373, 11488, 0], "hl": {"obj": [44776]}},
       {
        "t": "Speak to Kovac about pouring the metal.",
        "s": "Speak to Kovac about pouring the metal.",
@@ -54374,16 +54121,7 @@
         ]
        }
       },
-      {
-       "t": "Select the mould for the forte, blade and tip.",
-       "s": "Select the mould for the forte, blade and tip.",
-       "k": "interactWithMould",
-       "hl": {
-        "obj": [
-         44777
-        ]
-       }
-      },
+      {"t": "Select the mould for the forte, blade and tip.", "s": "Select the mould for the forte, blade and tip.", "k": "interactWithMould", "at": [3370, 11488, 0], "hl": {"obj": [44777]}},
       {
        "t": "Set the Mould.",
        "s": "Set the Mould.",
@@ -54429,16 +54167,7 @@
         ]
        }
       },
-      {
-       "t": "Fill the Crucible with items & bars until it is full.",
-       "s": "Fill the Crucible with items & bars until it is full.",
-       "k": "fillCrucible",
-       "hl": {
-        "obj": [
-         44776
-        ]
-       }
-      },
+      {"t": "Fill the Crucible with items & bars until it is full.", "s": "Fill the Crucible with items & bars until it is full.", "k": "fillCrucible", "at": [3373, 11488, 0], "hl": {"obj": [44776]}},
       {
        "t": "Take some bars & weapons from the Crate.",
        "s": "Take some bars & weapons from the Crate.",
@@ -54827,7 +54556,7 @@
         ]
        }
       },
-      {"t": "Go up to the first floor of Lumbridge Castle.", "s": "Go up to the first floor of Lumbridge Castle.", "at": [3205, 3208, 0], "hl": {"obj": [16671, 56231]}, "k": "goUpToF1"},
+      {"t": "Go up to the first floor of Lumbridge Castle.", "s": "Go up to the first floor of Lumbridge Castle.", "at": [3205, 3208, 0], "hl": {"obj": [56230, 16671]}, "k": "goUpToF1"},
       {
        "t": "Show Zanik the Duke of Lumbridge on the castle's first floor.",
        "s": "Show Zanik the Duke of Lumbridge on the castle's first floor.",
@@ -59030,16 +58759,7 @@
        "s": "Connect the pipes so the water reaches the machine.",
        "k": "connectPipes"
       },
-      {
-       "t": "Search the marked crates on the catwalk AND DOWN THE STAIRS for 3 cogs and a pipe.",
-       "s": "Search the marked crates up and down for 3 cogs and a pipe.",
-       "k": "getCogsAndPipe",
-       "hl": {
-        "obj": [
-         18612
-        ]
-       }
-      },
+      {"t": "Search the marked crates on the catwalk AND DOWN THE STAIRS for 3 cogs and a pipe.", "s": "Search the marked crates up and down for 3 cogs and a pipe.", "k": "getCogsAndPipe", "at": [1951, 5148, 2], "hl": {"obj": [18612]}},
       {
        "t": "Use the pipe on the broken blue pipe to repair it.",
        "s": "Use the pipe on the broken blue pipe.",
@@ -59835,16 +59555,7 @@
        "s": "Connect the pipes so the water reaches the machine.",
        "k": "connectPipes"
       },
-      {
-       "t": "Search the marked crates on the catwalk AND DOWN THE STAIRS for 3 cogs and a pipe.",
-       "s": "Search the marked crates up and down for 3 cogs and a pipe.",
-       "k": "getCogsAndPipe",
-       "hl": {
-        "obj": [
-         18612
-        ]
-       }
-      },
+      {"t": "Search the marked crates on the catwalk AND DOWN THE STAIRS for 3 cogs and a pipe.", "s": "Search the marked crates up and down for 3 cogs and a pipe.", "k": "getCogsAndPipe", "at": [1951, 5148, 2], "hl": {"obj": [18612]}},
       {
        "t": "Use the pipe on the broken blue pipe to repair it.",
        "s": "Use the pipe on the broken blue pipe.",
@@ -60640,16 +60351,7 @@
        "s": "Connect the pipes so the water reaches the machine.",
        "k": "connectPipes"
       },
-      {
-       "t": "Search the marked crates on the catwalk AND DOWN THE STAIRS for 3 cogs and a pipe.",
-       "s": "Search the marked crates up and down for 3 cogs and a pipe.",
-       "k": "getCogsAndPipe",
-       "hl": {
-        "obj": [
-         18612
-        ]
-       }
-      },
+      {"t": "Search the marked crates on the catwalk AND DOWN THE STAIRS for 3 cogs and a pipe.", "s": "Search the marked crates up and down for 3 cogs and a pipe.", "k": "getCogsAndPipe", "at": [1951, 5148, 2], "hl": {"obj": [18612]}},
       {
        "t": "Use the pipe on the broken blue pipe to repair it.",
        "s": "Use the pipe on the broken blue pipe.",
@@ -61445,16 +61147,7 @@
        "s": "Connect the pipes so the water reaches the machine.",
        "k": "connectPipes"
       },
-      {
-       "t": "Search the marked crates on the catwalk AND DOWN THE STAIRS for 3 cogs and a pipe.",
-       "s": "Search the marked crates up and down for 3 cogs and a pipe.",
-       "k": "getCogsAndPipe",
-       "hl": {
-        "obj": [
-         18612
-        ]
-       }
-      },
+      {"t": "Search the marked crates on the catwalk AND DOWN THE STAIRS for 3 cogs and a pipe.", "s": "Search the marked crates up and down for 3 cogs and a pipe.", "k": "getCogsAndPipe", "at": [1951, 5148, 2], "hl": {"obj": [18612]}},
       {
        "t": "Use the pipe on the broken blue pipe to repair it.",
        "s": "Use the pipe on the broken blue pipe.",
@@ -62250,16 +61943,7 @@
        "s": "Connect the pipes so the water reaches the machine.",
        "k": "connectPipes"
       },
-      {
-       "t": "Search the marked crates on the catwalk AND DOWN THE STAIRS for 3 cogs and a pipe.",
-       "s": "Search the marked crates up and down for 3 cogs and a pipe.",
-       "k": "getCogsAndPipe",
-       "hl": {
-        "obj": [
-         18612
-        ]
-       }
-      },
+      {"t": "Search the marked crates on the catwalk AND DOWN THE STAIRS for 3 cogs and a pipe.", "s": "Search the marked crates up and down for 3 cogs and a pipe.", "k": "getCogsAndPipe", "at": [1951, 5148, 2], "hl": {"obj": [18612]}},
       {
        "t": "Use the pipe on the broken blue pipe to repair it.",
        "s": "Use the pipe on the broken blue pipe.",
@@ -63055,16 +62739,7 @@
        "s": "Connect the pipes so the water reaches the machine.",
        "k": "connectPipes"
       },
-      {
-       "t": "Search the marked crates on the catwalk AND DOWN THE STAIRS for 3 cogs and a pipe.",
-       "s": "Search the marked crates up and down for 3 cogs and a pipe.",
-       "k": "getCogsAndPipe",
-       "hl": {
-        "obj": [
-         18612
-        ]
-       }
-      },
+      {"t": "Search the marked crates on the catwalk AND DOWN THE STAIRS for 3 cogs and a pipe.", "s": "Search the marked crates up and down for 3 cogs and a pipe.", "k": "getCogsAndPipe", "at": [1951, 5148, 2], "hl": {"obj": [18612]}},
       {
        "t": "Use the pipe on the broken blue pipe to repair it.",
        "s": "Use the pipe on the broken blue pipe.",
@@ -64173,36 +63848,9 @@
     {
      "at": 14,
      "do": [
-      {
-       "t": "Open the door.",
-       "s": "Open the door.",
-       "k": "openTheDoor",
-       "hl": {
-        "obj": [
-         6238
-        ]
-       }
-      },
-      {
-       "t": "Go up the stairs.",
-       "s": "Go up the stairs.",
-       "k": "goUpStairs",
-       "hl": {
-        "obj": [
-         6244
-        ]
-       }
-      },
-      {
-       "t": "Search the painting to reveal the safe. Enter the code 1, 1, 2, 3, 5, 8.",
-       "s": "Search the painting for the safe and enter 1, 1, 2, 3, 5, 8.",
-       "k": "crackTheSafe",
-       "hl": {
-        "obj": [
-         6276
-        ]
-       }
-      }
+      {"t": "Open the door.", "s": "Open the door.", "k": "openTheDoor", "at": [3370, 2971, 0], "hl": {"obj": [6238]}},
+      {"t": "Go up the stairs.", "s": "Go up the stairs.", "k": "goUpStairs", "at": [3373, 2978, 0], "hl": {"obj": [6244]}},
+      {"t": "Search the painting to reveal the safe. Enter the code 1, 1, 2, 3, 5, 8.", "s": "Search the painting for the safe and enter 1, 1, 2, 3, 5, 8.", "k": "crackTheSafe", "at": [3374, 2974, 1], "hl": {"obj": [6276]}}
      ]
     },
     {
@@ -64223,16 +63871,7 @@
         ]
        }
       },
-      {
-       "t": "Go down the stairs.",
-       "s": "Go down the stairs.",
-       "k": "goDownStairs",
-       "hl": {
-        "obj": [
-         6245
-        ]
-       }
-      }
+      {"t": "Go down the stairs.", "s": "Go down the stairs.", "k": "goDownStairs", "at": [3373, 2978, 1], "hl": {"obj": [6245]}}
      ]
     },
     {
@@ -76717,16 +76356,7 @@
        "s": "Mix damiana leaves with your bowl of water.",
        "k": "mixWaterAndDamianaLeaves"
       },
-      {
-       "t": "Use your bowl of damiana water on the stove in the east part of Tal Teklan to boil it.",
-       "s": "Boil the damiana water on the stove in east Tal Teklan.",
-       "k": "boilDamianaWater",
-       "hl": {
-        "obj": [
-         57333
-        ]
-       }
-      },
+      {"t": "Use your bowl of damiana water on the stove in the east part of Tal Teklan to boil it.", "s": "Boil the damiana water on the stove in east Tal Teklan.", "k": "boilDamianaWater", "at": [1239, 3107, 0], "hl": {"obj": [57333]}},
       {
        "t": "Pour the damiana tea from your bowl into the empty cup",
        "s": "Pour the damiana tea from your bowl into the empty cup",
@@ -77866,7 +77496,7 @@
        "s": "Use a knife on the branch to make an unstrung lyre",
        "k": "fletchLyre"
       },
-      {"t": "Spin the golden fleece into wool using a spinning wheel. The closest wheel is in Seers' Village.", "s": "Spin the golden fleece into golden wool at a spinning wheel.", "k": "spinWool", "hl": {"obj": [14889, 25824, 4309, 8748, 40735, 58649, 30934, 21304]}},
+      {"t": "Spin the golden fleece into wool using a spinning wheel. The closest wheel is in Seers' Village.", "s": "Spin the golden fleece into golden wool at a spinning wheel.", "k": "spinWool", "at": [2617, 3659, 0], "hl": {"obj": [14889, 25824, 4309, 8748, 40735, 58649, 30934, 21304]}},
       {
        "t": "Use the golden wool on your unstrung lyre.",
        "s": "Use the golden wool on your unstrung lyre.",
@@ -82465,16 +82095,7 @@
         0
        ]
       },
-      {
-       "t": "Cook the skewered chompy on the fire.",
-       "s": "Cook the skewered chompy on the fire.",
-       "k": "cookChompy",
-       "hl": {
-        "obj": [
-         26185
-        ]
-       }
-      }
+      {"t": "Cook the skewered chompy on the fire.", "s": "Cook the skewered chompy on the fire.", "k": "cookChompy", "at": [2789, 3048, 0], "hl": {"obj": [26185]}}
      ]
     },
     {
@@ -84970,16 +84591,7 @@
         0
        ]
       },
-      {
-       "t": "Wield a lit arrow and shoot the guide-rope.",
-       "s": "Wield a lit arrow and shoot the guide-rope.",
-       "k": "shootBridgeRope",
-       "hl": {
-        "obj": [
-         3340
-        ]
-       }
-      },
+      {"t": "Wield a lit arrow and shoot the guide-rope.", "s": "Wield a lit arrow and shoot the guide-rope.", "k": "shootBridgeRope", "at": [2443, 9718, 0], "hl": {"obj": [3340]}},
       {
        "t": "Climb-over rockslide.",
        "s": "Climb-over rockslide.",
@@ -85101,16 +84713,7 @@
         0
        ]
       },
-      {
-       "t": "Wield a lit arrow and shoot the guide-rope.",
-       "s": "Wield a lit arrow and shoot the guide-rope.",
-       "k": "shootBridgeRope",
-       "hl": {
-        "obj": [
-         3340
-        ]
-       }
-      },
+      {"t": "Wield a lit arrow and shoot the guide-rope.", "s": "Wield a lit arrow and shoot the guide-rope.", "k": "shootBridgeRope", "at": [2443, 9718, 0], "hl": {"obj": [3340]}},
       {
        "t": "Climb-over rockslide.",
        "s": "Climb-over rockslide.",
@@ -85196,16 +84799,7 @@
         ]
        }
       },
-      {
-       "t": "Take the first orb of light.",
-       "s": "Take the first orb of light.",
-       "k": "collectOrb1",
-       "hl": {
-        "obj": [
-         37326
-        ]
-       }
-      },
+      {"t": "Take the first orb of light.", "s": "Take the first orb of light.", "k": "collectOrb1", "at": [2416, 9698, 0], "hl": {"obj": [37326]}},
       {
        "t": "Use a plank on the flat rock to cross it.",
        "s": "Use a plank on the flat rock to cross it.",
@@ -85311,17 +84905,8 @@
         ]
        }
       },
-      {
-       "t": "Pull the lever to raise the gate.",
-       "s": "Pull the lever to raise the gate.",
-       "k": "pullLeverAfterGrid",
-       "hl": {
-        "obj": [
-         3337
-        ]
-       }
-      },
-      {"t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.", "s": "Cross the grid by trial and error; keep your health above 15.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
+      {"t": "Pull the lever to raise the gate.", "s": "Pull the lever to raise the gate.", "k": "pullLeverAfterGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
+      {"t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.", "s": "Cross the grid by trial and error; keep your health above 15.", "k": "crossTheGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -85438,16 +85023,7 @@
         0
        ]
       },
-      {
-       "t": "Wield a lit arrow and shoot the guide-rope.",
-       "s": "Wield a lit arrow and shoot the guide-rope.",
-       "k": "shootBridgeRope",
-       "hl": {
-        "obj": [
-         3340
-        ]
-       }
-      },
+      {"t": "Wield a lit arrow and shoot the guide-rope.", "s": "Wield a lit arrow and shoot the guide-rope.", "k": "shootBridgeRope", "at": [2443, 9718, 0], "hl": {"obj": [3340]}},
       {
        "t": "Climb-over rockslide.",
        "s": "Climb-over rockslide.",
@@ -85533,16 +85109,7 @@
         ]
        }
       },
-      {
-       "t": "Take the first orb of light.",
-       "s": "Take the first orb of light.",
-       "k": "collectOrb1",
-       "hl": {
-        "obj": [
-         37326
-        ]
-       }
-      },
+      {"t": "Take the first orb of light.", "s": "Take the first orb of light.", "k": "collectOrb1", "at": [2416, 9698, 0], "hl": {"obj": [37326]}},
       {
        "t": "Use a plank on the flat rock to cross it.",
        "s": "Use a plank on the flat rock to cross it.",
@@ -85648,17 +85215,8 @@
         ]
        }
       },
-      {
-       "t": "Pull the lever to raise the gate.",
-       "s": "Pull the lever to raise the gate.",
-       "k": "pullLeverAfterGrid",
-       "hl": {
-        "obj": [
-         3337
-        ]
-       }
-      },
-      {"t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.", "s": "Cross the grid by trial and error; keep your health above 15.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
+      {"t": "Pull the lever to raise the gate.", "s": "Pull the lever to raise the gate.", "k": "pullLeverAfterGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
+      {"t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.", "s": "Cross the grid by trial and error; keep your health above 15.", "k": "crossTheGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -85870,16 +85428,7 @@
         0
        ]
       },
-      {
-       "t": "Wield a lit arrow and shoot the guide-rope.",
-       "s": "Wield a lit arrow and shoot the guide-rope.",
-       "k": "shootBridgeRope",
-       "hl": {
-        "obj": [
-         3340
-        ]
-       }
-      },
+      {"t": "Wield a lit arrow and shoot the guide-rope.", "s": "Wield a lit arrow and shoot the guide-rope.", "k": "shootBridgeRope", "at": [2443, 9718, 0], "hl": {"obj": [3340]}},
       {
        "t": "Climb-over rockslide.",
        "s": "Climb-over rockslide.",
@@ -85965,16 +85514,7 @@
         ]
        }
       },
-      {
-       "t": "Take the first orb of light.",
-       "s": "Take the first orb of light.",
-       "k": "collectOrb1",
-       "hl": {
-        "obj": [
-         37326
-        ]
-       }
-      },
+      {"t": "Take the first orb of light.", "s": "Take the first orb of light.", "k": "collectOrb1", "at": [2416, 9698, 0], "hl": {"obj": [37326]}},
       {
        "t": "Use a plank on the flat rock to cross it.",
        "s": "Use a plank on the flat rock to cross it.",
@@ -86080,17 +85620,8 @@
         ]
        }
       },
-      {
-       "t": "Pull the lever to raise the gate.",
-       "s": "Pull the lever to raise the gate.",
-       "k": "pullLeverAfterGrid",
-       "hl": {
-        "obj": [
-         3337
-        ]
-       }
-      },
-      {"t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.", "s": "Cross the grid by trial and error; keep your health above 15.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
+      {"t": "Pull the lever to raise the gate.", "s": "Pull the lever to raise the gate.", "k": "pullLeverAfterGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
+      {"t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.", "s": "Cross the grid by trial and error; keep your health above 15.", "k": "crossTheGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -86462,16 +85993,7 @@
         0
        ]
       },
-      {
-       "t": "Wield a lit arrow and shoot the guide-rope.",
-       "s": "Wield a lit arrow and shoot the guide-rope.",
-       "k": "shootBridgeRope",
-       "hl": {
-        "obj": [
-         3340
-        ]
-       }
-      },
+      {"t": "Wield a lit arrow and shoot the guide-rope.", "s": "Wield a lit arrow and shoot the guide-rope.", "k": "shootBridgeRope", "at": [2443, 9718, 0], "hl": {"obj": [3340]}},
       {
        "t": "Climb-over rockslide.",
        "s": "Climb-over rockslide.",
@@ -86557,16 +86079,7 @@
         ]
        }
       },
-      {
-       "t": "Take the first orb of light.",
-       "s": "Take the first orb of light.",
-       "k": "collectOrb1",
-       "hl": {
-        "obj": [
-         37326
-        ]
-       }
-      },
+      {"t": "Take the first orb of light.", "s": "Take the first orb of light.", "k": "collectOrb1", "at": [2416, 9698, 0], "hl": {"obj": [37326]}},
       {
        "t": "Use a plank on the flat rock to cross it.",
        "s": "Use a plank on the flat rock to cross it.",
@@ -86672,17 +86185,8 @@
         ]
        }
       },
-      {
-       "t": "Pull the lever to raise the gate.",
-       "s": "Pull the lever to raise the gate.",
-       "k": "pullLeverAfterGrid",
-       "hl": {
-        "obj": [
-         3337
-        ]
-       }
-      },
-      {"t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.", "s": "Cross the grid by trial and error; keep your health above 15.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
+      {"t": "Pull the lever to raise the gate.", "s": "Pull the lever to raise the gate.", "k": "pullLeverAfterGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
+      {"t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.", "s": "Cross the grid by trial and error; keep your health above 15.", "k": "crossTheGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -86954,16 +86458,7 @@
         0
        ]
       },
-      {
-       "t": "Wield a lit arrow and shoot the guide-rope.",
-       "s": "Wield a lit arrow and shoot the guide-rope.",
-       "k": "shootBridgeRope",
-       "hl": {
-        "obj": [
-         3340
-        ]
-       }
-      },
+      {"t": "Wield a lit arrow and shoot the guide-rope.", "s": "Wield a lit arrow and shoot the guide-rope.", "k": "shootBridgeRope", "at": [2443, 9718, 0], "hl": {"obj": [3340]}},
       {
        "t": "Climb-over rockslide.",
        "s": "Climb-over rockslide.",
@@ -87049,16 +86544,7 @@
         ]
        }
       },
-      {
-       "t": "Take the first orb of light.",
-       "s": "Take the first orb of light.",
-       "k": "collectOrb1",
-       "hl": {
-        "obj": [
-         37326
-        ]
-       }
-      },
+      {"t": "Take the first orb of light.", "s": "Take the first orb of light.", "k": "collectOrb1", "at": [2416, 9698, 0], "hl": {"obj": [37326]}},
       {
        "t": "Use a plank on the flat rock to cross it.",
        "s": "Use a plank on the flat rock to cross it.",
@@ -87164,17 +86650,8 @@
         ]
        }
       },
-      {
-       "t": "Pull the lever to raise the gate.",
-       "s": "Pull the lever to raise the gate.",
-       "k": "pullLeverAfterGrid",
-       "hl": {
-        "obj": [
-         3337
-        ]
-       }
-      },
-      {"t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.", "s": "Cross the grid by trial and error; keep your health above 15.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
+      {"t": "Pull the lever to raise the gate.", "s": "Pull the lever to raise the gate.", "k": "pullLeverAfterGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
+      {"t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.", "s": "Cross the grid by trial and error; keep your health above 15.", "k": "crossTheGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -87501,16 +86978,7 @@
         0
        ]
       },
-      {
-       "t": "Wield a lit arrow and shoot the guide-rope.",
-       "s": "Wield a lit arrow and shoot the guide-rope.",
-       "k": "shootBridgeRope",
-       "hl": {
-        "obj": [
-         3340
-        ]
-       }
-      },
+      {"t": "Wield a lit arrow and shoot the guide-rope.", "s": "Wield a lit arrow and shoot the guide-rope.", "k": "shootBridgeRope", "at": [2443, 9718, 0], "hl": {"obj": [3340]}},
       {
        "t": "Climb-over rockslide.",
        "s": "Climb-over rockslide.",
@@ -87596,16 +87064,7 @@
         ]
        }
       },
-      {
-       "t": "Take the first orb of light.",
-       "s": "Take the first orb of light.",
-       "k": "collectOrb1",
-       "hl": {
-        "obj": [
-         37326
-        ]
-       }
-      },
+      {"t": "Take the first orb of light.", "s": "Take the first orb of light.", "k": "collectOrb1", "at": [2416, 9698, 0], "hl": {"obj": [37326]}},
       {
        "t": "Use a plank on the flat rock to cross it.",
        "s": "Use a plank on the flat rock to cross it.",
@@ -87711,17 +87170,8 @@
         ]
        }
       },
-      {
-       "t": "Pull the lever to raise the gate.",
-       "s": "Pull the lever to raise the gate.",
-       "k": "pullLeverAfterGrid",
-       "hl": {
-        "obj": [
-         3337
-        ]
-       }
-      },
-      {"t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.", "s": "Cross the grid by trial and error; keep your health above 15.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
+      {"t": "Pull the lever to raise the gate.", "s": "Pull the lever to raise the gate.", "k": "pullLeverAfterGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
+      {"t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.", "s": "Cross the grid by trial and error; keep your health above 15.", "k": "crossTheGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -88235,16 +87685,7 @@
         0
        ]
       },
-      {
-       "t": "Wield a lit arrow and shoot the guide-rope.",
-       "s": "Wield a lit arrow and shoot the guide-rope.",
-       "k": "shootBridgeRope",
-       "hl": {
-        "obj": [
-         3340
-        ]
-       }
-      },
+      {"t": "Wield a lit arrow and shoot the guide-rope.", "s": "Wield a lit arrow and shoot the guide-rope.", "k": "shootBridgeRope", "at": [2443, 9718, 0], "hl": {"obj": [3340]}},
       {
        "t": "Climb-over rockslide.",
        "s": "Climb-over rockslide.",
@@ -88330,16 +87771,7 @@
         ]
        }
       },
-      {
-       "t": "Take the first orb of light.",
-       "s": "Take the first orb of light.",
-       "k": "collectOrb1",
-       "hl": {
-        "obj": [
-         37326
-        ]
-       }
-      },
+      {"t": "Take the first orb of light.", "s": "Take the first orb of light.", "k": "collectOrb1", "at": [2416, 9698, 0], "hl": {"obj": [37326]}},
       {
        "t": "Use a plank on the flat rock to cross it.",
        "s": "Use a plank on the flat rock to cross it.",
@@ -88445,17 +87877,8 @@
         ]
        }
       },
-      {
-       "t": "Pull the lever to raise the gate.",
-       "s": "Pull the lever to raise the gate.",
-       "k": "pullLeverAfterGrid",
-       "hl": {
-        "obj": [
-         3337
-        ]
-       }
-      },
-      {"t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.", "s": "Cross the grid by trial and error; keep your health above 15.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
+      {"t": "Pull the lever to raise the gate.", "s": "Pull the lever to raise the gate.", "k": "pullLeverAfterGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
+      {"t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.", "s": "Cross the grid by trial and error; keep your health above 15.", "k": "crossTheGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -89834,16 +89257,7 @@
         0
        ]
       },
-      {
-       "t": "Wield a lit arrow and shoot the guide-rope.",
-       "s": "Wield a lit arrow and shoot the guide-rope.",
-       "k": "shootBridgeRope",
-       "hl": {
-        "obj": [
-         3340
-        ]
-       }
-      },
+      {"t": "Wield a lit arrow and shoot the guide-rope.", "s": "Wield a lit arrow and shoot the guide-rope.", "k": "shootBridgeRope", "at": [2443, 9718, 0], "hl": {"obj": [3340]}},
       {
        "t": "Climb-over rockslide.",
        "s": "Climb-over rockslide.",
@@ -89979,17 +89393,8 @@
         ]
        }
       },
-      {
-       "t": "Pull the lever to raise the gate.",
-       "s": "Pull the lever to raise the gate.",
-       "k": "pullLeverAfterGrid",
-       "hl": {
-        "obj": [
-         3337
-        ]
-       }
-      },
-      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
+      {"t": "Pull the lever to raise the gate.", "s": "Pull the lever to raise the gate.", "k": "pullLeverAfterGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
+      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -90395,16 +89800,7 @@
         0
        ]
       },
-      {
-       "t": "Wield a lit arrow and shoot the guide-rope.",
-       "s": "Wield a lit arrow and shoot the guide-rope.",
-       "k": "shootBridgeRope",
-       "hl": {
-        "obj": [
-         3340
-        ]
-       }
-      },
+      {"t": "Wield a lit arrow and shoot the guide-rope.", "s": "Wield a lit arrow and shoot the guide-rope.", "k": "shootBridgeRope", "at": [2443, 9718, 0], "hl": {"obj": [3340]}},
       {
        "t": "Climb-over rockslide.",
        "s": "Climb-over rockslide.",
@@ -90540,17 +89936,8 @@
         ]
        }
       },
-      {
-       "t": "Pull the lever to raise the gate.",
-       "s": "Pull the lever to raise the gate.",
-       "k": "pullLeverAfterGrid",
-       "hl": {
-        "obj": [
-         3337
-        ]
-       }
-      },
-      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
+      {"t": "Pull the lever to raise the gate.", "s": "Pull the lever to raise the gate.", "k": "pullLeverAfterGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
+      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -90956,16 +90343,7 @@
         0
        ]
       },
-      {
-       "t": "Wield a lit arrow and shoot the guide-rope.",
-       "s": "Wield a lit arrow and shoot the guide-rope.",
-       "k": "shootBridgeRope",
-       "hl": {
-        "obj": [
-         3340
-        ]
-       }
-      },
+      {"t": "Wield a lit arrow and shoot the guide-rope.", "s": "Wield a lit arrow and shoot the guide-rope.", "k": "shootBridgeRope", "at": [2443, 9718, 0], "hl": {"obj": [3340]}},
       {
        "t": "Climb-over rockslide.",
        "s": "Climb-over rockslide.",
@@ -91101,17 +90479,8 @@
         ]
        }
       },
-      {
-       "t": "Pull the lever to raise the gate.",
-       "s": "Pull the lever to raise the gate.",
-       "k": "pullLeverAfterGrid",
-       "hl": {
-        "obj": [
-         3337
-        ]
-       }
-      },
-      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
+      {"t": "Pull the lever to raise the gate.", "s": "Pull the lever to raise the gate.", "k": "pullLeverAfterGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
+      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -91462,16 +90831,7 @@
         0
        ]
       },
-      {
-       "t": "Wield a lit arrow and shoot the guide-rope.",
-       "s": "Wield a lit arrow and shoot the guide-rope.",
-       "k": "shootBridgeRope",
-       "hl": {
-        "obj": [
-         3340
-        ]
-       }
-      },
+      {"t": "Wield a lit arrow and shoot the guide-rope.", "s": "Wield a lit arrow and shoot the guide-rope.", "k": "shootBridgeRope", "at": [2443, 9718, 0], "hl": {"obj": [3340]}},
       {
        "t": "Climb-over rockslide.",
        "s": "Climb-over rockslide.",
@@ -91607,17 +90967,8 @@
         ]
        }
       },
-      {
-       "t": "Pull the lever to raise the gate.",
-       "s": "Pull the lever to raise the gate.",
-       "k": "pullLeverAfterGrid",
-       "hl": {
-        "obj": [
-         3337
-        ]
-       }
-      },
-      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
+      {"t": "Pull the lever to raise the gate.", "s": "Pull the lever to raise the gate.", "k": "pullLeverAfterGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
+      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -92043,16 +91394,7 @@
         0
        ]
       },
-      {
-       "t": "Wield a lit arrow and shoot the guide-rope.",
-       "s": "Wield a lit arrow and shoot the guide-rope.",
-       "k": "shootBridgeRope",
-       "hl": {
-        "obj": [
-         3340
-        ]
-       }
-      },
+      {"t": "Wield a lit arrow and shoot the guide-rope.", "s": "Wield a lit arrow and shoot the guide-rope.", "k": "shootBridgeRope", "at": [2443, 9718, 0], "hl": {"obj": [3340]}},
       {
        "t": "Climb-over rockslide.",
        "s": "Climb-over rockslide.",
@@ -92188,17 +91530,8 @@
         ]
        }
       },
-      {
-       "t": "Pull the lever to raise the gate.",
-       "s": "Pull the lever to raise the gate.",
-       "k": "pullLeverAfterGrid",
-       "hl": {
-        "obj": [
-         3337
-        ]
-       }
-      },
-      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
+      {"t": "Pull the lever to raise the gate.", "s": "Pull the lever to raise the gate.", "k": "pullLeverAfterGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
+      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -92549,16 +91882,7 @@
         0
        ]
       },
-      {
-       "t": "Wield a lit arrow and shoot the guide-rope.",
-       "s": "Wield a lit arrow and shoot the guide-rope.",
-       "k": "shootBridgeRope",
-       "hl": {
-        "obj": [
-         3340
-        ]
-       }
-      },
+      {"t": "Wield a lit arrow and shoot the guide-rope.", "s": "Wield a lit arrow and shoot the guide-rope.", "k": "shootBridgeRope", "at": [2443, 9718, 0], "hl": {"obj": [3340]}},
       {
        "t": "Climb-over rockslide.",
        "s": "Climb-over rockslide.",
@@ -92694,17 +92018,8 @@
         ]
        }
       },
-      {
-       "t": "Pull the lever to raise the gate.",
-       "s": "Pull the lever to raise the gate.",
-       "k": "pullLeverAfterGrid",
-       "hl": {
-        "obj": [
-         3337
-        ]
-       }
-      },
-      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
+      {"t": "Pull the lever to raise the gate.", "s": "Pull the lever to raise the gate.", "k": "pullLeverAfterGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
+      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -93055,16 +92370,7 @@
         0
        ]
       },
-      {
-       "t": "Wield a lit arrow and shoot the guide-rope.",
-       "s": "Wield a lit arrow and shoot the guide-rope.",
-       "k": "shootBridgeRope",
-       "hl": {
-        "obj": [
-         3340
-        ]
-       }
-      },
+      {"t": "Wield a lit arrow and shoot the guide-rope.", "s": "Wield a lit arrow and shoot the guide-rope.", "k": "shootBridgeRope", "at": [2443, 9718, 0], "hl": {"obj": [3340]}},
       {
        "t": "Climb-over rockslide.",
        "s": "Climb-over rockslide.",
@@ -93200,17 +92506,8 @@
         ]
        }
       },
-      {
-       "t": "Pull the lever to raise the gate.",
-       "s": "Pull the lever to raise the gate.",
-       "k": "pullLeverAfterGrid",
-       "hl": {
-        "obj": [
-         3337
-        ]
-       }
-      },
-      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
+      {"t": "Pull the lever to raise the gate.", "s": "Pull the lever to raise the gate.", "k": "pullLeverAfterGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
+      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -93611,16 +92908,7 @@
         0
        ]
       },
-      {
-       "t": "Wield a lit arrow and shoot the guide-rope.",
-       "s": "Wield a lit arrow and shoot the guide-rope.",
-       "k": "shootBridgeRope",
-       "hl": {
-        "obj": [
-         3340
-        ]
-       }
-      },
+      {"t": "Wield a lit arrow and shoot the guide-rope.", "s": "Wield a lit arrow and shoot the guide-rope.", "k": "shootBridgeRope", "at": [2443, 9718, 0], "hl": {"obj": [3340]}},
       {
        "t": "Climb-over rockslide.",
        "s": "Climb-over rockslide.",
@@ -93756,17 +93044,8 @@
         ]
        }
       },
-      {
-       "t": "Pull the lever to raise the gate.",
-       "s": "Pull the lever to raise the gate.",
-       "k": "pullLeverAfterGrid",
-       "hl": {
-        "obj": [
-         3337
-        ]
-       }
-      },
-      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
+      {"t": "Pull the lever to raise the gate.", "s": "Pull the lever to raise the gate.", "k": "pullLeverAfterGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
+      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -94142,16 +93421,7 @@
         0
        ]
       },
-      {
-       "t": "Wield a lit arrow and shoot the guide-rope.",
-       "s": "Wield a lit arrow and shoot the guide-rope.",
-       "k": "shootBridgeRope",
-       "hl": {
-        "obj": [
-         3340
-        ]
-       }
-      },
+      {"t": "Wield a lit arrow and shoot the guide-rope.", "s": "Wield a lit arrow and shoot the guide-rope.", "k": "shootBridgeRope", "at": [2443, 9718, 0], "hl": {"obj": [3340]}},
       {
        "t": "Climb-over rockslide.",
        "s": "Climb-over rockslide.",
@@ -94287,17 +93557,8 @@
         ]
        }
       },
-      {
-       "t": "Pull the lever to raise the gate.",
-       "s": "Pull the lever to raise the gate.",
-       "k": "pullLeverAfterGrid",
-       "hl": {
-        "obj": [
-         3337
-        ]
-       }
-      },
-      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
+      {"t": "Pull the lever to raise the gate.", "s": "Pull the lever to raise the gate.", "k": "pullLeverAfterGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
+      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -95033,16 +94294,7 @@
         0
        ]
       },
-      {
-       "t": "Wield a lit arrow and shoot the guide-rope.",
-       "s": "Wield a lit arrow and shoot the guide-rope.",
-       "k": "shootBridgeRope",
-       "hl": {
-        "obj": [
-         3340
-        ]
-       }
-      },
+      {"t": "Wield a lit arrow and shoot the guide-rope.", "s": "Wield a lit arrow and shoot the guide-rope.", "k": "shootBridgeRope", "at": [2443, 9718, 0], "hl": {"obj": [3340]}},
       {
        "t": "Climb-over rockslide.",
        "s": "Climb-over rockslide.",
@@ -95178,17 +94430,8 @@
         ]
        }
       },
-      {
-       "t": "Pull the lever to raise the gate.",
-       "s": "Pull the lever to raise the gate.",
-       "k": "pullLeverAfterGrid",
-       "hl": {
-        "obj": [
-         3337
-        ]
-       }
-      },
-      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
+      {"t": "Pull the lever to raise the gate.", "s": "Pull the lever to raise the gate.", "k": "pullLeverAfterGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
+      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -95549,16 +94792,7 @@
         0
        ]
       },
-      {
-       "t": "Wield a lit arrow and shoot the guide-rope.",
-       "s": "Wield a lit arrow and shoot the guide-rope.",
-       "k": "shootBridgeRope",
-       "hl": {
-        "obj": [
-         3340
-        ]
-       }
-      },
+      {"t": "Wield a lit arrow and shoot the guide-rope.", "s": "Wield a lit arrow and shoot the guide-rope.", "k": "shootBridgeRope", "at": [2443, 9718, 0], "hl": {"obj": [3340]}},
       {
        "t": "Climb-over rockslide.",
        "s": "Climb-over rockslide.",
@@ -95694,17 +94928,8 @@
         ]
        }
       },
-      {
-       "t": "Pull the lever to raise the gate.",
-       "s": "Pull the lever to raise the gate.",
-       "k": "pullLeverAfterGrid",
-       "hl": {
-        "obj": [
-         3337
-        ]
-       }
-      },
-      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
+      {"t": "Pull the lever to raise the gate.", "s": "Pull the lever to raise the gate.", "k": "pullLeverAfterGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
+      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "at": [2466, 9672, 0], "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -96522,16 +95747,7 @@
         ]
        }
       },
-      {
-       "t": "Leave through the portal.",
-       "s": "Leave through the portal",
-       "k": "leaveSirKuamRoom",
-       "hl": {
-        "obj": [
-         7317
-        ]
-       }
-      },
+      {"t": "Leave through the portal.", "s": "Leave through the portal", "k": "leaveSirKuamRoom", "at": [2463, 4963, 0], "hl": {"obj": [7317]}},
       {
        "t": "Look at the statues for 10 seconds. Then click the statue that was not there before.",
        "s": "Click the statue that was not there before",
@@ -96542,41 +95758,14 @@
         ]
        }
       },
-      {
-       "t": "Leave through the door and enter the portal.",
-       "s": "Leave through the door",
-       "k": "leaveLadyTableRoom",
-       "hl": {
-        "obj": [
-         7302
-        ]
-       }
-      },
-      {
-       "t": "Open the door, which asks for a code of 4 letters: the first letters of Sir Ren's sentences.",
-       "s": "Open the door: the first letters of Sir Ren's sentences",
-       "k": "sirRenStep.tryOpenDoor",
-       "hl": {
-        "obj": [
-         7323
-        ]
-       }
-      },
+      {"t": "Leave through the door and enter the portal.", "s": "Leave through the door", "k": "leaveLadyTableRoom", "at": [2447, 4979, 0], "hl": {"obj": [7302]}},
+      {"t": "Open the door, which asks for a code of 4 letters: the first letters of Sir Ren's sentences.", "s": "Open the door: the first letters of Sir Ren's sentences", "k": "sirRenStep.tryOpenDoor", "at": [2446, 4956, 0], "hl": {"obj": [7323]}},
       {
        "t": "Set the lock to the first letters of Sir Ren's sentences with the arrows, then enter it.",
        "s": "Set the lock to the first letters of Sir Ren's sentences",
        "k": "sirRenStep.pwEnterDoorCode"
       },
-      {
-       "t": "Leave through the door and enter the portal.",
-       "s": "Leave through the door",
-       "k": "sirRenStep.leaveRoom",
-       "hl": {
-        "obj": [
-         7323
-        ]
-       }
-      },
+      {"t": "Leave through the door and enter the portal.", "s": "Leave through the door", "k": "sirRenStep.leaveRoom", "at": [2446, 4956, 0], "hl": {"obj": [7323]}},
       {
        "t": "Talk to Sir Tinley and finish the conversation. After that do nothing until he talks to you.",
        "s": "Talk to Sir Tinley, then do nothing",
@@ -96592,16 +95781,7 @@
        "s": "Do nothing until Sir Tinley talks to you",
        "k": "doNothingStep"
       },
-      {
-       "t": "Leave through the portal.",
-       "s": "Leave through the portal",
-       "k": "leaveSirTinleyRoom",
-       "hl": {
-        "obj": [
-         7320
-        ]
-       }
-      },
+      {"t": "Leave through the portal.", "s": "Leave through the portal", "k": "leaveSirTinleyRoom", "at": [2480, 4956, 0], "hl": {"obj": [7320]}},
       {"t": "Pick up the chicken.", "s": "Pick up the chicken.", "k": "moveChickenOnRightToLeft", "at": [2487, 4974, 0], "hl": {"obj": [7279]}},
       {"t": "Cross the bridge to the west side with the chicken.", "s": "Cross the bridge to the west side with the chicken.", "k": "moveChickenToLeft", "at": [2483, 4972, 0], "hl": {"obj": [7286]}},
       {"t": "Take the chicken off in your worn items to drop it on the west side.", "s": "Drop the chicken on the west side", "k": "dropChickenWest"},
@@ -96619,16 +95799,7 @@
       {"t": "Pick up the chicken.", "s": "Pick up the chicken.", "k": "moveChickenOnRightToLeftAgain", "at": [2487, 4974, 0], "hl": {"obj": [7279]}},
       {"t": "Cross the bridge to the west side with the chicken.", "s": "Cross the bridge to the west side with the chicken.", "k": "moveChickenToLeftAgain", "at": [2483, 4972, 0], "hl": {"obj": [7286]}},
       {"t": "Take the chicken off in your worn items to drop it on the west side.", "s": "Drop the chicken on the west side", "k": "dropChickenWest2"},
-      {
-       "t": "Leave through the portal.",
-       "s": "Leave through the portal",
-       "k": "leaveSirSpishyusRoom",
-       "hl": {
-        "obj": [
-         7274
-        ]
-       }
-      },
+      {"t": "Leave through the portal.", "s": "Leave through the portal", "k": "leaveSirSpishyusRoom", "at": [2472, 4972, 0], "hl": {"obj": [7274]}},
       {
        "t": "Talk to Ms. Hynn Terprett and answer her riddle. Dialogue: “The wolves.” → “Bucket A (32 degrees)” → “The number of false statements here is three.” → “Zero.”.",
        "s": "Talk to Ms. Hynn and answer her riddle",
@@ -96639,66 +95810,12 @@
         ]
        }
       },
-      {
-       "t": "Leave through the door and enter the portal.",
-       "s": "Leave through the door",
-       "k": "leaveMsHynnTerprettRoom",
-       "hl": {
-        "obj": [
-         7354
-        ]
-       }
-      },
-      {
-       "t": "Miss Cheevers: search the old bookshelf for a magnet.",
-       "s": "Search the old bookshelf for a magnet",
-       "k": "missCheeversStep.pwGetMagnet",
-       "hl": {
-        "obj": [
-         7327
-        ]
-       }
-      },
-      {
-       "t": "Take the 2 vials from the marked shelves.",
-       "s": "Take 2 vials from the shelves",
-       "k": "missCheeversStep.pwGetTwoVials",
-       "hl": {
-        "obj": [
-         7333
-        ]
-       }
-      },
-      {
-       "t": "Take the cupric sulfate from the marked shelves.",
-       "s": "Take the cupric sulfate",
-       "k": "missCheeversStep.pwGetCupricSulfate",
-       "hl": {
-        "obj": [
-         7334
-        ]
-       }
-      },
-      {
-       "t": "Take the gypsum from the marked shelves.",
-       "s": "Take the gypsum",
-       "k": "missCheeversStep.pwGetGypsum",
-       "hl": {
-        "obj": [
-         7335
-        ]
-       }
-      },
-      {
-       "t": "Take the sodium chloride from the marked shelves.",
-       "s": "Take the sodium chloride",
-       "k": "missCheeversStep.pwGetSodiumChloride",
-       "hl": {
-        "obj": [
-         7336
-        ]
-       }
-      },
+      {"t": "Leave through the door and enter the portal.", "s": "Leave through the door", "k": "leaveMsHynnTerprettRoom", "at": [2452, 4943, 0], "hl": {"obj": [7354]}},
+      {"t": "Miss Cheevers: search the old bookshelf for a magnet.", "s": "Search the old bookshelf for a magnet", "k": "missCheeversStep.pwGetMagnet", "at": [2468, 4943, 0], "hl": {"obj": [7327]}},
+      {"t": "Take the 2 vials from the marked shelves.", "s": "Take 2 vials from the shelves", "k": "missCheeversStep.pwGetTwoVials", "at": [2471, 4944, 0], "hl": {"obj": [7333]}},
+      {"t": "Take the cupric sulfate from the marked shelves.", "s": "Take the cupric sulfate", "k": "missCheeversStep.pwGetCupricSulfate", "at": [2472, 4944, 0], "hl": {"obj": [7334]}},
+      {"t": "Take the gypsum from the marked shelves.", "s": "Take the gypsum", "k": "missCheeversStep.pwGetGypsum", "at": [2473, 4944, 0], "hl": {"obj": [7335]}},
+      {"t": "Take the sodium chloride from the marked shelves.", "s": "Take the sodium chloride", "k": "missCheeversStep.pwGetSodiumChloride", "at": [2474, 4944, 0], "hl": {"obj": [7336]}},
       {
        "t": "Search the crate for bronze wire.",
        "s": "Search the crate for bronze wire",
@@ -96729,16 +95846,7 @@
         ]
        }
       },
-      {
-       "t": "Search the chest for shears.",
-       "s": "Search the chest for shears",
-       "k": "missCheeversStep.pwGetShears",
-       "hl": {
-        "obj": [
-         7350
-        ]
-       }
-      },
+      {"t": "Search the chest for shears.", "s": "Search the chest for shears", "k": "missCheeversStep.pwGetShears", "at": [2477, 4942, 0], "hl": {"obj": [7350]}},
       {
        "t": "Search the crate for a chisel.",
        "s": "Search the crate for a chisel",
@@ -96754,111 +95862,21 @@
         ]
        }
       },
-      {
-       "t": "Take the nitrous oxide from the marked shelves.",
-       "s": "Take the nitrous oxide",
-       "k": "missCheeversStep.pwGetNitrousOxide",
-       "hl": {
-        "obj": [
-         7337
-        ]
-       }
-      },
-      {
-       "t": "Take the tin ore powder from the marked shelves.",
-       "s": "Take the tin ore powder",
-       "k": "missCheeversStep.pwGetTinOrePowder",
-       "hl": {
-        "obj": [
-         7338
-        ]
-       }
-      },
-      {
-       "t": "Take the cupric ore powder from the marked shelves.",
-       "s": "Take the cupric ore powder",
-       "k": "missCheeversStep.pwGetCupricOrePowder",
-       "hl": {
-        "obj": [
-         7339
-        ]
-       }
-      },
-      {
-       "t": "Take the 3 vials of liquid from the marked shelves.",
-       "s": "Take 3 vials of liquid",
-       "k": "missCheeversStep.pwGetThreeVials",
-       "hl": {
-        "obj": [
-         7340
-        ]
-       }
-      },
-      {
-       "t": "Search the old bookshelf for a knife.",
-       "s": "Search the old bookshelf for a knife",
-       "k": "missCheeversStep.pwGetKnife",
-       "hl": {
-        "obj": [
-         7329
-        ]
-       }
-      },
+      {"t": "Take the nitrous oxide from the marked shelves.", "s": "Take the nitrous oxide", "k": "missCheeversStep.pwGetNitrousOxide", "at": [2474, 4936, 0], "hl": {"obj": [7337]}},
+      {"t": "Take the tin ore powder from the marked shelves.", "s": "Take the tin ore powder", "k": "missCheeversStep.pwGetTinOrePowder", "at": [2473, 4936, 0], "hl": {"obj": [7338]}},
+      {"t": "Take the cupric ore powder from the marked shelves.", "s": "Take the cupric ore powder", "k": "missCheeversStep.pwGetCupricOrePowder", "at": [2472, 4936, 0], "hl": {"obj": [7339]}},
+      {"t": "Take the 3 vials of liquid from the marked shelves.", "s": "Take 3 vials of liquid", "k": "missCheeversStep.pwGetThreeVials", "at": [2471, 4936, 0], "hl": {"obj": [7340]}},
+      {"t": "Search the old bookshelf for a knife.", "s": "Search the old bookshelf for a knife", "k": "missCheeversStep.pwGetKnife", "at": [2468, 4937, 0], "hl": {"obj": [7329]}},
       {
        "t": "Take the metal spade from the table.",
        "s": "Take the metal spade from the table",
        "k": "missCheeversStep.pwGetMetalSpade"
       },
-      {
-       "t": "Use the metal spade on the Bunsen burner to free its head.",
-       "s": "Use the spade on the Bunsen burner",
-       "k": "missCheeversStep.pwUseSpadeOnBunsenBurner",
-       "hl": {
-        "obj": [
-         7332
-        ]
-       }
-      },
-      {
-       "t": "Use the spade head on the stone door.",
-       "s": "Use the spade head on the door",
-       "k": "missCheeversStep.pwUseSpadeHeadOnDoor",
-       "hl": {
-        "obj": [
-         7342
-        ]
-       }
-      },
-      {
-       "t": "Use the cupric sulfate on the door.",
-       "s": "Use the cupric sulfate on the door",
-       "k": "missCheeversStep.pwUseCupricSulfateOnDoor",
-       "hl": {
-        "obj": [
-         7342
-        ]
-       }
-      },
-      {
-       "t": "Use a vial of liquid on the door.",
-       "s": "Use a vial of liquid on the door",
-       "k": "missCheeversStep.pwUseVialOfLiquidOnDoor",
-       "hl": {
-        "obj": [
-         7342
-        ]
-       }
-      },
-      {
-       "t": "Open the first door, but do not go through yet.",
-       "s": "Open the first door",
-       "k": "missCheeversStep.pwOpenDoor",
-       "hl": {
-        "obj": [
-         7342
-        ]
-       }
-      },
+      {"t": "Use the metal spade on the Bunsen burner to free its head.", "s": "Use the spade on the Bunsen burner", "k": "missCheeversStep.pwUseSpadeOnBunsenBurner", "at": [2472, 4940, 0], "hl": {"obj": [7332]}},
+      {"t": "Use the spade head on the stone door.", "s": "Use the spade head on the door", "k": "missCheeversStep.pwUseSpadeHeadOnDoor", "at": [2477, 4940, 0], "hl": {"obj": [7342]}},
+      {"t": "Use the cupric sulfate on the door.", "s": "Use the cupric sulfate on the door", "k": "missCheeversStep.pwUseCupricSulfateOnDoor", "at": [2477, 4940, 0], "hl": {"obj": [7342]}},
+      {"t": "Use a vial of liquid on the door.", "s": "Use a vial of liquid on the door", "k": "missCheeversStep.pwUseVialOfLiquidOnDoor", "at": [2477, 4940, 0], "hl": {"obj": [7342]}},
+      {"t": "Open the first door, but do not go through yet.", "s": "Open the first door", "k": "missCheeversStep.pwOpenDoor", "at": [2477, 4940, 0], "hl": {"obj": [7342]}},
       {
        "t": "Use a vial of liquid on the tin in your inventory.",
        "s": "Use a vial of liquid on the tin",
@@ -96869,16 +95887,7 @@
        "s": "Use the gypsum on the tin",
        "k": "missCheeversStep.pwUseGypsumOnTin"
       },
-      {
-       "t": "Use the tin on the key chained to the ground.",
-       "s": "Use the tin on the key",
-       "k": "missCheeversStep.pwUseTinOnKey",
-       "hl": {
-        "obj": [
-         7346
-        ]
-       }
-      },
+      {"t": "Use the tin on the key chained to the ground.", "s": "Use the tin on the key", "k": "missCheeversStep.pwUseTinOnKey", "at": [2468, 4938, 0], "hl": {"obj": [7346]}},
       {
        "t": "Use the cupric ore powder on the tin.",
        "s": "Use the cupric ore powder on the tin",
@@ -96889,16 +95898,7 @@
        "s": "Use the tin ore powder on the tin",
        "k": "missCheeversStep.pwUseTinOrePowderOnTin"
       },
-      {
-       "t": "Use the tin on the Bunsen burner to make a bronze key.",
-       "s": "Use the tin on the Bunsen burner",
-       "k": "missCheeversStep.pwUseTinOnBunsenBurner",
-       "hl": {
-        "obj": [
-         7332
-        ]
-       }
-      },
+      {"t": "Use the tin on the Bunsen burner to make a bronze key.", "s": "Use the tin on the Bunsen burner", "k": "missCheeversStep.pwUseTinOnBunsenBurner", "at": [2472, 4940, 0], "hl": {"obj": [7332]}},
       {
        "t": "Use the chisel, knife or bronze wire on the tin to take the key out.",
        "s": "Use the chisel on the tin",
@@ -117467,26 +116467,8 @@
         ]
        }
       },
-      {
-       "t": "Make a perfect ruby necklace at a furnace. Craft only one.",
-       "s": "Make one perfect ruby necklace at a furnace.",
-       "k": "makeNecklace",
-       "hl": {
-        "obj": [
-         24009
-        ]
-       }
-      },
-      {
-       "t": "Make a perfect ruby ring at a furnace. Make sure to only craft one.",
-       "s": "Make a perfect ruby ring at a furnace. Make sure to only craft one.",
-       "k": "makeRing",
-       "hl": {
-        "obj": [
-         24009
-        ]
-       }
-      },
+      {"t": "Make a perfect ruby necklace at a furnace. Craft only one.", "s": "Make one perfect ruby necklace at a furnace.", "k": "makeNecklace", "at": [3272, 3185, 0], "hl": {"obj": [24009]}},
+      {"t": "Make a perfect ruby ring at a furnace. Make sure to only craft one.", "s": "Make a perfect ruby ring at a furnace. Make sure to only craft one.", "k": "makeRing", "at": [3272, 3185, 0], "hl": {"obj": [24009]}},
       {
        "t": "Return to the man south of the Al Kharid mine.",
        "s": "Return to the man south of the Al Kharid mine.",
@@ -133064,16 +132046,7 @@
         ]
        }
       },
-      {
-       "t": "Plunder the chest, loot the crate and ransack the barrel for 10 plunder. Switch world after looting to make plunder respawn instantly.",
-       "s": "Loot the chest, crate and barrel for 10 plunder; hop worlds to reset.",
-       "k": "lootEnemyShip",
-       "hl": {
-        "obj": [
-         11230
-        ]
-       }
-      },
+      {"t": "Plunder the chest, loot the crate and ransack the barrel for 10 plunder. Switch world after looting to make plunder respawn instantly.", "s": "Loot the chest, crate and barrel for 10 plunder; hop worlds to reset.", "k": "lootEnemyShip", "at": [1823, 4840, 0], "hl": {"obj": [11230]}},
       {
        "t": "Hop worlds so that the chest resets.",
        "s": "Hop worlds so that the chest resets.",
@@ -135246,16 +134219,7 @@
         ]
        }
       },
-      {
-       "t": "Search the shelves inside Betty's house.",
-       "s": "Search the shelves inside Betty's house.",
-       "k": "searchShelves",
-       "hl": {
-        "obj": [
-         50798
-        ]
-       }
-      },
+      {"t": "Search the shelves inside Betty's house.", "s": "Search the shelves inside Betty's house.", "k": "searchShelves", "at": [1517, 3437, 0], "hl": {"obj": [50798]}},
       {
        "t": "Read the newspaper cutting.",
        "s": "Read the newspaper cutting.",
@@ -135421,16 +134385,7 @@
         ]
        }
       },
-      {
-       "t": "Search the shelves inside Betty's house.",
-       "s": "Search the shelves inside Betty's house.",
-       "k": "searchShelves",
-       "hl": {
-        "obj": [
-         50798
-        ]
-       }
-      },
+      {"t": "Search the shelves inside Betty's house.", "s": "Search the shelves inside Betty's house.", "k": "searchShelves", "at": [1517, 3437, 0], "hl": {"obj": [50798]}},
       {
        "t": "Read the newspaper cutting.",
        "s": "Read the newspaper cutting.",
@@ -136147,16 +135102,7 @@
         ]
        }
       },
-      {
-       "t": "Inspect the blood on the eastern wall.",
-       "s": "Inspect the blood on the eastern wall.",
-       "k": "inspectPiscBlood",
-       "hl": {
-        "obj": [
-         63310
-        ]
-       }
-      }
+      {"t": "Inspect the blood on the eastern wall.", "s": "Inspect the blood on the eastern wall.", "k": "inspectPiscBlood", "at": [1788, 3780, 0], "hl": {"obj": [63310]}}
      ]
     },
     {
@@ -143268,16 +142214,7 @@
         0
        ]
       },
-      {
-       "t": "Climb down the stairs.",
-       "s": "Climb down the stairs.",
-       "k": "climbDownStairsAgain",
-       "hl": {
-        "obj": [
-         43959
-        ]
-       }
-      },
+      {"t": "Climb down the stairs.", "s": "Climb down the stairs.", "k": "climbDownStairsAgain", "at": [3437, 9242, 2], "hl": {"obj": [43959]}},
       {
        "t": "Enter the dungeon.",
        "s": "Enter the dungeon.",
@@ -143333,16 +142270,7 @@
         ]
        }
       },
-      {
-       "t": "Climb down the stairs.",
-       "s": "Climb down the stairs.",
-       "k": "climbDownStairsAgain",
-       "hl": {
-        "obj": [
-         43959
-        ]
-       }
-      },
+      {"t": "Climb down the stairs.", "s": "Climb down the stairs.", "k": "climbDownStairsAgain", "at": [3437, 9242, 2], "hl": {"obj": [43959]}},
       {
        "t": "Enter the dungeon.",
        "s": "Enter the dungeon.",
@@ -143423,16 +142351,7 @@
         ]
        }
       },
-      {
-       "t": "Climb down the stairs.",
-       "s": "Climb down the stairs.",
-       "k": "climbDownStairsAgain",
-       "hl": {
-        "obj": [
-         43959
-        ]
-       }
-      },
+      {"t": "Climb down the stairs.", "s": "Climb down the stairs.", "k": "climbDownStairsAgain", "at": [3437, 9242, 2], "hl": {"obj": [43959]}},
       {
        "t": "Enter the dungeon.",
        "s": "Enter the dungeon.",
@@ -143513,16 +142432,7 @@
         ]
        }
       },
-      {
-       "t": "Climb down the stairs.",
-       "s": "Climb down the stairs.",
-       "k": "climbDownStairsAgain",
-       "hl": {
-        "obj": [
-         43959
-        ]
-       }
-      },
+      {"t": "Climb down the stairs.", "s": "Climb down the stairs.", "k": "climbDownStairsAgain", "at": [3437, 9242, 2], "hl": {"obj": [43959]}},
       {
        "t": "Enter the dungeon.",
        "s": "Enter the dungeon.",
@@ -143603,16 +142513,7 @@
         ]
        }
       },
-      {
-       "t": "Climb down the stairs.",
-       "s": "Climb down the stairs.",
-       "k": "climbDownStairsAgain",
-       "hl": {
-        "obj": [
-         43959
-        ]
-       }
-      },
+      {"t": "Climb down the stairs.", "s": "Climb down the stairs.", "k": "climbDownStairsAgain", "at": [3437, 9242, 2], "hl": {"obj": [43959]}},
       {
        "t": "Enter the dungeon.",
        "s": "Enter the dungeon.",
@@ -143693,16 +142594,7 @@
         ]
        }
       },
-      {
-       "t": "Climb down the stairs.",
-       "s": "Climb down the stairs.",
-       "k": "climbDownStairsAgain",
-       "hl": {
-        "obj": [
-         43959
-        ]
-       }
-      },
+      {"t": "Climb down the stairs.", "s": "Climb down the stairs.", "k": "climbDownStairsAgain", "at": [3437, 9242, 2], "hl": {"obj": [43959]}},
       {
        "t": "Enter the dungeon.",
        "s": "Enter the dungeon.",
@@ -143778,26 +142670,8 @@
         ]
        }
       },
-      {
-       "t": "Prepare to fight the Champion of Scabaras, and open the door to start the fight.",
-       "s": "Open the door to fight the Champion of Scabaras.",
-       "k": "openBossDoor",
-       "hl": {
-        "obj": [
-         43960
-        ]
-       }
-      },
-      {
-       "t": "Prepare to fight the Champion of Scabaras, and unlock the door to start the fight.",
-       "s": "Unlock the door to fight the Champion of Scabaras.",
-       "k": "unlockBossDoor",
-       "hl": {
-        "obj": [
-         43960
-        ]
-       }
-      },
+      {"t": "Prepare to fight the Champion of Scabaras, and open the door to start the fight.", "s": "Open the door to fight the Champion of Scabaras.", "k": "openBossDoor", "at": [3432, 9248, 2], "hl": {"obj": [43960]}},
+      {"t": "Prepare to fight the Champion of Scabaras, and unlock the door to start the fight.", "s": "Unlock the door to fight the Champion of Scabaras.", "k": "unlockBossDoor", "at": [3432, 9248, 2], "hl": {"obj": [43960]}},
       {
        "t": "Enter the dungeon.",
        "s": "Enter the dungeon.",
@@ -145511,37 +144385,8 @@
     {
      "at": 110,
      "do": [
-      {
-       "t": "Add 3 ugthanki dung on My Arm's soil patch.",
-       "s": "Add 3 ugthanki dung on My Arm's soil patch.",
-       "k": "useUgthankiDung",
-       "hl": {
-        "obj": [
-         18867
-        ]
-       },
-       "pre": [
-        {
-         "item": "Ugthanki dung",
-         "at": [
-          3349,
-          2966,
-          0
-         ],
-         "t": "Use red hot sauce from the kebab shop on the trough behind Ali the Camel Man's tent, then use a bucket on the dung. Repeat for 3."
-        }
-       ]
-      },
-      {
-       "t": "Add 7 supercompost on My Arm's soil patch.",
-       "s": "Add 7 supercompost on My Arm's soil patch.",
-       "k": "useCompost",
-       "hl": {
-        "obj": [
-         18867
-        ]
-       }
-      }
+      {"t": "Add 3 ugthanki dung on My Arm's soil patch.", "s": "Add 3 ugthanki dung on My Arm's soil patch.", "k": "useUgthankiDung", "at": [2830, 3695, 0], "hl": {"obj": [18867]}, "pre": [{"item": "Ugthanki dung", "at": [3349, 2966, 0], "t": "Use red hot sauce from the kebab shop on the trough behind Ali the Camel Man's tent, then use a bucket on the dung. Repeat for 3."}]},
+      {"t": "Add 7 supercompost on My Arm's soil patch.", "s": "Add 7 supercompost on My Arm's soil patch.", "k": "useCompost", "at": [2830, 3695, 0], "hl": {"obj": [18867]}}
      ],
      "go": {
       "x": 2831,
@@ -158532,26 +157377,8 @@
         ]
        }
       },
-      {
-       "t": "Use the tower key on the south-east gate.",
-       "s": "Use the tower key on the south-east gate.",
-       "k": "useKeyOnSouthEastGate",
-       "hl": {
-        "obj": [
-         55354
-        ]
-       }
-      },
-      {
-       "t": "Search the chest behind the gate for a book and a scrap of paper.",
-       "s": "Search the chest for a book and a scrap of paper.",
-       "k": "searchChestForBookAndPaper",
-       "hl": {
-        "obj": [
-         54372
-        ]
-       }
-      },
+      {"t": "Use the tower key on the south-east gate.", "s": "Use the tower key on the south-east gate.", "k": "useKeyOnSouthEastGate", "at": [1644, 3220, 1], "hl": {"obj": [55354]}},
+      {"t": "Search the chest behind the gate for a book and a scrap of paper.", "s": "Search the chest for a book and a scrap of paper.", "k": "searchChestForBookAndPaper", "at": [1644, 3217, 1], "hl": {"obj": [54372]}},
       {
        "t": "Open the south-west chest. The passcode is the first letters of the white words in the book.",
        "s": "Open the chest with the first letters of the white words in the book",
@@ -158572,16 +157399,7 @@
         ]
        }
       },
-      {
-       "t": "Open the north-west chest.",
-       "s": "Open the north-west chest.",
-       "k": "openKeywordChestNorthWest",
-       "hl": {
-        "obj": [
-         54374
-        ]
-       }
-      },
+      {"t": "Open the north-west chest.", "s": "Open the north-west chest.", "k": "openKeywordChestNorthWest", "at": [1636, 3225, 1], "hl": {"obj": [54374]}},
       {
        "t": "Enter the arrows in the order the poem gives to open the north-west chest.",
        "s": "Enter the arrows in the order the poem gives",
@@ -159507,16 +158325,7 @@
         ]
        }
       },
-      {
-       "t": "Inspect the air mural and note its first word (zema, oma, yeya or naui).",
-       "s": "Inspect the air mural and note its first word.",
-       "k": "inspectAirMarkings",
-       "hl": {
-        "obj": [
-         55363
-        ]
-       }
-      },
+      {"t": "Inspect the air mural and note its first word (zema, oma, yeya or naui).", "s": "Inspect the air mural and note its first word.", "k": "inspectAirMarkings", "at": [1649, 9642, 0], "hl": {"obj": [55363]}},
       {
        "t": "Touch the statue whose mural word is Naui (Zema first, then Oma, Yeya and Naui).",
        "s": "Touch the Naui statue.",
@@ -159617,26 +158426,8 @@
         ]
        }
       },
-      {
-       "t": "Inspect the fire mural and note its first word (zema, oma, yeya or naui).",
-       "s": "Inspect the fire mural and note its first word.",
-       "k": "inspectFireMarkings",
-       "hl": {
-        "obj": [
-         55361
-        ]
-       }
-      },
-      {
-       "t": "Inspect the water mural and note its first word (zema, oma, yeya or naui).",
-       "s": "Inspect the water mural and note its first word.",
-       "k": "inspectWaterMarkings",
-       "hl": {
-        "obj": [
-         55362
-        ]
-       }
-      },
+      {"t": "Inspect the fire mural and note its first word (zema, oma, yeya or naui).", "s": "Inspect the fire mural and note its first word.", "k": "inspectFireMarkings", "at": [1612, 9642, 0], "hl": {"obj": [55361]}},
+      {"t": "Inspect the water mural and note its first word (zema, oma, yeya or naui).", "s": "Inspect the water mural and note its first word.", "k": "inspectWaterMarkings", "at": [1612, 9621, 0], "hl": {"obj": [55362]}},
       {
        "t": "Search the earth urns in the eastern third for the earth icon. A wrong urn spawns a frost nagua.",
        "s": "Search the earth urns for the earth icon.",
@@ -159657,16 +158448,7 @@
         ]
        }
       },
-      {
-       "t": "Inspect the earth mural and note its first word (zema, oma, yeya or naui).",
-       "s": "Inspect the earth mural and note its first word.",
-       "k": "inspectEarthMarkings",
-       "hl": {
-        "obj": [
-         55364
-        ]
-       }
-      }
+      {"t": "Inspect the earth mural and note its first word (zema, oma, yeya or naui).", "s": "Inspect the earth mural and note its first word.", "k": "inspectEarthMarkings", "at": [1649, 9621, 0], "hl": {"obj": [55364]}}
      ]
     },
     {
@@ -159762,16 +158544,7 @@
         ]
        }
       },
-      {
-       "t": "Inspect the air mural and note its first word (zema, oma, yeya or naui).",
-       "s": "Inspect the air mural and note its first word.",
-       "k": "inspectAirMarkings",
-       "hl": {
-        "obj": [
-         55363
-        ]
-       }
-      },
+      {"t": "Inspect the air mural and note its first word (zema, oma, yeya or naui).", "s": "Inspect the air mural and note its first word.", "k": "inspectAirMarkings", "at": [1649, 9642, 0], "hl": {"obj": [55363]}},
       {
        "t": "Touch the statue whose mural word is Naui (Zema first, then Oma, Yeya and Naui).",
        "s": "Touch the Naui statue.",
@@ -159872,26 +158645,8 @@
         ]
        }
       },
-      {
-       "t": "Inspect the fire mural and note its first word (zema, oma, yeya or naui).",
-       "s": "Inspect the fire mural and note its first word.",
-       "k": "inspectFireMarkings",
-       "hl": {
-        "obj": [
-         55361
-        ]
-       }
-      },
-      {
-       "t": "Inspect the water mural and note its first word (zema, oma, yeya or naui).",
-       "s": "Inspect the water mural and note its first word.",
-       "k": "inspectWaterMarkings",
-       "hl": {
-        "obj": [
-         55362
-        ]
-       }
-      },
+      {"t": "Inspect the fire mural and note its first word (zema, oma, yeya or naui).", "s": "Inspect the fire mural and note its first word.", "k": "inspectFireMarkings", "at": [1612, 9642, 0], "hl": {"obj": [55361]}},
+      {"t": "Inspect the water mural and note its first word (zema, oma, yeya or naui).", "s": "Inspect the water mural and note its first word.", "k": "inspectWaterMarkings", "at": [1612, 9621, 0], "hl": {"obj": [55362]}},
       {
        "t": "Search the earth urns in the eastern third for the earth icon. A wrong urn spawns a frost nagua.",
        "s": "Search the earth urns for the earth icon.",
@@ -159912,16 +158667,7 @@
         ]
        }
       },
-      {
-       "t": "Inspect the earth mural and note its first word (zema, oma, yeya or naui).",
-       "s": "Inspect the earth mural and note its first word.",
-       "k": "inspectEarthMarkings",
-       "hl": {
-        "obj": [
-         55364
-        ]
-       }
-      }
+      {"t": "Inspect the earth mural and note its first word (zema, oma, yeya or naui).", "s": "Inspect the earth mural and note its first word.", "k": "inspectEarthMarkings", "at": [1649, 9621, 0], "hl": {"obj": [55364]}}
      ]
     },
     {
@@ -162254,16 +161000,7 @@
         ]
        }
       },
-      {
-       "t": "Open the control room doors via the control panel.",
-       "s": "Open the control room doors via the control panel.",
-       "k": "openControlDoor",
-       "hl": {
-        "obj": [
-         21055
-        ]
-       }
-      },
+      {"t": "Open the control room doors via the control panel.", "s": "Open the control room doors via the control panel.", "k": "openControlDoor", "at": [2655, 10407, 0], "hl": {"obj": [21055]}},
       {
        "t": "Enter the war room and walk a few steps in to be captured.",
        "s": "Enter the war room and walk a few steps in to be captured.",
@@ -197453,16 +196190,7 @@
         ]
        }
       },
-      {
-       "t": "While carrying Nuff's certificate, use the Fairy Rings to travel to A.I.R., D.L.R., D.J.Q. then A.J.S.",
-       "s": "With Nuff's certificate, fairy ring AIR, DLR, DJQ, then AJS.",
-       "k": "goToHideoutSurfaceWithSec",
-       "hl": {
-        "obj": [
-         29495
-        ]
-       }
-      },
+      {"t": "While carrying Nuff's certificate, use the Fairy Rings to travel to A.I.R., D.L.R., D.J.Q. then A.J.S.", "s": "With Nuff's certificate, fairy ring AIR, DLR, DJQ, then AJS.", "k": "goToHideoutSurfaceWithSec", "hl": {"obj": [29495]}},
       {
        "t": "While carrying Nuff's certificate, use the Fairy Rings to travel to A.I.R., D.L.R., D.J.Q. then A.J.S.",
        "s": "With Nuff's certificate, fairy ring AIR, DLR, DJQ, then AJS.",
@@ -197543,16 +196271,7 @@
         ]
        }
       },
-      {
-       "t": "While carrying Nuff's certificate, use the Fairy Rings to travel to A.I.R., D.L.R., D.J.Q. then A.J.S.",
-       "s": "With Nuff's certificate, fairy ring AIR, DLR, DJQ, then AJS.",
-       "k": "goToHideoutSurfaceWithSec",
-       "hl": {
-        "obj": [
-         29495
-        ]
-       }
-      },
+      {"t": "While carrying Nuff's certificate, use the Fairy Rings to travel to A.I.R., D.L.R., D.J.Q. then A.J.S.", "s": "With Nuff's certificate, fairy ring AIR, DLR, DJQ, then AJS.", "k": "goToHideoutSurfaceWithSec", "hl": {"obj": [29495]}},
       {
        "t": "While carrying Nuff's certificate, use the Fairy Rings to travel to A.I.R., D.L.R., D.J.Q. then A.J.S.",
        "s": "With Nuff's certificate, fairy ring AIR, DLR, DJQ, then AJS.",
@@ -197663,16 +196382,7 @@
         ]
        }
       },
-      {
-       "t": "Travel to D.I.R. with a Fairy Ring, ready to kill a Gorak. Goraks can hit through protection prayers.",
-       "s": "Fairy ring to DIR to kill a Gorak. Goraks hit through prayers.",
-       "k": "goToDir",
-       "hl": {
-        "obj": [
-         29560
-        ]
-       }
-      },
+      {"t": "Travel to D.I.R. with a Fairy Ring, ready to kill a Gorak. Goraks can hit through protection prayers.", "s": "Fairy ring to DIR to kill a Gorak. Goraks hit through prayers.", "k": "goToDir", "hl": {"obj": [29560]}},
       {
        "t": "Kill Goraks for their claws.",
        "s": "Kill Goraks for their claws.",
@@ -197763,16 +196473,7 @@
         ]
        }
       },
-      {
-       "t": "Travel to D.I.R. with a Fairy Ring, ready to kill a Gorak. Goraks can hit through protection prayers.",
-       "s": "Fairy ring to DIR to kill a Gorak. Goraks hit through prayers.",
-       "k": "goToDir",
-       "hl": {
-        "obj": [
-         29560
-        ]
-       }
-      },
+      {"t": "Travel to D.I.R. with a Fairy Ring, ready to kill a Gorak. Goraks can hit through protection prayers.", "s": "Fairy ring to DIR to kill a Gorak. Goraks hit through prayers.", "k": "goToDir", "hl": {"obj": [29560]}},
       {
        "t": "Kill Goraks for their claws.",
        "s": "Kill Goraks for their claws.",
@@ -197863,16 +196564,7 @@
         ]
        }
       },
-      {
-       "t": "Travel to D.I.R. with a Fairy Ring, ready to kill a Gorak. Goraks can hit through protection prayers.",
-       "s": "Fairy ring to DIR to kill a Gorak. Goraks hit through prayers.",
-       "k": "goToDir",
-       "hl": {
-        "obj": [
-         29560
-        ]
-       }
-      },
+      {"t": "Travel to D.I.R. with a Fairy Ring, ready to kill a Gorak. Goraks can hit through protection prayers.", "s": "Fairy ring to DIR to kill a Gorak. Goraks hit through prayers.", "k": "goToDir", "hl": {"obj": [29560]}},
       {
        "t": "Kill Goraks for their claws.",
        "s": "Kill Goraks for their claws.",
@@ -197933,16 +196625,7 @@
     {
      "at": 75,
      "do": [
-      {
-       "t": "While carrying Nuff's certificate, use the Fairy Rings to travel to A.I.R., D.L.R., D.J.Q. then A.J.S.",
-       "s": "With Nuff's certificate, fairy ring AIR, DLR, DJQ, then AJS.",
-       "k": "goToHideoutToFinish",
-       "hl": {
-        "obj": [
-         29495
-        ]
-       }
-      },
+      {"t": "While carrying Nuff's certificate, use the Fairy Rings to travel to A.I.R., D.L.R., D.J.Q. then A.J.S.", "s": "With Nuff's certificate, fairy ring AIR, DLR, DJQ, then AJS.", "k": "goToHideoutToFinish", "hl": {"obj": [29495]}},
       {
        "t": "Talk to the Fairy Queen.",
        "s": "Talk to the Fairy Queen.",
@@ -197963,16 +196646,7 @@
     {
      "at": 80,
      "do": [
-      {
-       "t": "While carrying Nuff's certificate, use the Fairy Rings to travel to A.I.R., D.L.R., D.J.Q. then A.J.S.",
-       "s": "With Nuff's certificate, fairy ring AIR, DLR, DJQ, then AJS.",
-       "k": "goToHideoutToFinish",
-       "hl": {
-        "obj": [
-         29495
-        ]
-       }
-      },
+      {"t": "While carrying Nuff's certificate, use the Fairy Rings to travel to A.I.R., D.L.R., D.J.Q. then A.J.S.", "s": "With Nuff's certificate, fairy ring AIR, DLR, DJQ, then AJS.", "k": "goToHideoutToFinish", "hl": {"obj": [29495]}},
       {
        "t": "Talk to the Fairy Queen.",
        "s": "Talk to the Fairy Queen.",
@@ -222053,16 +220727,7 @@
         ]
        }
       },
-      {
-       "t": "Knock-at the wall on the North side of the room.",
-       "s": "Knock-at the wall on the North side of the room.",
-       "k": "inspectWall",
-       "hl": {
-        "obj": [
-         46707
-        ]
-       }
-      },
+      {"t": "Knock-at the wall on the North side of the room.", "s": "Knock-at the wall on the North side of the room.", "k": "inspectWall", "at": [2572, 3270, 1], "hl": {"obj": [46707]}},
       {
        "t": "Climb the Ladder.",
        "s": "Climb the Ladder.",
@@ -222188,16 +220853,7 @@
         ]
        }
       },
-      {
-       "t": "Knock-at the wall on the North side of the room.",
-       "s": "Knock-at the wall on the North side of the room.",
-       "k": "inspectWall",
-       "hl": {
-        "obj": [
-         46707
-        ]
-       }
-      },
+      {"t": "Knock-at the wall on the North side of the room.", "s": "Knock-at the wall on the North side of the room.", "k": "inspectWall", "at": [2572, 3270, 1], "hl": {"obj": [46707]}},
       {
        "t": "Climb the Ladder.",
        "s": "Climb the Ladder.",
@@ -222323,16 +220979,7 @@
         ]
        }
       },
-      {
-       "t": "Knock-at the wall on the North side of the room.",
-       "s": "Knock-at the wall on the North side of the room.",
-       "k": "inspectWall",
-       "hl": {
-        "obj": [
-         46707
-        ]
-       }
-      },
+      {"t": "Knock-at the wall on the North side of the room.", "s": "Knock-at the wall on the North side of the room.", "k": "inspectWall", "at": [2572, 3270, 1], "hl": {"obj": [46707]}},
       {
        "t": "Climb the Ladder.",
        "s": "Climb the Ladder.",
@@ -222458,16 +221105,7 @@
         ]
        }
       },
-      {
-       "t": "Knock-at the wall on the North side of the room.",
-       "s": "Knock-at the wall on the North side of the room.",
-       "k": "inspectWall",
-       "hl": {
-        "obj": [
-         46707
-        ]
-       }
-      },
+      {"t": "Knock-at the wall on the North side of the room.", "s": "Knock-at the wall on the North side of the room.", "k": "inspectWall", "at": [2572, 3270, 1], "hl": {"obj": [46707]}},
       {
        "t": "Climb the Ladder.",
        "s": "Climb the Ladder.",
@@ -222593,16 +221231,7 @@
         ]
        }
       },
-      {
-       "t": "Knock-at the wall on the North side of the room.",
-       "s": "Knock-at the wall on the North side of the room.",
-       "k": "inspectWall",
-       "hl": {
-        "obj": [
-         46707
-        ]
-       }
-      },
+      {"t": "Knock-at the wall on the North side of the room.", "s": "Knock-at the wall on the North side of the room.", "k": "inspectWall", "at": [2572, 3270, 1], "hl": {"obj": [46707]}},
       {
        "t": "Climb the Ladder.",
        "s": "Climb the Ladder.",
@@ -222728,16 +221357,7 @@
         ]
        }
       },
-      {
-       "t": "Knock-at the wall on the North side of the room.",
-       "s": "Knock-at the wall on the North side of the room.",
-       "k": "inspectWall",
-       "hl": {
-        "obj": [
-         46707
-        ]
-       }
-      },
+      {"t": "Knock-at the wall on the North side of the room.", "s": "Knock-at the wall on the North side of the room.", "k": "inspectWall", "at": [2572, 3270, 1], "hl": {"obj": [46707]}},
       {
        "t": "Climb the Ladder.",
        "s": "Climb the Ladder.",
@@ -222863,16 +221483,7 @@
         ]
        }
       },
-      {
-       "t": "Knock-at the wall on the North side of the room.",
-       "s": "Knock-at the wall on the North side of the room.",
-       "k": "inspectWall",
-       "hl": {
-        "obj": [
-         46707
-        ]
-       }
-      },
+      {"t": "Knock-at the wall on the North side of the room.", "s": "Knock-at the wall on the North side of the room.", "k": "inspectWall", "at": [2572, 3270, 1], "hl": {"obj": [46707]}},
       {
        "t": "Climb the Ladder.",
        "s": "Climb the Ladder.",
@@ -231874,16 +230485,7 @@
         ]
        }
       },
-      {
-       "t": "Search Kruk's Corpse.",
-       "s": "Search Kruk's Corpse.",
-       "k": "pickUpKrukCorpse",
-       "hl": {
-        "obj": [
-         28811
-        ]
-       }
-      },
+      {"t": "Search Kruk's Corpse.", "s": "Search Kruk's Corpse.", "k": "pickUpKrukCorpse", "at": [2535, 9210, 1], "hl": {"obj": [28811]}},
       {
        "t": "Leave the dungeon up the rope to the west.",
        "s": "Leave the dungeon up the rope to the west.",
@@ -253496,16 +252098,7 @@
     {
      "at": 54,
      "do": [
-      {
-       "t": "Make a party for Entry Mode at the notice board, and beat the 6 bosses of the Theatre of Blood in one visit. You may die as often as you like.",
-       "s": "Beat the Theatre of Blood in Entry Mode",
-       "k": "completeTob",
-       "hl": {
-        "obj": [
-         32655
-        ]
-       }
-      }
+      {"t": "Make a party for Entry Mode at the notice board, and beat the 6 bosses of the Theatre of Blood in one visit. You may die as often as you like.", "s": "Beat the Theatre of Blood in Entry Mode", "k": "completeTob", "at": [3662, 3218, 1], "hl": {"obj": [32655]}}
      ]
     },
     {
