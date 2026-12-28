@@ -37,9 +37,20 @@ public class QuestCountTest
 		// The number comes from the app's text each time, not from the last one.
 		priest.count(v -> 50);
 		assertEquals("Bring Drezel 10 unnoted essence (rune or pure)", line(priest, 50, "bringDrezelEssence"));
+		// The bag list asks for them too, and for nothing once all are there.
+		assertEquals(List.of(10), essence(priest, 50));
+		priest.count(v -> 60);
+		assertEquals(List.of(), essence(priest, 60));
 		// Before the hand-in the variable is the quest's stage: all 50.
 		priest.count(v -> 4);
 		assertEquals("Bring Drezel 50 unnoted essence (rune or pure)", line(priest, 10, "bringDrezelEssence"));
+	}
+
+	private static List<Integer> essence(TargetStages.Stage stage, int at)
+	{
+		TargetGuide.Guide guide = new TargetGuide.Guide();
+		guide.setStage(stage);
+		return guide.itemsAt(stage.getStages().get(stage.indexFor(at))).stream().filter(i -> "Rune essence".equals(i.getName())).map(TargetGuide.GuideItem::getCount).collect(java.util.stream.Collectors.toList());
 	}
 
 	@Test

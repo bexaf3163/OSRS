@@ -45,16 +45,18 @@ class QuestCount
 		}
 	}
 
+	/** The item, as ActiveTarget.nameKey has it. */
+	private String item;
 	/** The most it takes; null for the same as from. */
 	private Integer of;
 	private int from;
 	private List<Var> vars;
-	/** The words of the lines whose number goes down: "50 unnoted". */
+	/** The words of the lines whose number goes down: "50 unnoted"; null when no line has one. */
 	private List<String> say;
 
 	boolean bad()
 	{
-		return Var.bad(vars) || say == null || say.size() > MAX || say.stream().anyMatch(w -> w == null || !w.matches("[0-9]{1,6} .{1,80}"));
+		return item == null || item.isEmpty() || ActiveTarget.tooLong(item) || Var.bad(vars) || ActiveTarget.nonNull(say).size() > MAX || ActiveTarget.nonNull(say).stream().anyMatch(w -> w == null || !w.matches("[0-9]{1,6} .{1,80}"));
 	}
 
 	int left(ToIntFunction<Var> read)
@@ -67,7 +69,7 @@ class QuestCount
 	/** The line with the number still due: "Bring Drezel 50 unnoted essence" reads "22 unnoted" when 22 are left. */
 	String text(String line, int left)
 	{
-		for (String words : line == null ? List.<String>of() : say)
+		for (String words : line == null ? List.<String>of() : ActiveTarget.nonNull(say))
 		{
 			int space = words.indexOf(' '), due = Integer.parseInt(words.substring(0, space)) - (of == null ? from : of) + left;
 			line = line.replace(words, Math.max(0, due) + words.substring(space));

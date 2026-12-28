@@ -33,11 +33,10 @@ final class TargetGuide
 		/** What the stage needs: its own list, else the step's items whose last use is not behind it. */
 		List<GuideItem> itemsAt(TargetStages.StageStep cur)
 		{
-			if (cur.getItems() != null)
-			{
-				return cur.getItems();
-			}
-			return nonNull(items).stream().filter(i -> i.until == null || cur.getAt() <= i.until).collect(Collectors.toList());
+			List<GuideItem> needed = cur.getItems() != null ? cur.getItems()
+				: nonNull(items).stream().filter(i -> i.until == null || cur.getAt() <= i.until).collect(Collectors.toList());
+			// Less what was handed in already, and without what is all there.
+			return needed.stream().map(i -> i.due(stage.due(i.name))).filter(java.util.Objects::nonNull).collect(Collectors.toList());
 		}
 
 		String problem()
@@ -107,6 +106,29 @@ final class TargetGuide
 		private Integer doses;
 		/** The last quest stage that uses the item. null means the whole step. */
 		private Integer until;
+
+		/** The item with the count still due; null when all of it was handed in. */
+		GuideItem due(Integer left)
+		{
+			if (left == null || (left > 0 && count != null && left >= count))
+			{
+				return this;
+			}
+			if (left == 0)
+			{
+				return null;
+			}
+			GuideItem i = new GuideItem();
+			i.name = name;
+			i.id = id;
+			i.count = left;
+			i.where = where;
+			i.inStep = inStep;
+			i.alt = alt;
+			i.doses = doses;
+			i.until = until;
+			return i;
+		}
 	}
 
 	@Data
@@ -135,6 +157,24 @@ final class TargetGuide
 		private List<String> alt;
 		/** A potion: the doses `count` potions hold; every size counts toward them (ItemCounts.doses). null for anything else. */
 		Integer doses;
+
+		/** The item with the count still due, when some of it was handed in. */
+		ChecklistItem due(Integer left)
+		{
+			if (left == null || left >= count)
+			{
+				return this;
+			}
+			ChecklistItem c = new ChecklistItem();
+			c.equip = equip;
+			c.name = name;
+			c.id = id;
+			c.count = left;
+			c.heals = heals;
+			c.alt = alt;
+			c.doses = doses;
+			return c;
+		}
 	}
 
 	/** How many of the item and of its alternatives the container holds together. */

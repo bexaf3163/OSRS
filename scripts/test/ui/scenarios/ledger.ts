@@ -225,6 +225,7 @@ export const scenarios = {
   'members-next': membersNext,
   'f2p-next': f2pNext,
   'f2p-next-optional': f2pNextOptional,
+  'started-quest': startedQuest,
   'update-notice': updateNotice,
 };
 
@@ -336,6 +337,32 @@ async function f2pNextOptional(browser: Browser) {
     expect(!errors.length && await noOverflow(page), `optional quest ${mark}: no console errors or horizontal overflow`);
     await page.context().close();
   }
+}
+
+// A quest left half done: the app asks the plugin for its variables and plans the 8 balls of wool Fred still needs, not a check or 20 balls.
+async function startedQuest(browser: Browser) {
+  const stats = { attack: 40, strength: 44, defence: 44, hitpoints: 43, ranged: 40, prayer: 8, magic: 25, woodcutting: 31, firemaking: 30, fishing: 32,
+    cooking: 30, mining: 18, smithing: 29, crafting: 9, runecraft: 1 };
+  const gear = { equipment: [], inventory: [], coins: 30000, bankCoins: 0 };
+  const states = questStatesBefore('S7-01'), observation = { ...states, states: { ...states.states, 'Sheep Shearer': 'IN_PROGRESS' } }, progress = progressBefore('S7-01', { gameMode: 'f2p' });
+  delete (progress.steps as Record<string, string>)['S1-04'];
+  const { page, errors } = await open(browser, 1440, { market: true, progress, status: { protocol: 9, inGame: true, player: 'Fixture', ...gear, stats, questStates: observation },
+    events: [{ type: 'STATS', stats }, { type: 'GEAR', gear }, { type: 'OWNED', bankSeen: true, items: [{ name: 'Ball of wool', carried: 0, bank: 0, noted: 0 }] }] }, '#/path');
+  await settle(page);
+  const sent = () => page.evaluate(() => (window as unknown as { __posts: { path: string; body?: unknown }[] }).__posts
+    .filter(p => p.path === '/prep-plan').map(p => (p.body as { decision?: { title?: string; quests?: unknown }; plan?: { lines: { name: string; need: number }[] } })).pop());
+  expect(JSON.stringify((await sent())?.decision?.quests) === '{"S1-04":[{"varp":179},{"varp":179}]}', `started quest: the app asks for its stage and count (${JSON.stringify((await sent())?.decision)})`);
+  await page.evaluate((questStates) => {
+    const w = window as unknown as { __status: object; __emit: (e: object) => void };
+    w.__status = { ...w.__status, questStates, activeStepId: 'S1-04', questInstruction: { stepId: 'S1-04', stageAt: 0, lineIndex: 6, peeking: false } };
+    w.__emit({ type: 'QUESTS', done: [], questStates });
+    w.__emit({ type: 'STATUS' });
+  }, { ...observation, revision: observation.revision + 1, values: { 'S1-04': [13, 13] } });
+  await settle(page);
+  const now = await sent(), wool = now?.plan?.lines.find(l => l.name === 'Ball of wool');
+  expect(!/Verify/.test(now?.decision?.title ?? 'Verify') && wool?.need === 8, `started quest: 8 balls are planned (${now?.decision?.title}, ${JSON.stringify(wool)})`);
+  expect(!errors.length && await noOverflow(page), 'started quest: no console errors or horizontal overflow');
+  await page.context().close();
 }
 
 // The plugin could not read this step's quest (UNKNOWN), so the route's own Done decides it.

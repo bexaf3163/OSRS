@@ -262,7 +262,7 @@ export interface StepGuidePayload {
 
 export interface StagePayload {
   /** The numbers of the lines that go down with each hand-in (plugin 2.318.0 and later). */
-  counts?: QuestCount[];
+  counts?: (QuestCount & { item: string })[];
   /** The banks of the surface, for the plugin to turn the arrow to the nearest one when a missing item is in the bank. */
   banks?: { x: number; y: number; plane: number; label: string }[];
   kind: 'varp' | 'varbit';

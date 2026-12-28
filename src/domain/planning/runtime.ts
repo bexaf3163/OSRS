@@ -29,6 +29,8 @@ import { coinsOf, levelOf, type WorldPoint } from '../player/playerState';
 import { EXCHANGE, HERE_TILES } from '../travel/travel';
 import { earnTarget, fullEarningTrip } from './earn';
 import { liquidOf } from '../economy/funding/snapshot';
+import { linesDone, placeAt, type QuestInstruction } from '../quests/questCursor';
+import { instructionOf } from './snapshot';
 import { modelsRegeneration, stepFightNames } from '../combat/fightEstimate';
 import { gearPieceByName } from '../combat/gearAdvisor';
 import { encounterSetups, evaluateSetups, laterFightKey, type EncounterSetup } from './encounter/setups';
@@ -86,12 +88,12 @@ const QUEST_LENGTH: Readonly<Record<string, readonly [fast: number, typical: num
   'Very Short': [5, 10, 20], Short: [10, 20, 40], Medium: [20, 40, 80], Long: [40, 80, 160], 'Very Long': [80, 160, 320],
 };
 
-/** The quest's remaining work from this step: its share of the Wiki length band by the steps still ahead. An unknown length stays null. */
-export function questWork(step: Step, goal: QuestFact, pace = 1): Minutes | null {
+/** The quest's remaining work from this step: its share of the Wiki length band by the steps and the lines still ahead. An unknown length stays null. */
+export function questWork(step: Step, goal: QuestFact, pace = 1, cursor: QuestInstruction | null = null): Minutes | null {
   const band = goal.length ? QUEST_LENGTH[goal.length] : undefined;
   const at = goal.stepIds.indexOf(step.id);
   if (!band || at < 0) return null;
-  const share = (goal.stepIds.length - at) / goal.stepIds.length * pace;
+  const share = (goal.stepIds.length - at - linesDone(step, cursor)) / goal.stepIds.length * pace;
   return { fast: band[0] * share, typical: band[1] * share, slow: band[2] * share, source: `OSRS Wiki quest length "${goal.length}" (estimated band${pace === 1 ? '' : ' at your own pace'})` };
 }
 
@@ -347,7 +349,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
         work: (step, goal) => {
           const encounter = encounterOf(step, goal);
           if (!encounter && laterFight(step, goal)) return null;
-          const band = withWait(questWork(step, goal, pace), step, input.waits);
+          const band = withWait(questWork(step, goal, pace, instructionOf(snapshot, step.id)), step, input.waits);
           if (!encounter || !band) return band;
           // The length band is a prepared player's quest, fight included: its allowance is the fight as prepared (the chosen setup), not the
           // current kit's longer one; the training and kit are preparation. Never add the fight twice, never price a negative remainder:
@@ -360,7 +362,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
         travel: (step, _goal, projection) => {
           if (encounterOf(step, _goal)) return noTime(); // Complete preparation trip already ends at the fight.
           const from = projection.resources?.position ?? origin;
-          const to = step.mapLocation;
+          const to = placeAt(step, instructionOf(snapshot, step.id));
           return from && to ? walkAfter(projection.completed)(from, { x: to.x, y: to.y, plane: to.plane }) : null;
         },
         // shortcut: each quest's preparation is resolved from the current facts, so stock two quests share is counted for both; replace with forecastProcurement's joint allocation.

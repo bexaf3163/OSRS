@@ -25,7 +25,7 @@ const FIELDS = [
   'guide.items[].alt', 'guide.items[].doses', 'guide.items[].until',
   'guide.places', 'guide.places[].x', 'guide.places[].y', 'guide.places[].plane', 'guide.places[].label', 'guide.places[].npc', 'guide.places[].items',
   'guide.notes', 'guide.stage', 'guide.stage.kind', 'guide.stage.id',
-  'guide.stage.counts', 'guide.stage.counts[].of', 'guide.stage.counts[].from', 'guide.stage.counts[].say',
+  'guide.stage.counts', 'guide.stage.counts[].item', 'guide.stage.counts[].of', 'guide.stage.counts[].from', 'guide.stage.counts[].say',
   'guide.stage.counts[].vars', 'guide.stage.counts[].vars[].varp', 'guide.stage.counts[].vars[].varbit', 'guide.stage.counts[].vars[].said',
   'guide.stage.banks', 'guide.stage.banks[].x', 'guide.stage.banks[].y', 'guide.stage.banks[].plane', 'guide.stage.banks[].label',
   'guide.stage.stages', 'guide.stage.stages[].at', 'guide.stage.stages[].go', 'guide.stage.stages[].items',

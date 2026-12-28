@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { appendFileSync } from 'node:fs';
 import { allSteps, itemById } from '../../data';
+import { cursorFromValues, placeAt } from '../quests/questCursor';
 import { buildPlayerState } from '../player/playerState';
 import { toolFamilyOf } from '../items/toolTiers';
 import { emptyProgress } from '../persistence/progress';
@@ -116,6 +117,12 @@ describe('quest work and travel adapters', () => {
     expect(questWork(step, quest)).toMatchObject({ fast: 5, typical: 10, slow: 20 });
     expect(questWork(step, { ...quest, length: null })).toBeNull();
     expect(questWork(step, quest, 1.5)).toMatchObject({ typical: 15, source: expect.stringContaining('own pace') });
+    // Priest in Peril at the essence is nearly done, and goes on below the temple, not at King Roald's.
+    const priest = questCatalogue.find(q => q.id === 'Priest in Peril')!, temple = allSteps.find(s => s.id === priest.stepIds[0])!;
+    const cursor = cursorFromValues(temple, [10, 10]), whole = questWork(temple, priest)!.typical;
+    expect(questWork(temple, priest, 1, cursor)!.typical).toBeLessThan(whole / 5);
+    expect(questWork(temple, priest, 1, cursor)!.typical).toBeGreaterThan(0);
+    expect([placeAt(temple, cursor), placeAt(temple, null)]).toEqual([{ x: 3439, y: 9896, plane: 0 }, temple.mapLocation]);
   });
 
   it('takes the player\'s pace from three quests finished in the game', () => {

@@ -90,6 +90,7 @@
  "guide.stage.kind",
  "guide.stage.id",
  "guide.stage.counts",
+ "guide.stage.counts[].item",
  "guide.stage.counts[].of",
  "guide.stage.counts[].from",
  "guide.stage.counts[].say",

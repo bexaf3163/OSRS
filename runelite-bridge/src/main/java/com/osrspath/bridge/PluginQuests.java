@@ -90,6 +90,7 @@ final class PluginQuests
 		{
 			// The panel compares with the same line objects, so it would not see their new numbers.
 			plugin.panelView = null;
+			plugin.player.checklistStage = null;
 		}
 		trackStageCursor(stage);
 		String stageNow = stage == null ? null : stageTracker.key() + "|" + questDone(plugin.target);

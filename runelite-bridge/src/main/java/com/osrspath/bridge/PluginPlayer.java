@@ -371,7 +371,7 @@ final class PluginPlayer
 				{
 					if (ActiveTarget.nameKey(g.getName()).equals(ActiveTarget.nameKey(c.getName())) || (g.getId() != null && g.getId().equals(c.getId())))
 					{
-						kept.add(c);
+						kept.add(c.due(PluginQuests.stageOf(plugin.target).due(c.getName())));
 						break;
 					}
 				}

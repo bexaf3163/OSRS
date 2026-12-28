@@ -25,6 +25,21 @@ export function countsLeft(step: Step, values: readonly number[] | undefined): Q
   }));
 }
 
+const linesOf = (step: Step, cursor: QuestInstruction | null) => (cursor?.stepId === step.id ? step.questStages?.stages.find((s) => s.at === cursor.stageAt)?.do ?? [] : []);
+
+/** The share of a quest's lines that lie behind the cursor. */
+export function linesDone(step: Step, cursor: QuestInstruction | null): number {
+  if (!linesOf(step, cursor).length) return 0;
+  const count = (stages: QuestStages['stages']) => stages.reduce((n, s) => n + s.do.length, 0), { stages } = step.questStages!;
+  return (count(stages.filter((s) => s.at < cursor!.stageAt)) + cursor!.lineIndex) / count(stages);
+}
+
+/** Where a started quest goes on: the tile of the current line, else the step's own place. */
+export function placeAt(step: Step, cursor: QuestInstruction | null): { x: number; y: number; plane: number } | undefined {
+  const at = linesOf(step, cursor)[cursor?.lineIndex ?? 0]?.at;
+  return at ? { x: at[0], y: at[1], plane: at[2] } : step.mapLocation;
+}
+
 /** A line with the numbers still due, as the plugin shows it (TargetStages.count): after 28 essence Drezel is brought "22 unnoted". */
 export function countedText(text: string, step: Step, left: QuestInstruction['left']): string {
   for (const [key, { from, of = from, say }] of Object.entries(left ? step.questStages?.counts ?? {} : {})) {
