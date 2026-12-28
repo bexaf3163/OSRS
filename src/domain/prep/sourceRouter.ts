@@ -172,7 +172,7 @@ export function planSources(input: SourceInput, s: PlayerState): SourcePlan {
     if (access.state === 'blocked') continue;
     const p = spawnPlace(d?.nameEn ?? input.name, spawn);
     out.push({
-      kind: 'free', label: `Free: ${spawn}${accessSuffix(access)}`, price: 0, access: access.state,
+      kind: 'free', label: `Free: ${spawn.replace(' (members only)', '')}${accessSuffix(access)}`, price: 0, access: access.state,
       ...(p ? { point: { x: p.x, y: p.y, plane: p.plane, label: p.label }, distance: here ? dist(p, here) : undefined } : {}),
     });
   }
