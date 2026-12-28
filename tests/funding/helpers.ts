@@ -50,6 +50,7 @@ export interface SnapSpec {
   character?: string | null;
   /** The full bag as the game reports it; omitted - unknown. */
   bag?: { name: string; count: number }[] | null;
+  bagSlots?: number;
   connected?: boolean;
 }
 
@@ -77,7 +78,7 @@ export function fakeSnap(spec: SnapSpec = {}): FundingSnapshot {
     liquid: bag === null ? { amount: bank, complete: false } : bank === null ? { amount: bag, complete: false } : { amount: bag + bank, complete: true },
     bankSeen, bankSavedAt: null,
     held,
-    bag: spec.bag ?? null,
+    bag: spec.bag ?? null, bagSlots: spec.bagSlots ?? null,
     position: spec.position === undefined ? { x: 3093, y: 3495, plane: 0 } : spec.position,
     restriction: spec.restriction ?? tradeRestriction({ questPoints: 50, totalLevel: 500, override: 'lifted' }),
     protections: new Map((spec.protections ?? []).map((p) => [nameKey(p.name), p])),

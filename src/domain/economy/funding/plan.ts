@@ -23,7 +23,8 @@ export type PlanStatus = 'ACTIVE' | 'PAUSED' | 'CANCELLED' | 'DONE';
 
 export type Detect =
   | { type: 'near'; place: Place; radius: number }
-  | { type: 'bagAtLeast'; item: string; qty: number }
+  | { type: 'bagAtLeast'; item: string; qty: number; /** What each unit uses up; absent on older plans. */ materials?: string[] }
+  | { type: 'slotsFree'; slots: number }
   | { type: 'bagAtMost'; item: string; qty: number; near: Place }
   | { type: 'coinsRise'; by: number }
   | { type: 'manual' };
@@ -65,7 +66,9 @@ export interface FundingPlanState {
   active: number;
   subSteps: SubStep[];
   /** What the bag held and the coins at the start of the sub-step in progress, to tell what the work changed. */
-  baseline: { bagCoins: number | null; bag: Record<string, number>; /** Absent on older plans; null when bag and bank could not both be checked. */ totalCoins?: number | null };
+  baseline: { bagCoins: number | null; bag: Record<string, number>; /** Absent on older plans; null when bag and bank could not both be checked. */ totalCoins?: number | null; /** Bag slots in use. */ slots?: number | null };
+  /** The share of a full trip this one brought: a full bag or burnt food ends it early. */
+  tripShare?: number;
   /** Seconds of actual work, counted only while a perform sub-step is active and the game is reporting. */
   workSeconds: number;
   lastTickAt: number;
@@ -91,6 +94,7 @@ export const GRAND_EXCHANGE: Place = { x: 3165, y: 3490, plane: 0, label: 'Grand
 export const NEAR_TILES = 20;
 /** The coins must rise by this share of the expected proceeds before a sale is taken as made. */
 export const SALE_SHARE = 0.6;
+const BAG_SLOTS = 28;
 /** Time between two reports longer than this is a pause (a disconnect, a sleep), not work. */
 export const MAX_GAP_SECONDS = 45;
 /** A plan older than this is stale and is dropped on load. */
@@ -110,16 +114,21 @@ const near = (snap: FundingSnapshot, place: Place, radius: number): boolean => {
 function baselineOf(snap: FundingSnapshot): FundingPlanState['baseline'] {
   const bag: Record<string, number> = {};
   for (const b of snap.bag ?? []) bag[nameKey(b.name)] = (bag[nameKey(b.name)] ?? 0) + b.count;
-  return { bagCoins: snap.coins.bag, bag, totalCoins: snap.liquid.complete ? snap.liquid.amount : null };
+  return { bagCoins: snap.coins.bag, bag, totalCoins: snap.liquid.complete ? snap.liquid.amount : null, slots: snap.bagSlots };
 }
 
 // ---------------------------------------------------------------------------
 // Building a plan from an option
 
+const per = (o: FundingMethod['outputs'][number]) => o.qty * (o.chance ? o.chance[0] / o.chance[1] : 1);
+
+/** What each unit of the work uses up, so its end ends the trip. Doses change the name as they are drunk. */
+const materialsOf = (method: FundingMethod): string[] =>
+  method.inputs.filter((i) => i.item.id !== 995 && per(i) >= 0.5 && !/\(\d+\)$/.test(i.item.name)).map((i) => i.item.name);
+
 /** The product the work is counted by: the item a unit of the activity yields most of, and how many of it a unit yields on average. Coins are not a product. */
 export function mainOutputOf(method: FundingMethod): { name: string; perUnit: number } | null {
-  const per = (o: FundingMethod['outputs'][number]) => o.qty * (o.chance ? o.chance[0] / o.chance[1] : 1);
-  const best = method.outputs.filter((o) => o.item.id !== 995).sort((a, b) => per(b) - per(a))[0];
+    const best = method.outputs.filter((o) => o.item.id !== 995).sort((a, b) => per(b) - per(a))[0];
   return best ? { name: best.item.name, perUnit: per(best) } : null;
 }
 
@@ -128,7 +137,7 @@ interface Shortfall { gap: number | null; surplusNet: number }
 
 interface Built { steps: SubStep[]; expectedNet: number; loop?: { from: number; to: number } }
 
-function subSteps(option: FundingOption, assessment: Shortfall, method: FundingMethod | undefined, tail = true): Built {
+function subSteps(option: FundingOption, assessment: Shortfall, method: FundingMethod | undefined, slotsUsed: number | null, tail = true): Built {
   const GE = GRAND_EXCHANGE;
   const steps: SubStep[] = [];
   const add = (s: Omit<SubStep, 'done'>) => steps.push({ ...s, done: false });
@@ -176,10 +185,14 @@ function subSteps(option: FundingOption, assessment: Shortfall, method: FundingM
       ...(inputs.length ? { preparation: { inputs: inputs.map(({ name, qty }) => ({ name, qty })), tools: e?.preparation?.tools.filter(t => t.owned && t.name).map(t => t.name!) ?? [], unknownTools: !!unknownTools, bank: method.bank } } : {}),
     });
   }
+  else if (slotsUsed !== null && BAG_SLOTS - slotsUsed < method.trip.bagSlots) {
+    const slots = method.trip.bagSlots;
+    add({ id: 'make-room', kind: 'prepare', text: `Bank what you carry: the loot needs ${slots} free slots.`, place: method.bank, detect: { type: 'slotsFree', slots } });
+  }
   add({ id: 'travel', kind: 'travel', text: method.guide.find((g) => g.kind === 'travel')?.text ?? `Go to ${method.spot.label}.`, place: method.spot, detect: { type: 'near', place: method.spot, radius: NEAR_TILES } });
   add({
     id: 'perform', kind: 'perform', text: method.guide.find((g) => g.kind === 'perform')?.text ?? 'Do the work.', place: method.spot,
-    detect: main ? { type: 'bagAtLeast', item: main.name, qty: goalQty } : { type: 'manual' }, ...(main ? { goal: { item: main.name, qty: goalQty } } : {}),
+    detect: main ? { type: 'bagAtLeast', item: main.name, qty: goalQty, materials: materialsOf(method) } : { type: 'manual' }, ...(main ? { goal: { item: main.name, qty: goalQty } } : {}),
   });
   if (!gather) {
     add({ id: 'bank', kind: 'bank', text: method.guide.find((g) => g.kind === 'bank')?.text ?? 'Bank the loot.', place: method.bank, detect: main ? { type: 'bagAtMost', item: main.name, qty: Math.floor(goalQty * 0.1), near: method.bank } : { type: 'manual' } });
@@ -205,7 +218,7 @@ export function startPlan(assessment: FundingAssessment, option: FundingOption, 
     const prefix = option.kind === 'EARN' ? 'earn:' : 'gather:';
     if (!method || !option.evaluation?.eligible || option.evaluation.method.id !== method.id || option.id !== prefix + method.id) return null;
   }
-  const built = subSteps(option, { gap: assessment.gap, surplusNet: assessment.budget.surplus.net }, method);
+  const built = subSteps(option, { gap: assessment.gap, surplusNet: assessment.budget.surplus.net }, method, snap.bagSlots);
   const steps = built.steps;
   const reserved = [...snap.protections.values()].filter((p) => Number.isFinite(p.qty) && p.qty > 0).map((p) => ({ name: p.name, qty: p.qty }));
   const plan: FundingPlanState = {
@@ -233,7 +246,7 @@ export function startMethodPlan(e: MethodEvaluation, goal: MoneyGoal, stepId: st
     kind: 'EARN', id: `earn:${e.method.id}`, title: e.method.title, detail: goalText(goal), closes: gap ?? 0, confidence: e.confidence, minutes: e.minutes, evaluation: e,
   };
   // Supplies to buy and a step to go back to only when the goal is that step's shortfall; "more coins" and an open session are trips until stopped.
-  const built = subSteps(option, { gap, surplusNet: 0 }, e.method, goal.kind === 'shortfall');
+  const built = subSteps(option, { gap, surplusNet: 0 }, e.method, snap.bagSlots, goal.kind === 'shortfall');
   const reserved = [...snap.protections.values()].filter((p) => Number.isFinite(p.qty) && p.qty > 0).map((p) => ({ name: p.name, qty: p.qty }));
   const plan: FundingPlanState = {
     v: 1, id: `${option.id}@${now}`, version: 1, character: snap.character!, optionId: option.id, kind: 'EARN', methodId: e.method.id, title: e.method.title,
@@ -261,21 +274,29 @@ export function goalBlocker(goal: MoneyGoal, snap: FundingSnapshot): string | nu
 // ---------------------------------------------------------------------------
 // Observing
 
+/** The work cannot go on short of its goal: the bag filled up, or a material it started with ran out. */
+function tripOver({ baseline }: FundingPlanState, materials: string[] | undefined, snap: FundingSnapshot): boolean {
+  if (!materials) return false;
+  const filled = snap.bagSlots === BAG_SLOTS && (!materials.length || (baseline.slots ?? BAG_SLOTS) < BAG_SLOTS);
+  return filled || materials.some((m) => (baseline.bag[nameKey(m)] ?? 0) > 0 && bagCount(snap, m) === 0);
+}
+
 function detected(plan: FundingPlanState, s: SubStep, snap: FundingSnapshot): boolean {
   const d = s.detect;
   switch (d.type) {
     case 'near': return near(snap, d.place, d.radius);
     case 'bagAtLeast': {
       const n = bagCount(snap, d.item);
-      return n >= 0 && n >= d.qty;
+      return n >= 0 && (n >= d.qty || (n > 0 && tripOver(plan, d.materials, snap)));
     }
+    case 'slotsFree': return snap.bagSlots !== null && BAG_SLOTS - snap.bagSlots >= d.slots;
     case 'bagAtMost': {
       const n = bagCount(snap, d.item);
       return n >= 0 && n <= d.qty && near(snap, d.near, NEAR_TILES);
     }
     case 'coinsRise': {
       const was = plan.baseline.totalCoins;
-      return d.by > 0 && was !== null && was !== undefined && snap.liquid.complete && snap.liquid.amount !== null && snap.liquid.amount - was >= d.by;
+      return d.by > 0 && was !== null && was !== undefined && snap.liquid.complete && snap.liquid.amount !== null && snap.liquid.amount - was >= d.by * (plan.tripShare ?? 1);
     }
     case 'manual': return false;
   }
@@ -283,6 +304,11 @@ function detected(plan: FundingPlanState, s: SubStep, snap: FundingSnapshot): bo
 
 /** The next sub-step starts from what the game shows now. */
 function advanceTo(plan: FundingPlanState, index: number, snap: FundingSnapshot): FundingPlanState {
+  const goal = plan.subSteps[plan.active]?.goal;
+  if (goal && index > plan.active) {
+    const n = bagCount(snap, goal.item);
+    plan = { ...plan, tripShare: n > 0 ? Math.min(1, n / goal.qty) : 1 };
+  }
   const prep = plan.subSteps[index]?.preparation;
   if (!prep) return { ...plan, active: index, baseline: baselineOf(snap) };
   let buy = false;

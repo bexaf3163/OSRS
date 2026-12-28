@@ -52,6 +52,8 @@ export interface FundingSnapshot {
   bankSavedAt: number | null;
   held(name: string): Held;
   bag: { name: string; count: number }[] | null;
+  /** Bag slots in use. */
+  bagSlots: number | null;
   position: WorldPoint | null;
   restriction: TradeRestriction;
   /** nameKey -> what stays. */
@@ -199,6 +201,7 @@ export function buildSnapshot(i: SnapshotInput): FundingSnapshot {
     bankSavedAt: i.bankSavedAt !== undefined ? i.bankSavedAt : s.owned?.bankSavedAt ?? null,
     held: (name) => heldOf(s, name),
     bag: s.bagItems.known ? s.bagItems.value : null,
+    bagSlots: s.bagSlots.known ? s.bagSlots.value : null,
     position: i.position !== undefined ? i.position : s.position.known ? s.position.value : null,
     restriction: tradeRestriction({ questPoints: i.questPoints, totalLevel: total, override: i.sellOverride }),
     protections: protectionsFor(i.window, s),

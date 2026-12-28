@@ -19,8 +19,8 @@ function cowPlan(): { plan: FundingPlanState; required: number } {
 }
 
 /** What the game shows at a moment. The character is the plan's. */
-const seen = (o: { pos?: { x: number; y: number; plane: number } | null; bag?: { name: string; count: number }[] | null; bagCoins?: number | null; bankCoins?: number | null; connected?: boolean; character?: string }) =>
-  fakeSnap({ character: o.character ?? 'Tester', position: o.pos === undefined ? { x: 3093, y: 3495, plane: 0 } : o.pos, bag: o.bag === undefined ? [] : o.bag, bagCoins: o.bagCoins === undefined ? 400 : o.bagCoins, bankCoins: o.bankCoins === undefined ? 0 : o.bankCoins, connected: o.connected });
+const seen = (o: { pos?: { x: number; y: number; plane: number } | null; bag?: { name: string; count: number }[] | null; bagCoins?: number | null; bankCoins?: number | null; connected?: boolean; character?: string; bagSlots?: number }) =>
+  fakeSnap({ character: o.character ?? 'Tester', position: o.pos === undefined ? { x: 3093, y: 3495, plane: 0 } : o.pos, bag: o.bag === undefined ? [] : o.bag, bagCoins: o.bagCoins === undefined ? 400 : o.bagCoins, bankCoins: o.bankCoins === undefined ? 0 : o.bankCoins, connected: o.connected, bagSlots: o.bagSlots });
 
 describe('starting a funding plan', () => {
   it('refuses a stale recommendation paired with another method instead of mixing its title, recipe and navigation', () => {
@@ -120,6 +120,35 @@ describe('moving through the steps only on what the game shows', () => {
     expect(p.subSteps[2]).toMatchObject({ id: 'bank', done: true, doneBy: 'manual' });
     expect(p.active).toBe(3);
     expect(viewOf(p, seen({})).needsConfirm).toBe(true);
+  });
+
+  it('a full bag ends the trip early, and the smaller sale counts as made', () => {
+    const { plan } = cowPlan();
+    const goal = plan.subSteps[1].goal!, half = Math.floor(goal.qty / 2);
+    const bag = [{ name: 'Cowhide', count: half }, { name: 'Bones', count: 28 - half }];
+    let p = tick(plan, seen({ pos: COW_FIELD, bagSlots: 20 }), T0 + 1000);
+    p = tick(p, seen({ pos: COW_FIELD, bag, bagSlots: 27 }), T0 + 2000);
+    expect(p.active).toBe(1);
+    p = tick(p, seen({ pos: COW_FIELD, bag, bagSlots: 28 }), T0 + 3000);
+    expect(p.subSteps[p.active].id).toBe('bank');
+    expect(p.tripShare).toBeCloseTo(half / goal.qty, 5);
+  });
+
+  it('the last raw fish burnt ends the cooking trip; a stack the player never had does not', () => {
+    const { plan } = cowPlan();
+    plan.subSteps[1].detect = { type: 'bagAtLeast', item: 'Cowhide', qty: plan.subSteps[1].goal!.qty, materials: ['Raw anglerfish', 'Cosmic rune'] };
+    let p = tick(plan, seen({ pos: COW_FIELD, bag: [{ name: 'Raw anglerfish', count: 9 }], bagSlots: 28 }), T0 + 1000);
+    p = tick(p, seen({ pos: COW_FIELD, bag: [{ name: 'Raw anglerfish', count: 1 }, { name: 'Cowhide', count: 5 }], bagSlots: 28 }), T0 + 2000);
+    expect(p.active).toBe(1);
+    p = tick(p, seen({ pos: COW_FIELD, bag: [{ name: 'Cowhide', count: 5 }], bagSlots: 28 }), T0 + 3000);
+    expect(p.subSteps[p.active].id).toBe('bank');
+  });
+
+  it('a bag too full for the loot goes to the bank first', () => {
+    const s = scenario(market(), { bagCoins: 400, bankCoins: 0, methods: [methodById('cows-cowhide')!] });
+    const plan = startPlan(s.assessment, s.assessment.recommendation!, { ...s.snap, bagSlots: 25 }, methodById('cows-cowhide'), T0)!;
+    expect(plan.subSteps[0]).toMatchObject({ id: 'make-room', place: { label: 'Lumbridge Bank' }, done: false });
+    expect(tick(plan, seen({ bagSlots: 0 }), T0 + 1000).subSteps[0].done).toBe(true);
   });
 
   it('an unknown bag proves nothing: the work step does not finish on a bag the game did not report', () => {
