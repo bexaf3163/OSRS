@@ -7779,7 +7779,7 @@
           "fast": 1400
         },
         "basis": "wiki-guide",
-        "assumes": "The guide's 6,900 an hour needs a plank sack and a ring of the elements. Without them, 27 logs a run from Varrock East Bank to the sawmill and back take about 80 seconds, about 1,200 an hour; 4 stamina potions an hour keep the run up."
+        "assumes": "The guide's 6,400 an hour is at Auburnvale with a plank sack and a log basket. Here, 27 logs a run from Varrock East Bank to the sawmill and back take about 80 seconds, about 1,200 an hour; 4 stamina potions an hour keep the run up."
       },
       "trip": {
         "bagSlots": 27,
@@ -7839,7 +7839,7 @@
       "verifiedAt": "2026-11-15",
       "confidence": "MEDIUM",
       "assumptions": [
-        "A plank sack (Mahogany Homes) and a ring of the elements would raise the pace; neither is assumed.",
+        "A plank sack (Mahogany Homes) would raise the pace; it is not assumed.",
         "Supplies are bought and products sold at the exchange at the instant prices.",
         "Item ids from the wiki infoboxes, retrieved 2026-11-15."
       ]

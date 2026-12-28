@@ -236636,7 +236636,7 @@
        }
       },
       {
-       "t": "Inspect the 6 pillars for their numbers, then use the items on them: 1 nature rune, 2 irit leaf, 3 black knife, 4 Zamorak wine, 5 adamant chainbody, 6 cabbage. The Wiki's quick guide explains the clues.",
+       "t": "Inspect the 6 pillars, then use the items on them: 1 nature rune, 2 irit leaf, 3 black knife, 4 Zamorak wine, 5 adamant chainbody, 6 cabbage. South-west tells its own number, and east the one that goes on itself. The number of west goes on south-east, of north-west on west, of north-east on north-west, of south-east on north-east.",
        "s": "Use the right item on each of the 6 pillars",
        "k": "pillarPuzzle"
       }
@@ -247973,7 +247973,7 @@
       "Talk to Barus by the burning man in the south-west of Lovakengj.",
       "Search the desk in the house south of the Hosidius Estate Agent, read the note and drink the strange potion.",
       "Take the boat south of Mount Quidamortem, run deeper into the city and talk to Kasonde.",
-      "Defend him for 3 minutes in the cellar: freeze the Strangled, and use the barricades and satchels from the chests.",
+      "Defend him for 3 minutes in the cellar: block the hallways with the barricades from the chests, blow up groups with the satchels, and kill first the Strangled that attack him.",
       "Bring him korbal herb from the north-west and argian berries from the south-west, then finish and drink his serum."
      ]
     },
@@ -249067,7 +249067,7 @@
        "s": "Hide away in the Entry in the north-west of the room."
       },
       {
-       "t": "Keep the Strangled off Kasonde for 3 minutes. Pick the chests for 2 barricades and 4 satchels, and freeze the Strangled with ice spells.",
+       "t": "Keep the Strangled off Kasonde for 3 minutes. Pick the 4 locked chests for barricades and satchels, and block the hallways. Freeze the Strangled with ice spells, and kill first the ones that attack him. Failing only starts it again.",
        "s": "Defend Kasonde from the Strangled for 3 minutes",
        "k": "vardorvisSteps.defendKasonde"
       },
