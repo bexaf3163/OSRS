@@ -30,6 +30,10 @@ describe('shared validated quest cursor', () => {
     // Values of an older list are not taken for these counts.
     expect(cursorFromValues(priest, [38])!.left).toBeUndefined();
   });
+  it('drops the levels of the fights with the last of them', () => {
+    const secrets = stepById.get('S9-157')!, levels = (value: number) => stepAtQuestCursor(secrets, cursorFromValues(secrets, [value])).requirements;
+    expect([levels(46)!.length, levels(88)]).toEqual([1, []]);
+  });
   it('counts items of the quest, in words of its lines', () => {
     for (const step of allSteps) for (const [key, count] of Object.entries(step.questStages?.counts ?? {})) {
       expect(step.itemsRequired!.map((i) => nameKey(i.nameEn)), step.id).toContain(key);

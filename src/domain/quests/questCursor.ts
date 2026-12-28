@@ -97,7 +97,9 @@ export function stepAtQuestCursor(step: Step, cursor: QuestInstruction | null): 
   const foes = entry.foes?.filter(stillNeeded), threats = entry.threats?.filter(stillNeeded);
   const changed = foes?.length !== entry.foes?.length || threats?.length !== entry.threats?.length;
   if (!scope && !changed) return entry;
-  return { ...entry, ...(changed ? { foes, threats } : {}),
+  // The levels asked for the fights go with the last of them; the quest's own ones stay in its facts (Ranged 61 at the last talk of Secrets of the North).
+  const won = changed && !foes?.length && !threats?.length && entry.requirements;
+  return { ...entry, ...(changed ? { foes, threats } : {}), ...(won ? { requirements: won.filter(r => r.type !== 'skill' || r.when !== 'start') } : {}),
     ...(scope ? { itemsRequired: entry.itemsRequired?.filter(item => !isOutOfStage(scope, item.nameEn))
       .map(item => ({ ...item, amount: scope.left.get(nameKey(item.nameEn)) ?? item.amount })),
       goalItemsRequired: entry.goalItemsRequired?.filter(item => !isOutOfStage(scope, item.nameEn)) } : {}) };

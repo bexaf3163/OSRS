@@ -1,4 +1,5 @@
 import type { Step } from '../../types';
+import { stepAtQuestCursor } from '../quests/questCursor';
 import { instructionOf } from './snapshot';
 import type { QuestFact } from './catalogue';
 import { canSupplyQuestDelivery, projectedQuestPoints, questSkillTargets, remainingQuestSteps } from './catalogue';
@@ -153,14 +154,15 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
   }
 
   function evaluateStep(quest: QuestFact, step: Step, projection: Projection): ObjectiveEvaluation {
-    const questSteps = remainingQuestSteps(quest, byStep, snapshot.quests[quest.id]);
+    const now = (s: Step) => stepAtQuestCursor(s, instructionOf(snapshot, s.id)), { requirements } = now(step);
+    const questSteps = remainingQuestSteps(quest, byStep, snapshot.quests[quest.id]).map(now);
     const targets = viaMelee(questSkillTargets(quest, questSteps), s => level(projection, s));
     const hardTargets = { ...quest.requirements.skills };
     for (const skill of Object.keys(hardTargets)) {
-      const declarations = step.requirements?.filter(r => r.type === 'skill' && r.skill === skill) ?? [];
+      const declarations = requirements?.filter(r => r.type === 'skill' && r.skill === skill) ?? [];
       if (declarations.length && declarations.every(r => r.type === 'skill' && r.when === 'during')) delete hardTargets[skill];
     }
-    for (const requirement of step.requirements ?? []) if (requirement.type === 'skill' && requirement.when !== 'during') {
+    for (const requirement of requirements ?? []) if (requirement.type === 'skill' && requirement.when !== 'during') {
       hardTargets[requirement.skill] = Math.max(hardTargets[requirement.skill] ?? 0, requirement.min);
     }
     const hardMelee = viaMelee(hardTargets, s => level(projection, s));

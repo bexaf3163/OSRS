@@ -459,7 +459,9 @@ const halfDone = questCatalogue.filter((q) => stageMode === 'members' || !q.memb
 }));
 it.runIf(stageMode).each(halfDone)('%s goes on from stage %i', (id, at, stepId, quest) => {
   const level = Number(process.env.LEVEL) || 80, step = stepById.get(stepId)!, read = questVars(step.questStages!).map(({ varbit, said }, i) => (!i ? at : varbit ? 0 : said ? 9 : at));
-  const levels = Object.fromEntries((stageMode === 'members' ? SKILL_NAMES : F2P_SKILLS).map((s) => [s, Math.max(level, quest.requirements.skills[s] ?? 1)]));
+  // A started quest had the combat level that starting takes.
+  const own = quest.requirements.skills, fit = Math.max(level, (own.combat ?? 0) - 10);
+  const levels = Object.fromEntries((stageMode === 'members' ? SKILL_NAMES : F2P_SKILLS).map((s) => [s, Math.max(fit, own[s] ?? 1)]));
   const others = questCatalogue.filter((q) => q.id !== id && (stageMode === 'members' || !q.members)).map((q) => [q.id, { state: 'COMPLETED' as const }]);
   const run = play(stageMode!, { name: `${id.replace(/\W+/g, '-')}-${at}`, levels, quests: { ...Object.fromEntries(others), [id]: { state: 'IN_PROGRESS', stepId, cursor: cursorFromValues(step, read) ?? undefined } },
     coins: Number(process.env.COINS) || 20_000_000, worn: [], bag: madeIn(id, at) });
