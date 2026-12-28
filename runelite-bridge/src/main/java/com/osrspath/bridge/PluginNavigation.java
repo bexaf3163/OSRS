@@ -612,6 +612,8 @@ final class PluginNavigation
 			WorldPoint pos = me.getWorldLocation();
 			Navigation.Readout r = Navigation.readout(pos.getX(), pos.getY(), pos.getPlane(), nav.getX(), nav.getY(), nav.getPlane(), plugin.near, plugin.client.getCameraYawTarget());
 			plugin.near = r.isNear();
+			String here = plugin.near && plugin.quests.run != null ? plugin.quests.run.titleAt(plugin.navTarget) : null;
+			title = here == null ? title : here;
 			distance = r.getText();
 			tiles = r.getTiles();
 			// Where the arrow goes when it is not the line's own place: a way in or out, or Quest Helper's step (a ladder, a hole).

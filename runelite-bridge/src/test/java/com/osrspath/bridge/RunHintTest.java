@@ -90,6 +90,9 @@ public class RunHintTest
 		RunHint r = run("");
 		NavTarget to = r.next(2813, 3460);
 		assertTrue(r.leadsTo(to));
+		assertNull("an older app", r.titleAt(to));
+		r.setHere("harvest, compost, plant");
+		assertEquals("Catherby: harvest, compost, plant (Ranarr)", r.titleAt(to));
 		to.setLabel("Falador");
 		assertFalse("another trip", r.leadsTo(to));
 		r.plant(3057, 3310, 1);

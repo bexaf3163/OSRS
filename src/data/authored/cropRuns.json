@@ -138,6 +138,7 @@
       "url": "https://oldschool.runescape.wiki/w/Torstol_seed"
     }
   ],
+  "herbHere": "harvest, compost, plant",
   "herbTools": [
     "Seed dibber",
     "Spade",
@@ -273,6 +274,7 @@
   "xpRuns": [
     {
       "id": "tree",
+      "here": "check, clear, plant, pay to protect",
       "title": "Tree run",
       "skill": "farming",
       "unlock": null,
@@ -462,6 +464,7 @@
     },
     {
       "id": "fruit",
+      "here": "check, pick, clear, plant, pay to protect",
       "title": "Fruit tree run",
       "skill": "farming",
       "unlock": null,
@@ -704,6 +707,7 @@
     },
     {
       "id": "bird",
+      "here": "empty it, set a new one, add seeds",
       "title": "Bird house run",
       "skill": "hunter",
       "unlock": {

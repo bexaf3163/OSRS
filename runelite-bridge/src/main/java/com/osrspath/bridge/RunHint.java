@@ -44,6 +44,8 @@ class RunHint
 	/** The bag (since 2.325.0): the items of one place, and the tools of the whole run. */
 	private List<TargetGuide.ChecklistItem> each;
 	private List<String> tools;
+	/** What to do at a place (since 2.326.0): "harvest, compost, plant". */
+	private String here;
 	/** The patches: outlined while the arrow of the run is on. */
 	private List<Integer> objects;
 	/** The places passed on this run: the arrow goes on to the others. */
@@ -120,6 +122,12 @@ class RunHint
 		return places.stream().anyMatch(p -> label(p).equals(n.getLabel()));
 	}
 
+	/** The card's title beside a patch: "Falador: harvest, compost, plant (Ranarr)". */
+	String titleAt(NavTarget place)
+	{
+		return here == null ? null : place.getLabel().substring(0, place.getLabel().indexOf(':') + 2) + here + " (" + crop + ")";
+	}
+
 	private String label(TargetStages.Spot place)
 	{
 		return place.getLabel() + ": " + title.toLowerCase(java.util.Locale.ROOT);
@@ -166,7 +174,7 @@ class RunHint
 
 	private boolean badBag()
 	{
-		return ActiveTarget.nonNull(each).size() > MAX || ActiveTarget.nonNull(tools).size() > MAX || ActiveTarget.nonNull(objects).size() > 32
+		return ActiveTarget.nonNull(each).size() > MAX || ActiveTarget.nonNull(tools).size() > MAX || ActiveTarget.nonNull(objects).size() > 32 || ActiveTarget.tooLong(here)
 			|| ActiveTarget.nonNull(each).stream().anyMatch(i -> i == null || badName(i.name) || i.count < 1 || i.count > TargetStages.Pre.MAX_COUNT)
 			|| ActiveTarget.nonNull(tools).stream().anyMatch(RunHint::badName) || ActiveTarget.nonNull(objects).contains(null);
 	}
