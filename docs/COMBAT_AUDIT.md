@@ -3521,7 +3521,7 @@ Evidence:
 
 **Retain.** Desert Treasure II: the Ancient Guardian, the four Forgotten bosses, Kasonde, 2 minutes with Jhallan, the Mysterious Figure, then Sliske's four wights in a row.
 
-Quest stage lines: 1.1, 3.0, 3.2, 4.1, 5.2, 9.2, 9.3, 10.0, 10.2, 10.3.
+Quest stage lines: 1.1, 2.4, 3.0, 3.2, 4.1, 5.2, 9.2, 9.3, 10.0, 10.2, 10.3.
 
 Assumptions:
 
