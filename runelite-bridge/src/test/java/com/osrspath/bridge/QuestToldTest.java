@@ -28,6 +28,68 @@ public class QuestToldTest
 		assertTrue("the same words again change nothing", !stage.count(v -> v.getVarbit() == 1 ? 1 : 0));
 	}
 
+	/** What the card says once the game showed the text. */
+	private static String after(String step, String key, String... texts)
+	{
+		TargetStages.Stage stage = ActiveStepsTest.all().stream().filter(s -> step.equals(s.target.getStepId())).findFirst().get().target.getGuide().getStage();
+		java.util.Map<String, Integer> kept = new java.util.HashMap<>();
+		for (String text : texts)
+		{
+			for (QuestTold told : stage.getTold())
+			{
+				for (QuestCount.Assigned v : told.getVars())
+				{
+					Integer n = v.heard(text);
+					if (n != null)
+					{
+						kept.put(v.key(), n);
+					}
+				}
+			}
+		}
+		stage.count(v -> v.getSaid() == null ? 0 : kept.getOrDefault(v.key(), -1));
+		return stage.getStages().stream().flatMap(s -> s.getSteps().stream()).filter(l -> key.equals(l.getK())).findFirst().get().getT();
+	}
+
+	@Test
+	public void answersTheGameShowedOnceStayOnTheCard()
+	{
+		String flag = "You can see a tattered flag blowing in the wind. The ";
+		String ship = after("S9-33", "dyeFlags", flag + "skull emblem is coloured red.", flag + "top half of the flag is coloured blue.");
+		assertTrue(ship, ship.contains("skull emblem red, top half blue, bottom half."));
+		String valves = after("S9-156", "valveStep", "For the tree to be healthy, it requires 29 gallons of water.");
+		assertTrue(valves, valves.contains("set the north valve to 3 and the south valve to 2."));
+		// Quest Helper's own examples of the door's code.
+		assertTrue(after("S9-122", "metalDoorSolver", "It reads IFCB.").contains("with 0, 2, 3, 5."));
+		assertTrue(after("S9-122", "metalDoorSolver", "It reads BIAF.").contains("with 1, 3, 4, 2."));
+	}
+
+	@Test
+	public void theRiddleNamesTheFluid()
+	{
+		String[] riddle = {"A", "B", "B", "C", "D", "E"};
+		for (String[] of : new String[][] {{"A", "fluid 1"}, {"B", "fluid 2"}, {"C", "fluid 3"}, {"E", "fluid 4"}, {"D", "fluid 5"}})
+		{
+			String text = String.format("%s is directly left of %s.\n%s is next to %s.\n%s is directly right of %s.\n", (Object[]) riddle).replaceAll("\\b" + of[0] + "\\b", "Cleansing fluid");
+			String line = after("S9-34", "potionPuzzle", text);
+			assertTrue(text + line, line.contains("Take " + of[1] + " ("));
+		}
+	}
+
+	@Test
+	public void theTowersTextsOpenItsChests()
+	{
+		String white = "<col=FAF9F6>";
+		String book = after("S9-116", "openKeywordChestSouthWest", "I arrived at the tower, " + white + "Disconcerted</col> and full\nof nerves, with no sign of " + white
+			+ "Nature</col>\nI prayed to " + white + "Obey</col> and\n" + white + "Invoke</col> the Final Dawn.");
+		assertTrue(book, book.contains("The passcode is D, N, O, I."));
+		String verse = "<col=faf9f6>";
+		String arrows = after("S9-116", "inputArrows", verse + "Takam</col> the sun\n" + verse + "Makt</col> the wind\n" + verse + "Takam</col> again\n" + verse + "Silam</col> the end");
+		assertTrue(arrows, arrows.contains("in right, up, right, left to open"));
+		String phrase = after("S9-116", "tellJanusPasscode", "Moki - Huka - Ami");
+		assertTrue(phrase, phrase.contains("→ “Moki” → “Huka” → “Ami”"));
+	}
+
 	@Test
 	public void anEmptyOrUnknownPlaceIsNoWord()
 	{

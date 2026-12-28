@@ -12,7 +12,7 @@ class QuestTold
 	/** The words of a quest line that the answer replaces. */
 	private String say;
 	/** Each value is a place in the list of words. */
-	private List<QuestCount.Var> vars;
+	private List<QuestCount.Assigned> vars;
 	/** An empty word is no answer yet. */
 	private List<String> words;
 	/** What the player says or clicks before the words are asked one by one as dialogue options; null when they are no options. */
@@ -28,7 +28,7 @@ class QuestTold
 	List<String> picked(ToIntFunction<QuestCount.Var> read)
 	{
 		List<Integer> at = vars.stream().map(read::applyAsInt).collect(Collectors.toList());
-		if ((at.size() > 1 && at.stream().distinct().count() == 1) || at.stream().anyMatch(i -> i < 0 || i >= words.size() || words.get(i).isEmpty()))
+		if ((at.size() > 1 && vars.get(0).getSaid() == null && at.stream().distinct().count() == 1) || at.stream().anyMatch(i -> i < 0 || i >= words.size() || words.get(i).isEmpty()))
 		{
 			return null;
 		}

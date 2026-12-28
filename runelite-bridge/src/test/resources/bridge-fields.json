@@ -104,6 +104,8 @@
  "guide.stage.told[].vars[].varp",
  "guide.stage.told[].vars[].varbit",
  "guide.stage.told[].vars[].said",
+ "guide.stage.told[].vars[].names",
+ "guide.stage.told[].vars[].until",
  "guide.stage.told[].words",
  "guide.stage.told[].start",
  "guide.stage.banks",

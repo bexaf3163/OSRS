@@ -56,7 +56,7 @@ class QuestCount
 	@EqualsAndHashCode(callSuper = true)
 	static class Assigned extends Var
 	{
-		/** A name follows the words instead of a number: its place in this list, counted from 1. */
+		/** A name follows the words instead of a number: its place in this list, counted from 1. Names may be patterns, which also see the words before (since 2.323.0). */
 		private List<String> names;
 		/** After these words nothing is assigned any more: 0. */
 		private String until;
@@ -69,15 +69,21 @@ class QuestCount
 				return super.heard(line);
 			}
 			int at = line.toLowerCase(Locale.ROOT).indexOf(getSaid().toLowerCase(Locale.ROOT));
-			String rest = at < 0 ? "" : line.substring(at + getSaid().length());
-			for (int i = 0; i < names.size(); i++)
+			for (int i = 0; at >= 0 && i < names.size(); i++)
 			{
-				if (rest.startsWith(names.get(i)))
+				if (Pattern.compile(names.get(i)).matcher(line).region(at + getSaid().length(), line.length()).useTransparentBounds(true).lookingAt())
 				{
 					return i + 1;
 				}
 			}
 			return until != null && line.contains(until) ? 0 : null;
+		}
+
+		/** The 4 letters of one code are 4 values after the same words. */
+		@Override
+		String key()
+		{
+			return names == null ? super.key() : super.key() + names.hashCode();
 		}
 
 		@Override

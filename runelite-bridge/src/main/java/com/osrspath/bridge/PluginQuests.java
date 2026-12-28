@@ -5,6 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import javax.swing.SwingUtilities;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.Client;
@@ -63,6 +64,38 @@ final class PluginQuests
 				}
 			}
 		}
+	}
+
+	/** Windows with a text to read: an answer in a note counts like one an NPC said. */
+	static final Set<Integer> NOTES = Set.of(InterfaceID.NOTE, InterfaceID.LONGSCROLL, InterfaceID.BOOK, InterfaceID.MESSAGESCROLL, InterfaceID.MESSAGESCROLL_HANDWRITING, InterfaceID.LETTERSCROLL,
+		InterfaceID.SCROLL);
+	private int note = -1;
+	private int noteTick;
+
+	/** The game fills the window after it opens it, so the text is read one tick later. */
+	void openedNote(int group)
+	{
+		note = group;
+		noteTick = plugin.debug.tickCount + 1;
+	}
+
+	void readNote()
+	{
+		if (note < 0 || plugin.debug.tickCount < noteTick)
+		{
+			return;
+		}
+		StringBuilder text = new StringBuilder();
+		for (int child = 0; child < 200; child++)
+		{
+			List<String> t = qhFacts().widget(note, child, false);
+			if (t != null && !t.get(0).isEmpty())
+			{
+				text.append(t.get(0).replace("<br>", " ")).append('\n');
+			}
+		}
+		note = -1;
+		heard(text.toString());
 	}
 
 	/** The words of a line of this stage that its dialogue asks for one by one; null for none. */

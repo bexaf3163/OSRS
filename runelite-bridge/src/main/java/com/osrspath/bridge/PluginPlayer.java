@@ -710,10 +710,10 @@ final class PluginPlayer
 			{
 				plugin.quests.planted();
 			}
-			// A finished contract is told in the chat box.
-			if (t == ChatMessageType.DIALOG || t == ChatMessageType.GAMEMESSAGE)
+			// A finished contract is told in the chat box, the colours of a flag in a message box.
+			if (t == ChatMessageType.DIALOG || t == ChatMessageType.GAMEMESSAGE || t == ChatMessageType.MESBOX)
 			{
-				plugin.quests.heard(Text.removeTags(msg));
+				plugin.quests.heard(Text.removeTags(msg.replace("<br>", " ")));
 				plugin.quests.started(msg);
 			}
 			if (plugin.config.telemetryDetail() && plugin.debug.telBudget("chat", 150))
@@ -736,6 +736,10 @@ final class PluginPlayer
 		if (e.getGroupId() == InterfaceID.QUESTJOURNAL)
 		{
 			plugin.quests.journalReadTick = plugin.debug.tickCount + 2;
+		}
+		else if (PluginQuests.NOTES.contains(e.getGroupId()))
+		{
+			plugin.quests.openedNote(e.getGroupId());
 		}
 		else if (e.getGroupId() == InterfaceID.CHATMENU && plugin.config.telemetryDetail())
 		{

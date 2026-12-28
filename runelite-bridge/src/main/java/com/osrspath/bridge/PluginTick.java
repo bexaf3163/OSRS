@@ -209,6 +209,7 @@ final class PluginTick
 				plugin.quests.journalReadTick = -1;
 				plugin.quests.readJournal();
 			}
+			plugin.quests.readNote();
 			plugin.quests.qhTick();
 			plugin.navigation.refreshRows();
 			// The training view ends by itself two minutes after the last XP, or when the bank opens: nothing else would refresh a player standing still.

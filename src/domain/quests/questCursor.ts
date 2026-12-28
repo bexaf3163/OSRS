@@ -37,7 +37,7 @@ function wordsTold(step: Step, values: readonly number[] | undefined): QuestInst
   let at = 1 + Object.values(counts ?? {}).reduce((n, count) => n + count.vars.length, 0);
   return told.map(({ vars, words }) => {
     const read = values.slice(at, at += vars.length), picked = read.map((v) => words[v]);
-    return picked.every(Boolean) && (read.length < 2 || new Set(read).size > 1) ? picked.join(', ') : null;
+    return picked.every(Boolean) && (read.length < 2 || vars[0]!.said || new Set(read).size > 1) ? picked.join(', ') : null;
   });
 }
 

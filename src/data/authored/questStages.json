@@ -51843,6 +51843,11 @@
    ]
   },
   "S9-33": {
+   "told": [
+    {"say": "skull emblem", "vars": [{"said": "The skull emblem", "names": [" (?:of the flag )?is coloured red", " (?:of the flag )?is coloured blue", " (?:of the flag )?is coloured yellow", " (?:of the flag )?is coloured orange", " (?:of the flag )?is coloured green", " (?:of the flag )?is coloured purple"]}], "words": ["", "skull emblem red", "skull emblem blue", "skull emblem yellow", "skull emblem orange", "skull emblem green", "skull emblem purple"]},
+    {"say": "top half", "vars": [{"said": "The top half", "names": [" (?:of the flag )?is coloured red", " (?:of the flag )?is coloured blue", " (?:of the flag )?is coloured yellow", " (?:of the flag )?is coloured orange", " (?:of the flag )?is coloured green", " (?:of the flag )?is coloured purple"]}], "words": ["", "top half red", "top half blue", "top half yellow", "top half orange", "top half green", "top half purple"]},
+    {"say": "bottom half", "vars": [{"said": "The bottom half", "names": [" (?:of the flag )?is coloured red", " (?:of the flag )?is coloured blue", " (?:of the flag )?is coloured yellow", " (?:of the flag )?is coloured orange", " (?:of the flag )?is coloured green", " (?:of the flag )?is coloured purple"]}], "words": ["", "bottom half red", "bottom half blue", "bottom half yellow", "bottom half orange", "bottom half green", "bottom half purple"]}
+   ],
    "var": [
     "varbit",
     217
@@ -52137,8 +52142,8 @@
        }
       },
       {
-       "t": "Climb the mast to see the flag colours, then dye the model ship's flag to match them.",
-       "s": "Dye the model ship's flag in the mast's three colours.",
+       "t": "Search the mast at the top of the ship for the 3 flag colours. Then use dyes on the model ship to match them: skull emblem, top half, bottom half.",
+       "s": "Dye the model ship: skull emblem, top half, bottom half",
        "k": "dyeFlags"
       },
       {
@@ -52561,6 +52566,9 @@
    ]
   },
   "S9-34": {
+   "told": [
+    {"say": "the fluid they name", "vars": [{"said": "Cleansing fluid", "names": [" is directly left of", " is next to|(?<=directly left of Cleansing fluid)", "(?<=next to Cleansing fluid)", "(?<=directly right of Cleansing fluid)", " is directly right of"]}], "words": ["", "fluid 1 (far left)", "fluid 2 (middle left)", "fluid 3 (middle)", "fluid 4 (middle right)", "fluid 5 (far right)"]}
+   ],
    "var": [
     "varbit",
     7796
@@ -52842,8 +52850,8 @@
        "k": "doPowerPuzzle"
       },
       {
-       "t": "Upstairs, read the old notes in the east cupboard, take the fluid the riddle names from the north table and use it on the refinery to the south. A wrong fluid hits for 25 or more and poisons.",
-       "s": "Use the fluid the old notes name on the refinery.",
+       "t": "Upstairs, read the old notes in the east cupboard. Take the fluid they name from the north table and use it on the refinery to the south. A wrong fluid hits for 25 or more and poisons.",
+       "s": "Use the fluid they name on the refinery",
        "k": "potionPuzzle"
       },
       {
@@ -52944,8 +52952,8 @@
        "k": "doPowerPuzzle"
       },
       {
-       "t": "Upstairs, read the old notes in the east cupboard, take the fluid the riddle names from the north table and use it on the refinery to the south. A wrong fluid hits for 25 or more and poisons.",
-       "s": "Use the fluid the old notes name on the refinery.",
+       "t": "Upstairs, read the old notes in the east cupboard. Take the fluid they name from the north table and use it on the refinery to the south. A wrong fluid hits for 25 or more and poisons.",
+       "s": "Use the fluid they name on the refinery",
        "k": "potionPuzzle"
       },
       {
@@ -53046,8 +53054,8 @@
        "k": "doPowerPuzzle"
       },
       {
-       "t": "Upstairs, read the old notes in the east cupboard, take the fluid the riddle names from the north table and use it on the refinery to the south. A wrong fluid hits for 25 or more and poisons.",
-       "s": "Use the fluid the old notes name on the refinery.",
+       "t": "Upstairs, read the old notes in the east cupboard. Take the fluid they name from the north table and use it on the refinery to the south. A wrong fluid hits for 25 or more and poisons.",
+       "s": "Use the fluid they name on the refinery",
        "k": "potionPuzzle"
       },
       {
@@ -53148,8 +53156,8 @@
        "k": "doPowerPuzzle"
       },
       {
-       "t": "Upstairs, read the old notes in the east cupboard, take the fluid the riddle names from the north table and use it on the refinery to the south. A wrong fluid hits for 25 or more and poisons.",
-       "s": "Use the fluid the old notes name on the refinery.",
+       "t": "Upstairs, read the old notes in the east cupboard. Take the fluid they name from the north table and use it on the refinery to the south. A wrong fluid hits for 25 or more and poisons.",
+       "s": "Use the fluid they name on the refinery",
        "k": "potionPuzzle"
       },
       {
@@ -158809,6 +158817,13 @@
    ]
   },
   "S9-116": {
+   "told": [
+    {"say": "the first letters of the white words in the book", "vars": [{"said": "<col=FAF9F6>", "names": ["A", "D", "E", "I", "L", "N", "O", "P", "R", "T", "W"]}, {"said": "<col=FAF9F6>", "names": ["(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){1}A", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){1}D", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){1}E", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){1}I", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){1}L", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){1}N", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){1}O", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){1}P", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){1}R", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){1}T", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){1}W"]}, {"said": "<col=FAF9F6>", "names": ["(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){2}A", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){2}D", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){2}E", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){2}I", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){2}L", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){2}N", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){2}O", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){2}P", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){2}R", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){2}T", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){2}W"]}, {"said": "<col=FAF9F6>", "names": ["(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){3}A", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){3}D", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){3}E", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){3}I", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){3}L", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){3}N", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){3}O", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){3}P", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){3}R", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){3}T", "(?:(?:[^<]|<(?!col=FAF9F6>))*<col=FAF9F6>){3}W"]}], "words": ["", "A", "D", "E", "I", "L", "N", "O", "P", "R", "T", "W"]},
+    {"say": "the order the poem gives", "vars": [{"said": "<col=faf9f6>", "names": ["Makt", "Takam", "Uitt", "Silam"]}, {"said": "<col=faf9f6>", "names": ["(?:(?:[^<]|<(?!col=faf9f6>))*<col=faf9f6>){1}Makt", "(?:(?:[^<]|<(?!col=faf9f6>))*<col=faf9f6>){1}Takam", "(?:(?:[^<]|<(?!col=faf9f6>))*<col=faf9f6>){1}Uitt", "(?:(?:[^<]|<(?!col=faf9f6>))*<col=faf9f6>){1}Silam"]}, {"said": "<col=faf9f6>", "names": ["(?:(?:[^<]|<(?!col=faf9f6>))*<col=faf9f6>){2}Makt", "(?:(?:[^<]|<(?!col=faf9f6>))*<col=faf9f6>){2}Takam", "(?:(?:[^<]|<(?!col=faf9f6>))*<col=faf9f6>){2}Uitt", "(?:(?:[^<]|<(?!col=faf9f6>))*<col=faf9f6>){2}Silam"]}, {"said": "<col=faf9f6>", "names": ["(?:(?:[^<]|<(?!col=faf9f6>))*<col=faf9f6>){3}Makt", "(?:(?:[^<]|<(?!col=faf9f6>))*<col=faf9f6>){3}Takam", "(?:(?:[^<]|<(?!col=faf9f6>))*<col=faf9f6>){3}Uitt", "(?:(?:[^<]|<(?!col=faf9f6>))*<col=faf9f6>){3}Silam"]}], "words": ["", "up", "right", "down", "left"]},
+    {"say": "the first word", "vars": [{"said": " - ", "names": ["(?<=Chua - )", "(?<=Moki - )", "(?<=Lini - )", "(?<=Kualt - )"]}], "words": ["", "Chua", "Moki", "Lini", "Kualt"]},
+    {"say": "the second word", "vars": [{"said": " - ", "names": ["Chaki - ", "Koma - ", "Ueai - ", "Huka - "]}], "words": ["", "Chaki", "Koma", "Ueai", "Huka"]},
+    {"say": "the third word", "vars": [{"said": " - ", "names": ["[A-Za-z]+ - Iknil", "[A-Za-z]+ - Kemo", "[A-Za-z]+ - Ami", "[A-Za-z]+ - Ikam"]}], "words": ["", "Iknil", "Kemo", "Ami", "Ikam"]}
+   ],
     "encounters": [{ "foe": "Emissary Brawler", "throughLine": "completeCombatTrial" }, { "foe": "Emissary Conjurer", "throughLine": "completeCombatTrial" }],
    "var": [
     "varbit",
@@ -159458,7 +159473,7 @@
       },
       {
        "t": "Open the south-west chest. The passcode is the first letters of the white words in the book.",
-       "s": "Open the south-west chest with the book's passcode.",
+       "s": "Open the chest with the first letters of the white words in the book",
        "k": "openKeywordChestSouthWest"
       },
       {
@@ -159488,7 +159503,7 @@
       },
       {
        "t": "Enter the arrows in the order the poem gives to open the north-west chest.",
-       "s": "Enter the arrow code from the poem.",
+       "s": "Enter the arrows in the order the poem gives",
        "k": "inputArrows"
       },
       {
@@ -159502,8 +159517,8 @@
        "k": "readCompletedNote"
       },
       {
-       "t": "Tell Forebearer Janus the pass phrase to complete the first trial.",
-       "s": "Tell Forebearer Janus the pass phrase.",
+       "t": "Tell Forebearer Janus the pass phrase to complete the first trial. Dialogue: “About that passphrase...” → “the first word” → “the second word” → “the third word”",
+       "s": "Tell Janus the first word, the second word and the third word",
        "k": "tellJanusPasscode",
        "hl": {
         "npc": [
@@ -159532,8 +159547,8 @@
        }
       },
       {
-       "t": "Tell Forebearer Janus the pass phrase to complete the first trial.",
-       "s": "Tell Forebearer Janus the pass phrase.",
+       "t": "Tell Forebearer Janus the pass phrase to complete the first trial. Dialogue: “About that passphrase...” → “the first word” → “the second word” → “the third word”",
+       "s": "Tell Janus the first word, the second word and the third word",
        "k": "tellJanusPasscode",
        "hl": {
         "npc": [
@@ -159592,8 +159607,8 @@
        }
       },
       {
-       "t": "Tell Forebearer Janus the pass phrase to complete the first trial.",
-       "s": "Tell Forebearer Janus the pass phrase.",
+       "t": "Tell Forebearer Janus the pass phrase to complete the first trial. Dialogue: “About that passphrase...” → “the first word” → “the second word” → “the third word”",
+       "s": "Tell Janus the first word, the second word and the third word",
        "k": "tellJanusPasscode",
        "hl": {
         "npc": [
@@ -169654,6 +169669,9 @@
    ]
   },
   "S9-122": {
+   "told": [
+    {"say": "the 4 digits for its letters", "vars": [{"said": "It reads ", "names": ["[A-I]{0}[I]", "[A-I]{0}[BF]", "[A-I]{0}[G]", "(?!)", "[A-I]{0}[D]", "(?!)", "[A-I]{0}[ACE]", "(?!)", "[A-I]{0}[H]", "(?!)"]}, {"said": "It reads ", "names": ["(?!)", "(?!)", "[A-I]{1}[F]", "[A-I]{1}[BEGHI]", "(?!)", "(?!)", "[A-I]{1}[D]", "(?!)", "[A-I]{1}[C]", "[A-I]{1}[A]"]}, {"said": "It reads ", "names": ["[A-I]{2}[B]", "[A-I]{2}[H]", "(?!)", "[A-I]{2}[C]", "[A-I]{2}[AE]", "(?!)", "[A-I]{2}[G]", "[A-I]{2}[D]", "(?!)", "[A-I]{2}[FI]"]}, {"said": "It reads ", "names": ["[A-I]{3}[D]", "(?!)", "[A-I]{3}[CFG]", "(?!)", "[A-I]{3}[EH]", "[A-I]{3}[B]", "(?!)", "[A-I]{3}[A]", "(?!)", "[A-I]{3}[I]"]}], "words": ["", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]}
+   ],
    "var": [
     "varbit",
     11479
@@ -171350,8 +171368,8 @@
        }
       },
       {
-       "t": "Open the metal doors with the code from the code key.",
-       "s": "Open the metal doors with the code from the code key.",
+       "t": "Read the code key, then open the metal doors with the 4 digits for its letters. The decoder strips show them: put strip 1 on the first letter, strip 2 on the second, and so on.",
+       "s": "Open the metal doors with the 4 digits for its letters",
        "k": "metalDoorSolver"
       }
      ]
@@ -171510,8 +171528,8 @@
        }
       },
       {
-       "t": "Open the metal doors with the code from the code key.",
-       "s": "Open the metal doors with the code from the code key.",
+       "t": "Read the code key, then open the metal doors with the 4 digits for its letters. The decoder strips show them: put strip 1 on the first letter, strip 2 on the second, and so on.",
+       "s": "Open the metal doors with the 4 digits for its letters",
        "k": "metalDoorSolver"
       }
      ]
@@ -221110,6 +221128,10 @@
    ]
   },
   "S9-156": {
+   "told": [
+    {"say": "the north valve", "vars": [{"said": "it requires ", "names": ["(?:0|4|8|12|16|20) gallon", "(?:7|11|15|19|23|27) gallon", "(?:14|18|22|26|30|34) gallon", "(?:21|25|29|33|37|41) gallon", "(?:28|32|36|40|44|48) gallon", "(?:35|39|43|47|51|55) gallon"]}], "words": ["", "the north valve to 0", "the north valve to 1", "the north valve to 2", "the north valve to 3", "the north valve to 4", "the north valve to 5"]},
+    {"say": "the south valve", "vars": [{"said": "it requires ", "names": ["(?:0|7|14|21|28|35) gallon", "(?:4|11|18|25|32|39) gallon", "(?:8|15|22|29|36|43) gallon", "(?:12|19|26|33|40|47) gallon", "(?:16|23|30|37|44|51) gallon", "(?:20|27|34|41|48|55) gallon"]}], "words": ["", "the south valve to 0", "the south valve to 1", "the south valve to 2", "the south valve to 3", "the south valve to 4", "the south valve to 5"]}
+   ],
    "var": [
     "varbit",
     7255
@@ -222947,8 +222969,8 @@
      "at": 106,
      "do": [
       {
-       "t": "Set both valves so that 7 times the north one plus 4 times the south one makes the number of the note. For 29 it is north 3 and south 2.",
-       "s": "Set the north and south valves to the note's number",
+       "t": "Read the old note, then set the north valve and the south valve. 7 times the north number plus 4 times the south one makes the gallons of the note. For 29 it is 3 and 2.",
+       "s": "Set the north valve and the south valve by the note",
        "k": "valveStep"
       }
      ]
@@ -222957,8 +222979,8 @@
      "at": 108,
      "do": [
       {
-       "t": "Set both valves so that 7 times the north one plus 4 times the south one makes the number of the note. For 29 it is north 3 and south 2.",
-       "s": "Set the north and south valves to the note's number",
+       "t": "Read the old note, then set the north valve and the south valve. 7 times the north number plus 4 times the south one makes the gallons of the note. For 29 it is 3 and 2.",
+       "s": "Set the north valve and the south valve by the note",
        "k": "valveStep"
       }
      ]
@@ -222967,8 +222989,8 @@
      "at": 110,
      "do": [
       {
-       "t": "Set both valves so that 7 times the north one plus 4 times the south one makes the number of the note. For 29 it is north 3 and south 2.",
-       "s": "Set the north and south valves to the note's number",
+       "t": "Read the old note, then set the north valve and the south valve. 7 times the north number plus 4 times the south one makes the gallons of the note. For 29 it is 3 and 2.",
+       "s": "Set the north valve and the south valve by the note",
        "k": "valveStep"
       }
      ]

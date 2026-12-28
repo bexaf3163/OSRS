@@ -27,7 +27,7 @@ const FIELDS = [
   'guide.notes', 'guide.stage', 'guide.stage.kind', 'guide.stage.id',
   'guide.stage.counts', 'guide.stage.counts[].item', 'guide.stage.counts[].of', 'guide.stage.counts[].from', 'guide.stage.counts[].say',
   'guide.stage.counts[].vars', 'guide.stage.counts[].vars[].varp', 'guide.stage.counts[].vars[].varbit', 'guide.stage.counts[].vars[].said',
-  'guide.stage.told', 'guide.stage.told[].say', 'guide.stage.told[].vars', 'guide.stage.told[].vars[].varp', 'guide.stage.told[].vars[].varbit', 'guide.stage.told[].vars[].said', 'guide.stage.told[].words', 'guide.stage.told[].start',
+  'guide.stage.told', 'guide.stage.told[].say', 'guide.stage.told[].vars', 'guide.stage.told[].vars[].varp', 'guide.stage.told[].vars[].varbit', 'guide.stage.told[].vars[].said', 'guide.stage.told[].vars[].names', 'guide.stage.told[].vars[].until', 'guide.stage.told[].words', 'guide.stage.told[].start',
   'guide.stage.banks', 'guide.stage.banks[].x', 'guide.stage.banks[].y', 'guide.stage.banks[].plane', 'guide.stage.banks[].label',
   'guide.stage.stages', 'guide.stage.stages[].at', 'guide.stage.stages[].go', 'guide.stage.stages[].items',
   'guide.stage.stages[].items[].name', 'guide.stage.stages[].items[].id', 'guide.stage.stages[].items[].count', 'guide.stage.stages[].items[].where',
