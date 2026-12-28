@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { dist } from './banks';
-import { surfaceOf, tripEnd } from './entrances';
+import { hasWayOut, inOneCave, surfaceOf, tripEnd } from './entrances';
 
 const at = (x: number, y: number, plane = 0) => ({ x, y, plane });
 const EXCHANGE = at(3165, 3487);
@@ -31,4 +31,10 @@ it('a trip to a place below ends at its way in; an unknown way stays unknown', (
   const outdoors = { x: 3222, y: 3218, plane: 0 }, nowhere = { x: 2400, y: 7000, plane: 0 };
   expect(tripEnd(outdoors)).toBe(outdoors);
   expect(tripEnd(nowhere)).toBe(nowhere);
+});
+
+it('a trip starts in a cave whose way out is known, and never inside the right cave', () => {
+  const mine = at(3060, 9776), shop = at(2996, 9830), sewers = at(3237, 9858);
+  expect([mine, at(3222, 3218), at(1650, 4820), at(1000, 9400)].map(hasWayOut)).toEqual([true, true, false, false]);
+  expect([inOneCave(mine, shop), inOneCave(mine, sewers), inOneCave(mine, at(3061, 3376))]).toEqual([true, false, false]);
 });

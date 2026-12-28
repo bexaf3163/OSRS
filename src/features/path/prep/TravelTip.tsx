@@ -12,7 +12,7 @@ import { stepPlaces } from '../../../domain/travel/stepPlaces';
 import { travelOptions, type Point } from '../../../domain/travel/travel';
 import { fairyRingsUnlocked, oneTimeUsedOf, travelInputOf } from '../../../domain/travel/travelInput';
 import { travelTip } from '../../../domain/readiness/tips';
-import { tripEnd } from '../../../domain/travel/entrances';
+import { hasWayOut, inOneCave, tripEnd } from '../../../domain/travel/entrances';
 import { isOverworld } from '../../../domain/travel/instances';
 import { lastTransport, subscribeTransport, transportSources } from '../../../domain/readiness/liveTransport';
 
@@ -41,7 +41,7 @@ export function TravelTip({ step }: { step: Step }) {
     const r = decision.recommended;
     return r ? <p className="small status-tip" role="note">{r.text}{r.check ? ` — ${r.check}` : ''}</p> : null;
   }
-  if (!live || !places.length || !seen || seen.stepId !== step.id || !seen.pos || !isOverworld(seen.pos) || !isOverworld(places[0])) return null;
+  if (!live || !places.length || !seen || seen.stepId !== step.id || !seen.pos || !hasWayOut(seen.pos) || inOneCave(seen.pos, stepPlaces(step)[0]) || !isOverworld(places[0])) return null;
   const options = travelOptions(travelInputOf({
     from: seen.pos, to: places[0], levels: progress.levels, stats, gear, owned, priceOf: prices.priceOf, mode, homeCooldownSec: seen.homeCooldown, fairyRings: fairyRingsUnlocked(progress, questsDone), oneTimeUsed: oneTimeUsedOf(progress), questsDone,
     ...(seen.homeKnown !== null ? { homeCooldownKnown: seen.homeKnown } : {}), spellbook: seen.spellbook, chronicleCharges: seen.charges, sourceOf: transportSources(player, prices.priceOf),

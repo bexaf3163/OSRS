@@ -112,8 +112,17 @@ describe('the transport line of the game card', () => {
     expect(decide({ pos: null, step: 'S3-05', bag: [], bank: null })).toMatchObject({ skipped: 'no_position', recommended: null });
   });
 
-  it('a point off the world map (a dungeon) is not routed over', () => {
-    const d = decide({ pos: at(3060, 9776), step: 'S5-01', bag: [['Chronicle', 1]], bank: {} });
+  it('from a cave the advice counts the way out', () => {
+    // The Dwarven Mine opens by Falador.
+    const mine = decide({ pos: at(3060, 9776), step: 'S5-01', bag: [], bank: {} }), door = decide({ pos: at(3061, 3376), step: 'S5-01', bag: [], bank: {} });
+    expect(mine.skipped).toBeUndefined();
+    expect(mine.walkTiles!).toBeGreaterThan(door.walkTiles!);
+    // A teleport is cast down there just as well.
+    expect(decide({ pos: at(3060, 9776), step: 'S5-01', bag: [['Air rune', 3], ['Fire rune', 1], ['Law rune', 1]], bank: {} }).recommended?.text).toMatch(/Varrock Teleport/);
+  });
+
+  it('a point in an instance is not routed over', () => {
+    const d = decide({ pos: at(1650, 4820), step: 'S5-01', bag: [['Chronicle', 1]], bank: {} });
     expect(d).toMatchObject({ skipped: 'off_map', recommended: null });
   });
 

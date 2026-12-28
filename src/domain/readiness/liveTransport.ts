@@ -9,7 +9,7 @@ import type { Step } from '../../types';
 import type { QuestInstruction } from '../../services/runeliteBridge';
 import { items as itemData } from '../../data';
 import { nameKey } from '../items/itemKey';
-import { tripEnd } from '../travel/entrances';
+import { hasWayOut, inOneCave, tripEnd } from '../travel/entrances';
 import { isInstancedPoint, isOverworld } from '../travel/instances';
 import type { PlayerState } from '../player/playerState';
 import { planSources } from '../prep/sourceRouter';
@@ -24,7 +24,7 @@ import { SUPPLY_MIN_TOTAL_TILES, savedText, type SupplyItem, type TravelSupplies
 import { STORAGE_KEYS } from '../persistence/storageKeys';
 
 /** Where the transport has to bring the player: the tile of the quest line the game confirms, otherwise the step's own place. */
-export interface TransportTarget { point: Point & { label?: string }; source: 'instruction' | 'step' }
+export interface TransportTarget { point: Point & { label?: string }; source: 'instruction' | 'step'; /** The place itself, which may lie in a cave. */ place: Point }
 
 /**
  * The objective of the step right now. The quest line the plugin confirms (its own cursor, never a temporary arrow: a stop at a shop or a bank is not the
@@ -32,9 +32,9 @@ export interface TransportTarget { point: Point & { label?: string }; source: 'i
  */
 export function transportTarget(step: Step, instruction: QuestInstruction | null): TransportTarget | null {
   const sub = instruction && !instruction.peeking ? instructionSubStep(step, instruction) : null;
-  if (sub?.target) return { point: tripEnd({ x: sub.target.x, y: sub.target.y, plane: sub.target.plane, label: sub.target.label }), source: 'instruction' };
+  if (sub?.target) return { point: tripEnd({ x: sub.target.x, y: sub.target.y, plane: sub.target.plane, label: sub.target.label }), source: 'instruction', place: sub.target };
   const place = stepPlaces(step)[0];
-  return place ? { point: tripEnd({ x: place.x, y: place.y, plane: place.plane, label: place.label }), source: 'step' } : null;
+  return place ? { point: tripEnd({ x: place.x, y: place.y, plane: place.plane, label: place.label }), source: 'step', place } : null;
 }
 
 const detailByName = new Map(itemData.map((i) => [nameKey(i.nameEn), i]));
@@ -111,7 +111,7 @@ export const AHEAD_NEAR_TILES = 30;
  */
 function prepareAhead(i: TransportInput, pos: Point, to: Point, sources: TravelInputSources, log: (d: DetourDecision) => void): { rec: RecommendedTransport; verdicts: TransportVerdict[]; next: Step; nextTo: Point & { label?: string } } | null {
   const next = i.nextStep;
-  const nextTo = next ? stepPlaces(next)[0] : undefined;
+  const nextTo = next ? stepPlaces(next).map(tripEnd)[0] : undefined;
   if (!next || !nextTo || !isOverworld(nextTo) || isInstancedPoint(nextTo)) return null;
   // The next leg as it will be walked: from this step's place, with what is in the bag now and nothing fetched on that leg.
   const { sourceOf: _none, ...plain } = sources;
@@ -321,7 +321,7 @@ export function supplyStop(supplies: TravelSupplies, pos: Point, to: Point, who:
 
 /**
  * The decision for the step shown in the game. Unknown stays unknown: no position gives no recommendation, an unreported bank is never "empty",
- * and a point off the world map (a dungeon, an instance) is not routed over.
+ * and a place in an instance, in an unknown cave or in the player's own cave is not routed to.
  */
 export function decideTransport(i: TransportInput): TransportDecision {
   const at = i.now ?? Date.now();
@@ -330,7 +330,7 @@ export function decideTransport(i: TransportInput): TransportDecision {
   if (!i.pos) return { ...base, skipped: 'no_position' };
   if (!target) return { ...base, skipped: 'no_target' };
   const to = target.point;
-  if (!isOverworld(i.pos) || !isOverworld(to) || isInstancedPoint(i.pos) || isInstancedPoint(to)) return { ...base, skipped: 'off_map' };
+  if (!hasWayOut(i.pos) || inOneCave(i.pos, target.place) || !isOverworld(to) || isInstancedPoint(to)) return { ...base, skipped: 'off_map' };
   const fetch: DetourDecision[] = [];
   const { step: _s, pos: _p, instruction: _q, nextStep: _n, now: _t, supplies: _u, walk: _w, ...sources } = i;
   const src: TravelInputSources = { ...sources, from: i.pos, to };

@@ -15,7 +15,7 @@ import { checkStatus } from '../../../services/runeliteBridge';
 import { fairyRingsUnlocked, oneTimeUsedOf, travelInputOf } from '../../../domain/travel/travelInput';
 import { stepPlaces } from '../../../domain/travel/stepPlaces';
 import { dist, NO_WALK, travelOptions, TRANSPORT, walkText, type Availability, type Point, type TravelInput, type TravelOption } from '../../../domain/travel/travel';
-import { tripEnd } from '../../../domain/travel/entrances';
+import { hasWayOut, inOneCave, tripEnd } from '../../../domain/travel/entrances';
 import { isOverworld } from '../../../domain/travel/instances';
 import { transportSources } from '../../../domain/readiness/liveTransport';
 import { RoadSupplies } from '../../shopping/RoadSupplies';
@@ -30,7 +30,7 @@ export function TravelPlan({ step }: { step: Step }) {
   const ahead = useDecisionWindow();
   const { prices, state: player } = usePlayerState();
   const { enabled, state, inGame, stats, gear, owned, navigate, questsDone } = useBridge();
-  const places = useMemo(() => stepPlaces(step).map(tripEnd), [step]);
+  const spots = useMemo(() => stepPlaces(step), [step]), places = useMemo(() => spots.map(tripEnd), [spots]);
   const [pos, setPos] = useState<Point | null>(null);
   const [homeCooldown, setHomeCooldown] = useState<number | null>(null);
   const [homeKnown, setHomeKnown] = useState<boolean | null>(null);
@@ -52,7 +52,7 @@ export function TravelPlan({ step }: { step: Step }) {
     spellbook, chronicleCharges: charges, sourceOf: transportSources(player, prices.priceOf),
   });
   const routeFor = async (from: Point, dest: Point) => {
-    if (!decision || !isOverworld(from) || !isOverworld(dest)) return;
+    if (!decision || !hasWayOut(from) || !isOverworld(dest)) return;
     const walk = await routedWalk(decision, from, dest, (w) => travelOptions({ ...inputOf(from, dest), walk: w }));
     setRouted({ key: pairKey(from, dest), walk });
   };
@@ -71,7 +71,7 @@ export function TravelPlan({ step }: { step: Step }) {
     setBusy(false);
   };
 
-  const onMap = Boolean(pos) && isOverworld(pos) && isOverworld(target);
+  const inside = pos && inOneCave(pos, spots[Math.min(to, places.length - 1)]), onMap = pos && !inside && hasWayOut(pos) && isOverworld(target);
   const walk = pos && routed?.key === pairKey(pos, target) ? routed.walk : undefined;
   const onFoot = pos && walk?.(pos, target);
   const all: TravelOption[] = pos && onMap ? travelOptions({ ...inputOf(pos, target), walk }) : [];
@@ -98,7 +98,7 @@ export function TravelPlan({ step }: { step: Step }) {
         <p className="muted small" role="status">The plugin did not report the position: plugin 2.12+ and the "levels and XP" sending turned on in its settings are needed.</p>
       )}
       {pos && !onMap && (
-        <p className="muted small">You or the target are underground or in an instance: a straight line over the world map cannot be counted there.</p>
+        <p className="muted small">{inside ? 'You are already in the right cave: follow the arrow in the game.' : 'You or the target are in an instance or in a cave with no known way out, so no way can be counted.'}</p>
       )}
       {pos && options.length > 0 && (
         <>

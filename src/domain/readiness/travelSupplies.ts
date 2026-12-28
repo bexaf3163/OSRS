@@ -10,6 +10,7 @@ import type { Step } from '../../types';
 import type { QuestInstruction } from '../../services/runeliteBridge';
 import { ownedRow, type OwnedState } from '../items/checklist';
 import { nameKey } from '../items/itemKey';
+import { hasWayOut, tripEnd } from '../travel/entrances';
 import { isInstancedPoint, isOverworld } from '../travel/instances';
 import { stepPlaces } from '../travel/stepPlaces';
 import { instructionSubStep } from '../quests/subStep';
@@ -128,11 +129,11 @@ export function roadLegs(inp: Pick<SupplyInput, 'steps' | 'from' | 'instruction'
   const legs: { stepId: string; from: Point; to: RouteTarget }[] = [];
   let at: Point | null = inp.from ?? null;
   inp.steps.forEach((step, n) => {
-    for (const t of stepTargets(step, n === 0 ? inp.instruction : null)) {
-      // A place underground or in an instance is not on the map: the player comes back up where they went down, so the road goes on from the last
-      // place on the surface.
-      if (!isOverworld(t) || isInstancedPoint(t)) continue;
-      if (at && isOverworld(at) && !isInstancedPoint(at)) legs.push({ stepId: step.id, from: at, to: t });
+    for (const place of stepTargets(step, n === 0 ? inp.instruction : null)) {
+      // A cave is reached and left through its way in. A place in an instance is not on the map: the road goes on from the last one that is.
+      const t = tripEnd(place);
+      if (!isOverworld(t) || isInstancedPoint(t) || (at?.x === t.x && at.y === t.y)) continue;
+      if (at && hasWayOut(at)) legs.push({ stepId: step.id, from: at, to: t });
       at = t;
     }
   });

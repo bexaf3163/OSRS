@@ -2,7 +2,7 @@
 
 import { majorLocationsJson as locationsJson } from '../../data';
 import { isSeparateArea } from './instances';
-import { surfaceOf } from './entrances';
+import { inOneCave, surfaceOf } from './entrances';
 import { layerOf } from './portals';
 import type { Point } from './network';
 import type { PlayerState } from '../player/playerState';
@@ -25,7 +25,7 @@ const straight = (a: { x: number; y: number }, b: { x: number; y: number }) => M
 /** The straight line, and through the entrance to a cave or a separate area: those are drawn thousands of tiles away from it. */
 export const dist = (a: Point, b: Point): number => {
   const from = layerOf(a.y), to = layerOf(b.y), line = straight(a, b);
-  if (from === to && (!from || line <= 200)) return line;
+  if ((!from && !to) || inOneCave(a, b)) return line;
   const up = surfaceOf(a), down = surfaceOf(b);
   return up.inside + straight(up, down) + down.inside + (Number(from > 0) + Number(to > 0)) * STAIRS_TILES_PER_FLOOR;
 };

@@ -42,15 +42,27 @@ export function tripEnd<P extends { x: number; y: number; plane: number }>(p: P)
   return up.known ? { ...p, x: up.x, y: up.y, plane: 0 } : p;
 }
 
-/** A cave is this wide at most: places further apart below are two caves. */
+/** The room of each square of the caves: free passages join its squares (npm run build-ways-in). */
+const ROOMS = new Map((portalsJson as unknown as { rooms: [number[], number[]][] }).rooms.flatMap(([, squares], room) => squares.map((square): [number, number] => [square, room])));
+/** Two places of an unknown cave this close count as one cave. */
 const ONE_CAVE = 200;
+/** Whether two places lie in one cave, so no trip over the surface leads from one to the other. */
+export function inOneCave(a: { x: number; y: number }, b: { x: number; y: number }): boolean {
+  if (!layerOf(a.y) || layerOf(a.y) !== layerOf(b.y)) return false;
+  const from = surfaceOf(a), to = surfaceOf(b), rooms = [ROOMS.get(squareOf(a)), ROOMS.get(squareOf(b))];
+  // Rooms behind a locked door share the hole.
+  if (from.known && to.known && from.x === to.x && from.y === to.y) return true;
+  return rooms.includes(undefined) ? Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) <= ONE_CAVE : rooms[0] === rooms[1];
+}
 /** The part of a trip above ground and the steps below it; null inside one cave. */
 export function overground(from: WorldPoint, to: WorldPoint): { from: WorldPoint; to: WorldPoint; inside: number } | null {
-  if (layerOf(from.y) && layerOf(from.y) === layerOf(to.y) && Math.max(Math.abs(from.x - to.x), Math.abs(from.y - to.y)) <= ONE_CAVE) return null;
+  if (inOneCave(from, to)) return null;
   const end = (p: WorldPoint) => (layerOf(p.y) ? { x: surfaceOf(p).x, y: surfaceOf(p).y, plane: 0 } : p);
   return { from: end(from), to: end(to), inside: surfaceOf(from).inside + surfaceOf(to).inside };
 }
 
+/** Whether a trip over the surface can start here: above ground, or in a cave whose way out is known. */
+export const hasWayOut = (p: { x: number; y: number }): boolean => !isInstancedPoint(p) && surfaceOf(p).known;
 /** The walks from a place to others, each through the way into its cave. Inside one cave no walk is known. */
 export function placeRoutes(topology: SurfaceTopology, from: WorldPoint, targets: readonly WorldPoint[]): WalkRoute[] {
   const trips = targets.map((to) => overground(from, to)), out = trips.find((t) => t !== null);

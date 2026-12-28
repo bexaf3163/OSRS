@@ -5,6 +5,7 @@
 import { majorLocationsJson as locationsJson } from '../../data';
 import { nameKey } from '../items/itemKey';
 import type { GearItem } from '../../services/runeliteBridge';
+import { hasWayOut, tripEnd } from './entrances';
 import { isInstancedPoint, isOverworld } from './instances';
 import { purchaseCost, purchaseFees, type PurchaseFee } from '../items/purchaseCost';
 import { type DetourRejection, type DetourDecision, emitDecision } from './decisionLog';
@@ -404,7 +405,7 @@ function cowbellOption(inp: TravelInput): TravelOption | null {
   const charged = held.some((i) => i.id === c.chargedId);
   const empty = !charged && held.some((i) => i.id === c.emptyId);
   const air = count(inp.carried, [c.chargeWith]);
-  const wild = wildernessLevel(inp.from);
+  const wild = wildernessLevel(tripEnd(inp.from));
   const needs: Need[] = [];
   if (wild > c.maxWilderness) needs.push({ text: `not above level ${c.maxWilderness} Wilderness (you are at level ${wild})`, ok: false });
   if (charged) needs.push({ text: `${c.item}, charged (at least one charge; the count is not read)`, ok: true });
@@ -724,7 +725,7 @@ function itemTeleportOptions(inp: TravelInput, direct: number): TravelOption[] {
 export function travelOptions(inp: TravelInput): TravelOption[] {
   // An instance is not on the world map: there is nothing to route over it, in either direction. Nor is a dungeon: its tiles are a copy far to the north,
   // and a straight line from the surface to it is not a distance.
-  if (isInstancedPoint(inp.from) || isInstancedPoint(inp.to) || !isOverworld(inp.from) || !isOverworld(inp.to)) return [];
+  if (isInstancedPoint(inp.to) || !isOverworld(inp.to) || !hasWayOut(inp.from)) return [];
   const out: TravelOption[] = [];
   const direct = leg(inp, inp.from, inp.to);
   out.push({ id: 'walk', title: 'On foot', legs: [{ kind: 'walk', label: direct >= NO_WALK ? 'no way on foot' : inp.walk?.(inp.from, inp.to) != null ? 'running by the shortest known path' : 'running in a straight line', tiles: direct }], walkTiles: direct, availability: 'ready', needs: [] });
