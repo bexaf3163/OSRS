@@ -353,9 +353,9 @@ public final class BridgeServer
 	}
 
 	/** The arrow points over the surface: the app answers with the real walk (POST /walk). */
-	void walkWanted(int[] from, int[] to, int level)
+	void walkWanted(int[] from, int[] to, int level, boolean drawn)
 	{
-		reports.walkWanted(from, to, level);
+		reports.walkWanted(from, to, level, drawn);
 	}
 
 	/** "Planted" on the card: the app starts the run's timer. */

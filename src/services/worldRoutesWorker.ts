@@ -15,11 +15,11 @@ const FOES = Object.entries(worldRoutingJson.hostiles as Record<string, number[]
 // Bounded geometry cache has no player facts, balances or conditional transport access.
 const cache = new Map<string, RouteBatch['routes']>();
 self.addEventListener('message', async (event: MessageEvent<RouteRequest>) => {
-  const { id, scope, from, targets, corners: line, level } = event.data;
+  const { id, scope, from, targets, corners: line, walker: { level, plain } = {} } = event.data;
   try {
     if (line) {
       const map = await (isOverworld(from) ? topology : below ??= walkingMap({ ...worldRoutingJson.below, source: worldRoutingJson.source }));
-      const foes = isOverworld(from) && level ? FOES.filter(foe => level <= foe.level * 2) : [], corners = walkCorners(map, from, targets[0], foes);
+      const foes = isOverworld(from) && level ? FOES.filter(foe => level <= foe.level * 2) : [], corners = walkCorners(map, from, targets[0], plain ? [] : foes);
       self.postMessage({ id, result: { scope, from, targets, routes: [], corners, apart: apartOnFoot(map, from, targets[0]), foes: corners ? foesOnWalk(corners, targets[0], foes) : null } satisfies RouteBatch });
       return;
     }

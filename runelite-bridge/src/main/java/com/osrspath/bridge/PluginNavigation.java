@@ -319,7 +319,9 @@ final class PluginNavigation
 	/** The app's walk to the arrow's place; null and a question to the app where there is none yet or the player left it. */
 	private int[][] realWalk(WorldPoint at)
 	{
-		WorldPoint nav = plugin.server == null || !plugin.config.walkLine() || plugin.config.useShortestPath() && shortestPathActive() ? null : navTarget();
+		// Shortest Path draws its own line. The app still tells about another cave, the sea and monsters.
+		boolean drawn = plugin.config.walkLine() && !(plugin.config.useShortestPath() && shortestPathActive());
+		WorldPoint nav = plugin.server == null ? null : navTarget();
 		if (nav == null || !WalkLine.fits(at.getX(), at.getY(), at.getPlane(), nav.getX(), nav.getY(), nav.getPlane()))
 		{
 			return null;
@@ -327,14 +329,14 @@ final class PluginNavigation
 		if (walk != null && walk.getBends() != null && walk.leadsTo(nav.getX(), nav.getY())
 			&& (QuestWay.next(walk.getBends(), at.getX(), at.getY(), 0) != null || walk.end(at.getX(), at.getY()) != null))
 		{
-			return walk.getBends();
+			return drawn ? walk.getBends() : null;
 		}
 		if (!nav.equals(walkAskedTo) || walkAskedFrom.distanceTo2D(at) >= WalkLine.ASK_AGAIN)
 		{
 			walkAskedTo = nav;
 			walkAskedFrom = at;
 			plugin.server.walkWanted(new int[] {at.getX(), at.getY(), at.getPlane()}, new int[] {nav.getX(), nav.getY(), nav.getPlane()},
-				plugin.client.getLocalPlayer().getCombatLevel());
+				plugin.client.getLocalPlayer().getCombatLevel(), drawn);
 		}
 		return null;
 	}

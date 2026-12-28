@@ -4,7 +4,9 @@ import type { WorldPoint } from '../domain/player/playerState';
 import type { FoesOnWalk, WalkRoute } from '../domain/travel/worldRouting';
 
 export interface RouteBatch { scope: DecisionScope; from: WorldPoint; targets: readonly WorldPoint[]; routes: readonly WalkRoute[]; /** The bends of the walk to the first target, when asked for. */ corners?: readonly WorldPoint[] | null; /** No passage joins the two. */ apart?: boolean; /** Monsters the walk cannot avoid. */ foes?: FoesOnWalk | null }
-export interface RouteRequest { id: number; scope: DecisionScope; from: WorldPoint; targets: readonly WorldPoint[]; corners?: true; /** The player's combat level, for the monsters that would attack. */ level?: number }
+export interface RouteRequest { id: number; scope: DecisionScope; from: WorldPoint; targets: readonly WorldPoint[]; corners?: true; walker?: Walker }
+/** The player's combat level, for the monsters that would attack. `plain` when another plugin draws the way: the shortest one, whoever stands there. */
+export interface Walker { level?: number; plain?: boolean }
 type Reply = { id: number; result: RouteBatch | null };
 const TIMEOUT_MS = 15_000;
 export const WORLD_ROUTE_TARGET_LIMIT = 256;
@@ -39,7 +41,7 @@ export function releaseWorldRoutes(): void {
 }
 
 /** A timeout/unavailable worker is UNKNOWN. It never supplies straight-line distances as walking cost. */
-export function requestWorldRoutes(scope: DecisionScope, from: WorldPoint, targets: readonly WorldPoint[], kind: 'routes' | 'corners' = 'routes', level?: number): Promise<RouteBatch | null> {
+export function requestWorldRoutes(scope: DecisionScope, from: WorldPoint, targets: readonly WorldPoint[], kind: 'routes' | 'corners' = 'routes', walker?: Walker): Promise<RouteBatch | null> {
   if (!targets.length || targets.length > WORLD_ROUTE_TARGET_LIMIT) return Promise.resolve(null);
   try {
     if (!worker) {
@@ -60,7 +62,7 @@ export function requestWorldRoutes(scope: DecisionScope, from: WorldPoint, targe
     return new Promise(resolve => {
       const timer = setTimeout(() => { if (pending.has(id)) releaseWorldRoutes(); }, TIMEOUT_MS);
       pending.set(id, { resolve, timer });
-      queued.set(kind, { id, scope: { ...scope }, from: { ...from }, targets: targets.map(target => ({ ...target })), ...(kind === 'corners' ? { corners: true as const, level } : {}) });
+      queued.set(kind, { id, scope: { ...scope }, from: { ...from }, targets: targets.map(target => ({ ...target })), ...(kind === 'corners' ? { corners: true as const, walker } : {}) });
       dispatch();
     });
   } catch { return Promise.resolve(null); }
