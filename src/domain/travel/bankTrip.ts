@@ -2,6 +2,7 @@
 // (combatRoute/spots.ts) and the gathering spots (skillingRates.ts), so a fix to the walk reaches both.
 
 import { majorLocationsJson as locationsJson } from '../../data';
+import { layerOf } from './portals';
 import { STAIRS_TILES_PER_FLOOR, bankTiles, dist, nearestBank, TILES_PER_SECOND, type BankAccess, type Point } from './travel';
 
 /** A spot as the bank trip needs it: where it is, the way in (ladders into a dungeon) and the named bank of majorLocations.json. */
@@ -27,9 +28,11 @@ function legTiles(a: Point, b: Point): number | null {
  * at walking pace at the slow end, and the ladders on the way. A leg the map data cannot measure (a ladder into a separate area) counts only its climb.
  */
 export function bankTrip(spot: BankedSpot, bankSeconds: readonly [number, number] = BANK_SECONDS, who: BankAccess = {}): { bank: Point & { label: string }; tiles: number; minutes: [number, number] } | null {
-  const way: Point[] = spot.waypoints?.length ? spot.waypoints : [spot.place];
-  const entrance = way[0];
   const named = spot.bank ? LOCATIONS[spot.bank] : undefined;
+  // A bank down there (the Mining Guild's chest) needs no way out.
+  const inside = named !== undefined && layerOf(named.y) !== 0 && layerOf(named.y) === layerOf(spot.place.y);
+  const way: Point[] = spot.waypoints?.length && !inside ? spot.waypoints : [spot.place];
+  const entrance = way[0];
   const bank = named ? { x: named.x, y: named.y, plane: named.plane, label: named.label } : nearestBank(entrance, who);
   if (!bank) return null;
   let tiles = spot.walk === undefined ? bankTiles(entrance, bank) : spot.walk + bank.plane * STAIRS_TILES_PER_FLOOR;

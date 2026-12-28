@@ -2601,6 +2601,30 @@
       "label": "Stronghold of Security (Barbarian Village entrance)",
       "kind": "dungeon",
       "page": "Stronghold of Security"
+    },
+    "Port Sarim Deposit Box": {
+      "x": 3029,
+      "y": 3210,
+      "plane": 0,
+      "label": "Port Sarim Deposit Box",
+      "kind": "box",
+      "page": "Bank Deposit Box"
+    },
+    "Dwarven Mine staircase": {
+      "x": 3061,
+      "y": 3376,
+      "plane": 0,
+      "label": "Dwarven Mine staircase (Falador)",
+      "kind": "dungeon",
+      "page": "Dwarven Mine"
+    },
+    "Mining Guild ladder": {
+      "x": 3019,
+      "y": 3339,
+      "plane": 0,
+      "label": "Mining Guild ladder (Falador)",
+      "kind": "dungeon",
+      "page": "Mining Guild"
     }
   },
   "bankOf": {

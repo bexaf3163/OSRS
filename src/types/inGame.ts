@@ -25,6 +25,8 @@ export interface InGameTarget {
    * text or a varbit with a value.
    */
   completionTrigger?: CompletionTrigger;
+  /** Gathering: the bank or deposit box a full bag goes to. Without a place the label says what to drop. */
+  bagFull?: { label: string; x?: number; y?: number; plane?: number };
 }
 
 export interface CompletionTrigger {

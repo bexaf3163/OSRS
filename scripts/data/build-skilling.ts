@@ -132,7 +132,7 @@ for (const s of defs.spots) {
   const r = defs.resources.find((x) => x.id === s.resource);
   const what = `${s.resource} @ ${s.location ?? s.near}`;
   if (!r) { fail(what, 'unknown resource'); continue; }
-  if (s.bank && places[s.bank]?.kind !== 'bank') { fail(what, `${s.bank} is not a bank of majorLocations.json`); continue; }
+  if (s.bank && !['bank', 'box'].includes(places[s.bank]?.kind ?? '')) { fail(what, `${s.bank} is not a bank of majorLocations.json`); continue; }
   if (s.near) {
     const p = places[s.near];
     if (!p) { fail(what, `${s.near} is not in majorLocations.json`); continue; }

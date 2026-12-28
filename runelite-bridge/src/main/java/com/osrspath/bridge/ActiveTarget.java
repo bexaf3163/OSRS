@@ -41,6 +41,7 @@ public class ActiveTarget
 	/** Drops worth picking up (since 2.327.0). */
 	private List<String> loot;
 	private Trigger completionTrigger;
+	private TargetNeeds.BagFull bagFull;
 	/** The current target in one line, for the micro HUD. */
 	private String goal;
 	/** What must be in the bag before leaving the bank (departure check). */
@@ -116,6 +117,10 @@ public class ActiveTarget
 		if (stepId == null || !stepId.matches("S\\d{1,2}-\\d{2,3}"))
 		{
 			return "stepId must look like S1-03";
+		}
+		if (bagFull != null && bagFull.problem() != null)
+		{
+			return bagFull.problem();
 		}
 		if (tooLong(title) || tooLong(goal) || (worldPoint != null && tooLong(worldPoint.label)))
 		{

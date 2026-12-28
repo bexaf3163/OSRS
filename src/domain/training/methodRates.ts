@@ -26,6 +26,8 @@ export interface RateSpot {
   /** bank - the bank trip pays (bank named); drop - dropping is faster than the walk, or there is no bank on foot. */
   how: 'bank' | 'drop';
   bank?: string;
+  /** Where that bank stands: the game leads there with a full bag. */
+  bankAt?: Point;
 }
 
 export interface ModelRate {

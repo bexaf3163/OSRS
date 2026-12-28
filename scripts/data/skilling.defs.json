@@ -262,7 +262,7 @@
     {
       "resource": "willow",
       "location": "Southern [[Port Sarim]]",
-      "bank": "Draynor Bank"
+      "bank": "Port Sarim Deposit Box"
     },
     {
       "resource": "willow",
@@ -312,7 +312,7 @@
     {
       "resource": "copper",
       "location": "[[Rimmington mine]]",
-      "bank": "Falador East Bank"
+      "bank": "Port Sarim Deposit Box"
     },
     {
       "resource": "tin",
@@ -356,20 +356,19 @@
     {
       "resource": "iron",
       "location": "[[Rimmington mine]]",
-      "bank": "Falador East Bank"
+      "bank": "Port Sarim Deposit Box"
     },
     {
       "resource": "iron",
       "location": "[[Dwarven Mine]]",
-      "entrance": "Dwarven Mine",
-      "bank": "Falador East Bank",
-      "why": "Reached by the Ice Mountain ladder (the place data's way in); the Falador staircase is not in the place data yet, so the walk to the bank is a long estimate."
+      "entrance": "Dwarven Mine staircase",
+      "bank": "Falador East Bank"
     },
     {
       "resource": "iron",
       "location": "[[Mining Guild]] (P2P)",
-      "entrance": "Dwarven Mine",
-      "why": "The members' area of the Mining Guild under Falador, reached through the Dwarven Mine (the place data's way in); the guild's own ladder is not in the place data yet. Iron is dropped, so no bank.",
+      "entrance": "Mining Guild ladder",
+      "bank": "Mining Guild chest",
       "triangle": {
         "page": "Pay-to-play Mining training",
         "evidence": "the pay-to-play area in the Mining Guild, which has a triangle spot near to the bank chest"
@@ -392,9 +391,8 @@
     {
       "resource": "coal",
       "location": "[[Dwarven Mine]]",
-      "entrance": "Dwarven Mine",
-      "bank": "Falador East Bank",
-      "why": "Reached by the Ice Mountain ladder (the place data's way in); the Falador staircase is not in the place data yet, so the walk to the bank is a long estimate."
+      "entrance": "Dwarven Mine staircase",
+      "bank": "Falador East Bank"
     },
     {
       "resource": "net",

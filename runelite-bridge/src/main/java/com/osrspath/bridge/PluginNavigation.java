@@ -11,6 +11,7 @@ import java.util.Set;
 import lombok.Getter;
 import net.runelite.api.Client;
 import net.runelite.api.GameState;
+import net.runelite.api.ItemContainer;
 import net.runelite.api.NPC;
 import net.runelite.api.NPCComposition;
 import net.runelite.api.ObjectComposition;
@@ -22,6 +23,7 @@ import net.runelite.api.Tile;
 import net.runelite.api.coords.LocalPoint;
 import net.runelite.api.coords.WorldPoint;
 import net.runelite.api.gameval.InterfaceID;
+import net.runelite.api.gameval.InventoryID;
 import net.runelite.client.events.PluginMessage;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.ui.overlay.worldmap.WorldMapPoint;
@@ -102,6 +104,27 @@ final class PluginNavigation
 		}
 		updateNavigation();
 		updateHud();
+	}
+
+	private final BagArrow bagArrow = new BagArrow();
+
+	/** On a gathering step a full bag turns the arrow to its bank, and a free slot turns it back. Called when the bag or the step changed. */
+	void followBag()
+	{
+		ItemContainer bag = plugin.client.getItemContainer(InventoryID.INV);
+		NavTarget next = bagArrow.update(plugin.target == null || !plugin.config.autoNavigation() ? null : plugin.target.getBagFull(), bag == null ? 0 : bag.count(), plugin.navTarget);
+		if (next == plugin.navTarget)
+		{
+			return;
+		}
+		if (next == null)
+		{
+			finishNav("cleared");
+		}
+		else
+		{
+			applyNav(next);
+		}
 	}
 
 	/** Clear the temporary target: the arrow and HUD return to the step, and the app learns why. */
@@ -658,6 +681,10 @@ final class PluginNavigation
 		if (raising != null && !(plugin.navTarget != null && FundingHint.isArrow(plugin.navTarget.getLabel())))
 		{
 			chip = raising;
+		}
+		if (bagArrow.getFull() != null && bagArrow.getFull().getX() == null)
+		{
+			chip = "Bag full: " + bagArrow.getFull().getLabel();
 		}
 		Preflight.Block pb = plugin.quests.preBlock;
 		String missing = pb != null && me != null && plugin.client.getGameState() == GameState.LOGGED_IN

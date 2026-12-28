@@ -180,7 +180,7 @@ function spotRate(r: Resource, spot: SkillSpot, level: number, state: PlayerStat
   const lootPerHour = banks ? valueEach * items : 0;
   const main = r.products.find((_p, i) => chances[i] > 0)!;
   const where: RateSpot = {
-    label: spot.label, place: spot.place, how: banks ? 'bank' : 'drop', ...(banks && trip ? { bank: trip.bank.label } : {}), ...(spot.waypoints ? { waypoints: spot.waypoints } : {}),
+    label: spot.label, place: spot.place, how: banks ? 'bank' : 'drop', ...(banks && trip ? { bank: trip.bank.label, bankAt: { x: trip.bank.x, y: trip.bank.y, plane: trip.bank.plane } } : {}), ...(spot.waypoints ? { waypoints: spot.waypoints } : {}),
   };
   const rate: ModelRate = {
     xph, costPerHour: r.bait ? (baitPrice === null ? null : items * baitPrice) : 0, basis: tool.name, selectedTool: tool.name,
@@ -372,7 +372,7 @@ export function alongRate(m: TrainingMethod, gatherSkill: string, processSkill: 
       const rate = (xp: number): [number, number] => [(xp * 3600) / perItem(1) / (1 + MARGIN), (xp * 3600) / perItem(0)];
       const option: AlongRate = {
         gather: rate(gatherXp), process: rate(processXp),
-        spot: { label: spot.label, place: spot.place, how: banks ? 'bank' : 'drop', ...(banks && trip ? { bank: trip.bank.label } : {}), ...(spot.waypoints ? { waypoints: spot.waypoints } : {}) },
+        spot: { label: spot.label, place: spot.place, how: banks ? 'bank' : 'drop', ...(banks && trip ? { bank: trip.bank.label, bankAt: { x: trip.bank.x, y: trip.bank.y, plane: trip.bank.plane } } : {}), ...(spot.waypoints ? { waypoints: spot.waypoints } : {}) },
         station: near.s.place, products: recipes.flatMap((x) => (x?.output ? [x.output.name] : [])),
       };
       if (!best || option.gather[0] + option.gather[1] > best.gather[0] + best.gather[1]) best = option;

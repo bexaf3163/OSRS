@@ -6,7 +6,7 @@
 // the provider that owns the player state; the store applies it to the steps, so every screen, the readiness engine and the plugin payload
 // see the same requirements. A level that is unknown keeps the step's own list: nothing is guessed.
 
-import type { MapLocation, Step, StepItemRequirement } from '../../types';
+import type { InGameTarget, MapLocation, Step, StepItemRequirement } from '../../types';
 import type { ProcessingRegistry } from './processingRates';
 import { items as itemData, trainingMethodsJson as methodsJson, processingJson } from '../../data';
 import { matchStrict } from '../travel/locations';
@@ -28,10 +28,17 @@ export type TrainingPick = string | {
   xph?: number;
   /** The spot the engine picked; waypoints - the way in of a spot under the ground, entrance first. */
   spot?: { label: string; x: number; y: number; plane: number; objectNames?: string[]; waypoints?: { x: number; y: number; plane: number; label?: string }[];
-    /** The engine's choice at the spot: bank the products (at this bank) or drop them. */ how?: 'bank' | 'drop'; bank?: string };
+    /** The engine's choice at the spot: bank the products (at this bank) or drop them. */ how?: 'bank' | 'drop'; bank?: string; bankAt?: { x: number; y: number; plane: number } };
   /** The step's next skill trained on the same catches at a station beside the spot (fish cooked on the fire there), and what is done with them. */
   along?: { skill: string; station: { label: string; x: number; y: number; plane: number }; products: string[]; how: 'bank' | 'drop' };
 };
+
+const CATCH: Readonly<Record<string, string>> = { mining: 'ore', woodcutting: 'logs', fishing: 'fish' };
+/** Where the game leads a full bag of a gathering spot: its bank, or the words to drop the catch. */
+function bagFullOf(skill: string, spot: Exclude<TrainingPick, string>['spot']): Pick<InGameTarget, 'bagFull'> {
+  if (spot?.bankAt) return { bagFull: { label: spot.bank ?? 'the nearest bank', ...spot.bankAt } };
+  return spot?.how === 'drop' && CATCH[skill] ? { bagFull: { label: `drop the ${CATCH[skill]}` } } : {};
+}
 
 /** The method a pick names, whatever its form. */
 export const pickedMethodId = (pick: TrainingPick): string => (typeof pick === 'string' ? pick : pick.methodId);
@@ -210,6 +217,8 @@ export function withTrainingMethod(step: Step, pick: TrainingPick | undefined): 
       ...step.inGame,
       worldPoint: at ?? undefined, groundTiles: at ? [at] : [], pathWaypoints: chosen?.waypoints?.length ? chosen.waypoints.map((p) => ({ x: p.x, y: p.y, plane: p.plane })) : undefined,
       goal: at?.label ?? `${m.name}: ${m.where}`,
+      // A catch cooked beside the spot goes to the fire first, so the full bag says nothing there.
+      ...(along ? {} : bagFullOf(goal.skill, chosen)),
       objectNames: [...new Set([...m.objectNames ?? [], ...m.clicks?.objects ?? [], ...chosen?.objectNames ?? [], ...(along ? ['Fire'] : [])])], objectIds: [],
       ...(m.npcNames || m.clicks?.npcs || goal.skill !== step.followsMethod || goal.skill === 'ranged' || goal.skill === 'magic' ? { npcNames: [...m.npcNames ?? [], ...m.clicks?.npcs ?? []], npcIds: [] } : {}),
       highlightItems: itemsRequired.map((i) => i.nameEn),

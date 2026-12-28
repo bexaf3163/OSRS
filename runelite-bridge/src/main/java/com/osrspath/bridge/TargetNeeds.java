@@ -18,6 +18,38 @@ import static com.osrspath.bridge.ActiveTarget.tooLong;
 final class TargetNeeds
 {
 	// Pacing, auto-tick triggers and the levels and items a step needs, as the app sends them.
+	/** Gathering: where a full bag goes (since 2.336.0). Without a place the label says what to drop. */
+	@Data
+	public static class BagFull
+	{
+		private String label;
+		private Integer x;
+		private Integer y;
+		private Integer plane;
+
+		/** The arrow to the bank or the deposit box; null when the catch is dropped. */
+		NavTarget navTarget()
+		{
+			if (x == null || y == null)
+			{
+				return null;
+			}
+			NavTarget n = new NavTarget();
+			n.setLabel(label + " (bag full)");
+			n.setX(x);
+			n.setY(y);
+			n.setPlane(plane == null ? 0 : plane);
+			n.setObjectNames(java.util.Arrays.asList("Bank booth", "Bank chest", "Bank Deposit Box"));
+			return n;
+		}
+
+		String problem()
+		{
+			NavTarget n = label == null || label.isEmpty() || ActiveTarget.tooLong(label) ? null : navTarget();
+			return label == null || label.isEmpty() || ActiveTarget.tooLong(label) || n != null && n.prepare() != null ? "invalid full bag" : null;
+		}
+	}
+
 	/** The same as StepPacing in src/types/inGame.ts. */
 	@Data
 	public static class Pacing

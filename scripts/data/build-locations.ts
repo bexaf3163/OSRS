@@ -16,7 +16,7 @@ const root = fileURLToPath(new URL('../..', import.meta.url));
 const OUT = `${root}src/data/generated/majorLocations.json`;
 const UA = 'osrs-route-money-builder';
 
-type Kind = 'city' | 'bank' | 'shop' | 'npc' | 'guild' | 'landmark' | 'dungeon' | 'transport' | 'fishing' | 'mine';
+type Kind = 'city' | 'bank' | 'shop' | 'npc' | 'guild' | 'landmark' | 'dungeon' | 'transport' | 'fishing' | 'mine' | 'box';
 
 /** [name, kind, synonyms, the wiki article (if different from the name)]. */
 const PLACES: [string, Kind, string[], string?][] = [
@@ -240,9 +240,10 @@ for (const [name, kind, aliases, page, location] of SPOTS) {
 }
 
 // The earlier entries do not vanish because of a network failure — they stay until their article answers again.
-let previous: Record<string, Entry> = {};
+let previous: Record<string, Entry> = {}, bankOf: Record<string, string> = {};
 try {
-  previous = (JSON.parse(readFileSync(OUT, 'utf8')) as { locations: Record<string, Entry> }).locations;
+  // bankOf comes from build-bank-walks.ts, which runs after this.
+  ({ locations: previous, bankOf } = JSON.parse(readFileSync(OUT, 'utf8')) as { locations: Record<string, Entry>; bankOf: Record<string, string> });
 } catch {
   // The first run.
 }
@@ -275,8 +276,13 @@ out['Lumbridge Bank'] = { x: 3208, y: 3220, plane: 2, label: 'Lumbridge Bank (ca
 // The Varrock Sewers and the Stronghold of Security articles have no map: their surface entrances (manhole east of the palace, Barbarian Village hole).
 out['Varrock Sewers'] = { x: 3237, y: 3458, plane: 0, label: 'Varrock Sewers (manhole east of Varrock Palace)', kind: 'dungeon', page: 'Varrock Sewers' };
 out['Stronghold of Security'] = { x: 3081, y: 3421, plane: 0, label: 'Stronghold of Security (Barbarian Village entrance)', kind: 'dungeon', page: 'Stronghold of Security' };
+// The south docks' box from the wiki's table of deposit boxes: everybody may use it, but nothing can be withdrawn.
+out['Port Sarim Deposit Box'] = { x: 3029, y: 3210, plane: 0, label: 'Port Sarim Deposit Box', kind: 'box', page: 'Bank Deposit Box' };
+// The other ways under Falador, from the ways table (portals.json).
+out['Dwarven Mine staircase'] = { x: 3061, y: 3376, plane: 0, label: 'Dwarven Mine staircase (Falador)', kind: 'dungeon', page: 'Dwarven Mine' };
+out['Mining Guild ladder'] = { x: 3019, y: 3339, plane: 0, label: 'Mining Guild ladder (Falador)', kind: 'dungeon', page: 'Mining Guild' };
 
 const date = new Date().toISOString().slice(0, 10);
-writeFileSync(OUT, JSON.stringify({ source: 'OSRS Wiki, the {{Map}} template in the article', updated: date, locations: out }, null, 2) + '\n');
+writeFileSync(OUT, JSON.stringify({ source: 'OSRS Wiki, the {{Map}} template in the article', updated: date, locations: out, bankOf }, null, 2) + '\n');
 console.log(`Places: ${Object.keys(out).length} of ${PLACES.length + SPOTS.length}`);
 if (failed.length) console.log(`Without coordinates: ${failed.join('; ')}`);

@@ -371,6 +371,7 @@ final class PluginSnapshot
 		plugin.player.recomputeChecklist();
 		plugin.ownedDirty = true;
 		plugin.hints.setupPacing();
+		plugin.navigation.followBag();
 		plugin.navigation.updateNavigation();
 		plugin.navigation.updateHud();
 	}

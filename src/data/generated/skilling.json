@@ -953,8 +953,8 @@
       },
       "count": 22,
       "members": false,
-      "bank": "Draynor Bank",
-      "walk": 161
+      "bank": "Port Sarim Deposit Box",
+      "walk": 37
     },
     {
       "resource": "willow",
@@ -1102,8 +1102,8 @@
       },
       "count": 5,
       "members": false,
-      "bank": "Falador East Bank",
-      "walk": 123
+      "bank": "Port Sarim Deposit Box",
+      "walk": 62
     },
     {
       "resource": "tin",
@@ -1224,8 +1224,8 @@
       },
       "count": 6,
       "members": false,
-      "bank": "Falador East Bank",
-      "walk": 133
+      "bank": "Port Sarim Deposit Box",
+      "walk": 63
     },
     {
       "resource": "iron",
@@ -1240,10 +1240,10 @@
       "members": false,
       "waypoints": [
         {
-          "x": 3018,
-          "y": 3450,
+          "x": 3061,
+          "y": 3376,
           "plane": 0,
-          "label": "Dwarven Mine"
+          "label": "Dwarven Mine staircase (Falador)"
         },
         {
           "x": 3039,
@@ -1253,7 +1253,6 @@
         }
       ],
       "bank": "Falador East Bank",
-      "why": "Reached by the Ice Mountain ladder (the place data's way in); the Falador staircase is not in the place data yet, so the walk to the bank is a long estimate.",
       "hostiles": [
         {
           "npc": "Scorpion",
@@ -1263,7 +1262,7 @@
           "count": 13
         }
       ],
-      "walk": 195
+      "walk": 56
     },
     {
       "resource": "iron",
@@ -1278,10 +1277,10 @@
       "members": true,
       "waypoints": [
         {
-          "x": 3018,
-          "y": 3450,
+          "x": 3019,
+          "y": 3339,
           "plane": 0,
-          "label": "Dwarven Mine"
+          "label": "Mining Guild ladder (Falador)"
         },
         {
           "x": 3025,
@@ -1290,10 +1289,10 @@
           "label": "Mining Guild (P2P)"
         }
       ],
-      "why": "The members' area of the Mining Guild under Falador, reached through the Dwarven Mine (the place data's way in); the guild's own ladder is not in the place data yet. Iron is dropped, so no bank.",
       "triangle": true,
       "halvedRespawn": true,
-      "level": 60
+      "level": 60,
+      "bank": "Mining Guild chest"
     },
     {
       "resource": "coal",
@@ -1322,10 +1321,10 @@
       "members": false,
       "waypoints": [
         {
-          "x": 3018,
-          "y": 3450,
+          "x": 3061,
+          "y": 3376,
           "plane": 0,
-          "label": "Dwarven Mine"
+          "label": "Dwarven Mine staircase (Falador)"
         },
         {
           "x": 3048,
@@ -1335,7 +1334,6 @@
         }
       ],
       "bank": "Falador East Bank",
-      "why": "Reached by the Ice Mountain ladder (the place data's way in); the Falador staircase is not in the place data yet, so the walk to the bank is a long estimate.",
       "hostiles": [
         {
           "npc": "Scorpion",
@@ -1345,7 +1343,7 @@
           "count": 13
         }
       ],
-      "walk": 195
+      "walk": 56
     },
     {
       "resource": "net",

@@ -390,6 +390,7 @@ final class PluginPlayer
 		plugin.noted = n;
 		plugin.snapshot.bagIds = idCounts(plugin.client.getItemContainer(InventoryID.INV));
 		containersChanged();
+		plugin.navigation.followBag();
 		plugin.hints.refreshDanger();
 	}
 

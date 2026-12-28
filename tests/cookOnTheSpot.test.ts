@@ -45,6 +45,14 @@ describe('fishing and cooking the same catches at the fire beside the spot', () 
     expect(target.pacing).toEqual({ skill: 'hunter', targetLevel: 40, targetExp: 37_224, actionName: 'XP', expPerAction: 1, secondsPerAction: 0.1 });
     expect([stagesForPlugin(target, 8).pacing, stagesForPlugin(target, 9).pacing?.skill]).toEqual([undefined, 'hunter']);
   });
+  it('the game leads a full bag to the bank of the spot, or says to drop the catch', () => {
+    const pick = pickFor(30, 45), full = (over: object) => toInGameTarget(withTrainingMethod(s602, typeof pick === 'string' ? pick : { ...pick, spot: { ...pick.spot!, ...over } }))!.bagFull;
+    const bankAt = { x: 3093, y: 3243, plane: 0 };
+    expect(full({ how: 'bank', bank: 'Draynor Bank', bankAt })).toEqual({ label: 'Draynor Bank', ...bankAt });
+    expect(full({ how: 'drop', bank: undefined, bankAt: undefined })).toEqual({ label: 'drop the fish' });
+    // The catch goes to the fire beside the spot first.
+    expect(toInGameTarget(withTrainingMethod(s602, pickFor(30, 20)))!.bagFull).toBeUndefined();
+  });
   it('not when cooking alone is faster later (wine from Cooking 35): Fishing 45 / Cooking 40 just fishes', () => {
     const pick = pickFor(45, 40);
     expect(typeof pick === 'string' ? undefined : pick.along).toBeUndefined();
