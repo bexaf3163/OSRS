@@ -62,6 +62,9 @@ const GUIDE_OUTPUTS = new Map((fundingWikiJson as unknown as { methods: { id: st
 
 /** One kill of a per-kill money guide: every output at its expected count, sold, or alched when the player can cast High Alchemy
  * (`alch`) and the alch value less a nature rune pays more. An output with no price adds nothing, so the value is a floor. */
+/** The first 8 names, as many as the plugin takes. */
+export const guideDrops = (guide: string): string[] => [...new Set((GUIDE_OUTPUTS.get(guide) ?? []).map((o) => o.item.name))].slice(0, 8);
+
 export function guideDropValue(guide: string, prices: PriceView | null | undefined, restriction?: TradeRestriction['state'], alch = false): number | null {
   const outputs = GUIDE_OUTPUTS.get(guide);
   if (!outputs?.length || !prices) return null;

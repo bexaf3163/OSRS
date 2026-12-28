@@ -16,7 +16,7 @@ import { matchStrict } from '../travel/locations';
 
 import { attacksToKill, combatMargin, combatRecovery, COMBAT_FOES, counterDamage, endlessFoe, estimateCombat, foeVariants, prayedFoe, swingDamage, TRAIN_STYLE, unsafe, xpPerKill, type CombatFoe } from './combatEstimate';
 import { spotsOf, termsFor, TRAINER_LEVELS } from './spots';
-import { coinsPerMinute, dropValue, guideDropValue, losing, lootSecondsPerKill } from '../market/lootValue';
+import { coinsPerMinute, dropValue, guideDrops, guideDropValue, losing, lootSecondsPerKill } from '../market/lootValue';
 import { ARROW_BREAK, goalArrows, methodFoe, rangedKitOf, rangedHit, RANGED_GEAR, trainingRangedStyle } from './rangedAmmo';
 import { arrowsFor, rangedEquipment, rangedNeeds } from './rangedLoadout';
 import { combatSpellsAt, spellHit, STAFFS, strikeRecipe } from './magicPlan';
@@ -240,7 +240,7 @@ function withLoot(r: (ModelRate & { secondsPerKill: number }) | null, foe: strin
   if (extra === null || each === null) return rate;
   const slower = secondsPerKill / (secondsPerKill + extra);
   return { ...rate, xph: [rate.xph[0] * slower, rate.xph[1] * slower], costPerHour: rate.costPerHour === null ? null : rate.costPerHour * slower,
-    lootPerHour: (3600 / (secondsPerKill + extra)) * each, loot: spot!.guide ? 'Drops' : spot!.sell };
+    lootPerHour: (3600 / (secondsPerKill + extra)) * each, loot: spot!.guide ? 'Drops' : spot!.sell, drops: spot!.guide ? guideDrops(spot!.guide) : [spot!.sell!] };
 }
 
 /** A bow has no melee hit, so a bow user trains melee with the owned melee weapon that deals the most damage per second; none owned: fists. */

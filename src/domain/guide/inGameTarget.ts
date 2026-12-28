@@ -208,6 +208,7 @@ export function toInGameTarget(step: Step, branch?: StepBranch, extraWatch: stri
   else if (step.trains) payload.pacing = { skill: step.trains.skill, targetLevel: step.trains.level, targetExp: xpForLevel(step.trains.level), actionName: 'XP', expPerAction: 1, ...(step.trains.xph ? { secondsPerAction: 3600 / step.trains.xph } : {}) };
   const hit = stepMaxHit(step);
   if (hit) payload.maxHit = hit;
+  if (step.trains?.drops) payload.loot = step.trains.drops;
   if (step.trains?.makes) payload.window = makeWindow(step.trains.makes);
   if (step.useOn?.length) payload.useOn = step.useOn.slice(0, 8);
   const guide = stepGuide(step, branch, who);

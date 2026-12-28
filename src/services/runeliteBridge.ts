@@ -249,6 +249,8 @@ export type ActiveStepPayload = InGameTarget & {
   maxHit?: number;
   useOn?: { item: string; target: string; kind?: string }[];
   /** What to click in the window the step's work opens, a text of the plugin's Puzzle.java (plugin 2.324.0 and later). */
+  /** Drops worth picking up, marked on the ground (plugin 2.327.0 and later). */
+  loot?: string[];
   window?: string;
 };
 

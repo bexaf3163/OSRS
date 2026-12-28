@@ -38,6 +38,8 @@ public class ActiveTarget
 	private List<Integer> objectIds;
 	private List<String> dialogChoices;
 	private List<String> highlightItems;
+	/** Drops worth picking up (since 2.327.0). */
+	private List<String> loot;
 	private Trigger completionTrigger;
 	/** The current target in one line, for the micro HUD. */
 	private String goal;
@@ -65,6 +67,7 @@ public class ActiveTarget
 	private transient Set<Integer> objectIdSet = Collections.emptySet();
 	private transient Set<String> dialogSet = Collections.emptySet();
 	private transient Set<String> itemNameSet = Collections.emptySet();
+	private transient Set<String> lootNameSet = Collections.emptySet();
 
 	@Data
 	public static class UseOn
@@ -118,7 +121,7 @@ public class ActiveTarget
 		{
 			return "text too long";
 		}
-		for (List<?> list : new List<?>[]{groundTiles, npcNames, npcIds, objectNames, objectIds, dialogChoices, highlightItems, checklist, pathWaypoints, watchItems})
+		for (List<?> list : new List<?>[]{groundTiles, npcNames, npcIds, objectNames, objectIds, dialogChoices, highlightItems, loot, checklist, pathWaypoints, watchItems})
 		{
 			if (list != null && list.size() > MAX_LIST)
 			{
@@ -187,7 +190,7 @@ public class ActiveTarget
 		{
 			return completionTrigger.problem();
 		}
-		for (List<String> list : List.of(nonNull(npcNames), nonNull(objectNames), nonNull(dialogChoices), nonNull(highlightItems), nonNull(watchItems)))
+		for (List<String> list : List.of(nonNull(npcNames), nonNull(objectNames), nonNull(dialogChoices), nonNull(highlightItems), nonNull(loot), nonNull(watchItems)))
 		{
 			for (String s : list)
 			{
@@ -201,6 +204,7 @@ public class ActiveTarget
 		puzzle = Puzzle.of(window);
 		objectNameSet = names(objectNames);
 		itemNameSet = names(highlightItems);
+		lootNameSet = names(loot);
 		// The target and item of the "use" action are highlighted like everything else from the step.
 		for (UseOn u : nonNull(useOn))
 		{

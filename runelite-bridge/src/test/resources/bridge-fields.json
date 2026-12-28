@@ -64,6 +64,7 @@
  "pacing.goals{}.level",
  "pacing.goals{}.exp",
  "window",
+ "loot",
  "useOn",
  "useOn[].item",
  "useOn[].target",

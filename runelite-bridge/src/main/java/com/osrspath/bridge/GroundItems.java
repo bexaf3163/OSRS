@@ -32,8 +32,10 @@ final class GroundItems
 	private boolean isWanted(int id, String nameKey)
 	{
 		NavTarget nav = plugin.navTarget;
+		ActiveTarget step = plugin.target;
 		TargetStages.LineHighlight line = plugin.highlights.lineHl;
-		return line.groundIds.contains(id) || line.groundNames.contains(nameKey) || line.itemNames.contains(nameKey) || plugin.highlights.work.getLootKeys().contains(nameKey)
+		return line.groundIds.contains(id) || line.groundNames.contains(nameKey) || line.itemNames.contains(nameKey)
+			|| (step != null && step.getLootNameSet().contains(nameKey)) || plugin.highlights.work.getLootKeys().contains(nameKey)
 			|| (nav != null && nav.getItemName() != null && ActiveTarget.nameKey(nav.getItemName()).equals(nameKey));
 	}
 

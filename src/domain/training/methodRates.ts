@@ -69,6 +69,8 @@ export interface ModelRate {
   coinsUnknown?: true;
   /** What is banked: "Big bones", "Willow logs". */
   loot?: string;
+  /** What a fight leaves on the ground that is worth the pickup. */
+  drops?: string[];
   /** One safety line when the picked spot has NPCs that attack this player (every safer spot was worse or absent). */
   warning?: string;
   /** The spot the engine picked (gathering); absent for the combat engines, whose spot is the method's own. */

@@ -118,7 +118,7 @@ export interface TrainingMethod {
   marketNetPerHour?: number;
   /** The same with every material bought (methodRates.ts). */ refillNetPerHour?: number;
   coinsUnknown?: true;
-  lootName?: string;
+  lootName?: string; drops?: string[];
   /** Better tools the player could buy, priced, with the rate each would give (the gathering engine). */
   upgrades?: ModelRate['upgrades'];
   /** XP per single action — the game's exact value. */
@@ -730,7 +730,7 @@ export function personalize(methods: readonly TrainingMethod[], skill: string, s
         const anyOf = [...new Set([...(authored.anyOf ?? []), ...(n.anyOf ?? []), n.name])].filter((name) => name !== authored.name);
         return { ...authored, count: n.count, ...(anyOf.length ? { anyOf } : {}) };
       })] } : {}),
-      ...(r.lootPerHour ? { lootPerHour: r.lootPerHour, lootName: r.loot } : {}),
+      ...(r.lootPerHour ? { lootPerHour: r.lootPerHour, lootName: r.loot, ...(r.drops ? { drops: r.drops } : {}) } : {}),
       ...(r.marketNetPerHour !== undefined ? { marketNetPerHour: r.marketNetPerHour } : {}), ...(r.refillNetPerHour !== undefined ? { refillNetPerHour: r.refillNetPerHour } : {}),
       ...(r.coinsUnknown ? { coinsUnknown: true as const } : {}),
       ...(r.costName ? { costName: r.costName } : {}),

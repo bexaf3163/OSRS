@@ -47,7 +47,7 @@ def lying(step, line):
     typ = getattr(step, 'typ', None)
     if typ != 'ItemStep' and not (typ == 'DetailedQuestStep' and re.match(r'(Pick|Take|Grab|Get|Collect)\b', line)):
         return ''
-    return ' '.join(map(str, list(dict.fromkeys(i for r in step.items if r['o'] == 'item' for i in r['ids']))[:24]))
+    return ' '.join(map(str, list(dict.fromkeys(i for r in step.items if r['o'] == 'item' for i in r['ids'] if i > 0))[:24]))
 
 
 def others(step, hl):
@@ -68,7 +68,7 @@ def used(step, line):
     items = [r for r in getattr(step, 'items', []) if r['o'] == 'item']
     # An item the step only asks for counts when the line tells to use it.
     told = [r for r in items if in_words(r, line)] if USES.match(line) else []
-    ids = list(dict.fromkeys(i for r in [r for r in items if r.use] or told for i in r['ids'][:12]))
+    ids = list(dict.fromkeys(i for r in [r for r in items if r.use] or told for i in r['ids'][:12] if i > 0))
     # Quest Helper adds the spade of a digging step on its own.
     ids += [952] if getattr(step, 'typ', None) == 'DigStep' else []
     return ' '.join(map(str, ids[-24:] or ([step.icon] if hasattr(step, 'icon') else [])))

@@ -159,6 +159,7 @@ describe('drops weigh the same on the Skills page as in the fight plans', () => 
     const bare = methodRate(method('me-frog'), 'attack', hero)!;
     const looted = methodRate(method('me-frog'), 'attack', hero, { prices, restriction: 'LIFTED' })!;
     expect(looted.loot).toBe('Big bones');
+    expect(looted.drops, 'marked on the ground in the game').toEqual(['Big bones']);
     expect(looted.lootPerHour!).toBeGreaterThan(10000);
     expect(looted.xph[1]).toBeLessThan(bare.xph[1]);
     // A restricted account cannot sell cowhides: the cows bring nothing then.
@@ -201,6 +202,7 @@ describe('Ogress Warriors follow the quest and the money guide', () => {
     expect(ogress([]).status).toBe('LOCKED');
     expect(ogress([corsair]).status).not.toBe('LOCKED');
     expect(ogress([corsair]).method.lootPerHour!).toBeGreaterThan(0);
+    expect(ogress([corsair]).method.drops!.length).toBeGreaterThan(1);
   });
   it('a drop worth more alched than sold counts alched only when the player can cast High Alchemy', () => {
     const alching = { ...prices, alchOf: (n: string) => (n === 'Rune battleaxe' ? 1_000_000 : undefined) } as PriceView;
