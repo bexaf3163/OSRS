@@ -33,6 +33,8 @@ export interface EncounterSetup {
   fight: Minutes;
   /** The observed kit and levels as they are. */
   current?: true;
+  /** The last plan's way as it was, whatever is worn now. */
+  again?: true;
 }
 
 /** The same fight/eating accounting for observed and hypothetical setups; no second DPS formula. */
@@ -521,11 +523,12 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     if (ready) result.push(ready);
   }
   // The last plan's way as it was: what its training puts on hides a better piece from the advice, and the plan turned back for good (Below Ice Mountain).
-  const again = options.weapon || options.uneven ? [] : (options.trains ?? []).filter(t => (stats[t.skill as keyof PlayerStats] ?? 1) < t.level);
+  const now = (t: { skill: string }) => stats[t.skill as keyof PlayerStats] ?? 1;
+  const again = options.weapon || options.uneven ? [] : (options.trains ?? []).filter(t => now(t) < t.level).sort((a, b) => now(a) - now(b));
   if (again.length) {
     const raised = again.reduce((to, t) => evenlyTrainedStats(to, [t.skill], t.level, xp), stats), kit = kitOf(advice(raised).planned);
     const ready = forecast(armedAt(raised), raised, wearing(base, kit.map(a => a.item)), kit, `Train ${again.map(t => `${t.skill} to ${t.level}`).join(', ')}${kit.length ? `, then ${names(kit)}` : ''}`, again, protection, members, undefined, questsDone);
-    if (ready) result.push(ready);
+    if (ready) result.push({ ...ready, again: true });
   }
   if ([...spareSets.values()].flat().some((a) => a.how !== 'wear')) result.push(...setupsFor(step, snapshot, prices, ironman, { ...options, ownSpares: true }).filter((s) => !s.current));
   const setups = !first.length ? result : result.map(({ current: _current, ...setup }) => {

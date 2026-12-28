@@ -97,17 +97,29 @@ type Spot = readonly [stageAt: number, line: number];
 const FIGHT = /\b(kill|defeat|fight|slay|battle|attack|beat|boss|combat)/i;
 const later = (a: Spot | undefined, b: Spot | undefined) => (!a || (b && (b[0] - a[0] || b[1] - a[1]) > 0) ? b : a);
 
-/** The last line that fights each foe. A fight line that names no foe keeps the ones before it, unless a listed fight follows it. */
+/** Quest Helper's name of a step in words: "Shoot the Leviathan" is its killLeviathan. */
+const wordsOf = (key = '') => /^(kill|defeat|fight|slay|survive|battle|beat)[A-Z\d].*/.exec(key.split('.').at(-1)!)?.[0].replace(/^survive/, 'fight').replace(/([A-Z])/g, ' $1') ?? '';
+
+/** The end of a quest once all is won: only talking and walking is left. */
+const HOMEWARD = /^(talk|speak|return|report|tell|watch|finish|claim|give|bring|read|enter|leave|exit|cross|climb|go (to|up|down|back))\b/i;
+
+/**
+ * The last line that fights each foe. A fight line that names no foe keeps the ones before it, unless a listed fight follows it.
+ * A foe that no line names counts until only the way home is left: at "Talk to Alec Kincade" the plan still trained for Galvek (Dragon Slayer II).
+ */
 function foesOf(step: Step, { stages, encounters }: QuestStages): Record<string, Spot> {
   const foes = [...new Set([...(step.foes ?? []), ...(step.threats ?? [])])].map(foe => ({ foe, name: foe.toLowerCase().replace(/^the |\s*\(.*\)|,.*/g, '') }));
-  if (encounters?.length) return {};
-  const lines = stages.flatMap(stage => stage.do.map((line, i) => ({ at: [stage.at, i] as Spot, text: `${line.t.replace(/ Dialogue:.*/, '')} ${line.s ?? ''}`.toLowerCase() })))
-    .filter(line => FIGHT.test(line.text));
-  const end = lines.at(-1);
-  const unnamed = end && !foes.some(({ name }) => end.text.includes(name)) ? end.at : undefined;
+  const all = stages.flatMap(stage => stage.do.map((line, i) => ({ at: [stage.at, i] as Spot, line, text: `${line.t.replace(/ Dialogue:.*/, '')} ${line.s ?? ''} ${wordsOf(line.k)}`.toLowerCase() })));
+  const lines = all.filter(line => FIGHT.test(line.text)), names = (text: string) => foes.some(({ name }) => text.includes(name));
+  const end = lines.at(-1), unnamed = end && !names(end.text) ? end.at : undefined;
+  const busy = all.filter(({ line, text }) => line.mh || FIGHT.test(text) || !HOMEWARD.test(line.s ?? line.t)).at(-1)?.at;
   return Object.fromEntries(foes.flatMap(({ foe, name }) => {
-    const own = lines.filter(line => line.text.includes(name)).at(-1)?.at;
-    return own ? [[foe, later(own, unnamed)!]] : [];
+    const through = encounters?.find(encounter => encounter.foe === foe)?.throughLine;
+    // Fight lines that follow at once without a name are still this foe's: "Hit him after each slam" (Duke Sucellus).
+    let at = lines.map(line => line.text.includes(name)).lastIndexOf(true);
+    while (at >= 0 && lines[at + 1] && !names(lines[at + 1].text) && lines[at + 1].at[0] === lines[at].at[0] && lines[at + 1].at[1] - lines[at].at[1] < 4) at++;
+    const own = through ? all.filter(({ line }) => line.k === through).at(-1)?.at : later(lines[at]?.at, unnamed);
+    return own ?? busy ? [[foe, (own ?? busy)!]] : [];
   }));
 }
 
@@ -129,7 +141,10 @@ for (const step of steps) {
     if (item.heals) return Object.keys(foesUntil).length && food ? [[key, [food]]] : [];
     // Fight kit of one bank trip follows the loadouts.
     if (item.phase || !item.wikiItemId || !needs[step.id]) return [];
-    const uses = usesOf(step, item, stages);
+    const uses = usesOf(step, item, stages), last = Object.values(foesUntil).reduce<Spot | undefined>(later, undefined);
+    // More than its lines use is for the fights: 1 fire rune opens the wall, and 49 are cast at the Dagannoth Mother behind it.
+    const rest = amountOf(item) - uses.reduce((sum, use) => sum + use[2], 0);
+    if (uses.length && last && rest > 0 && / rune$/.test(item.nameEn) && later([uses.at(-1)![0], uses.at(-1)![1]], last) === last) uses.push([...last, rest]);
     if (uses.length) return [[key, untilOf(item, uses)]];
     return FIGHT_SUPPLY.test(item.nameEn) && Object.keys(foesUntil).length && food ? [[key, [food]]] : [];
   }));

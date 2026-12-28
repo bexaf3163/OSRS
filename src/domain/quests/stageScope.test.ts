@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { stepById } from '../../data';
+import { allSteps, stepById } from '../../data';
+import { threatKeys } from '../combat/foodAdvice';
+import { foesByLine } from './fightNotes';
 import { isOutOfStage, scopeReadiness, stageScope } from './stageScope';
 import type { RequirementStatus, StepReadiness } from '../readiness/readiness';
 
@@ -104,5 +106,19 @@ describe('readiness without the items the stage no longer asks for', () => {
     const r = base([req('Pickaxe')], [], 'MISSING_ITEM');
     expect(scopeReadiness(r, scope)).toBe(r);
     expect(scopeReadiness(r, null)).toBe(r);
+  });
+
+  it('never counts a foe as beaten before its last fight line', () => {
+    // "Shoot the Leviathan" and "Hit him after each slam" (Desert Treasure II) have no word like kill or defeat.
+    const early = allSteps.flatMap((step) => {
+      const { foesUntil, stages } = step.questStages ?? { stages: [] }, foes = foesByLine(step, threatKeys(step));
+      return stages.flatMap((stage) => stage.do.flatMap((line, i) => foes(line).filter((foe) => {
+        const end = foesUntil?.[foe];
+        return end && (stage.at > end[0] || (stage.at === end[0] && i > end[1]));
+      }).map((foe) => `${step.id} ${foe} at ${stage.at},${i}`)));
+    });
+    expect(early).toEqual([]);
+    const end = (id: string, foe: string) => allSteps.find((step) => step.id === id)!.questStages!.foesUntil![foe];
+    expect([end('S9-163', 'The Leviathan'), end('S9-163', 'Duke Sucellus'), end('S9-160', 'Galvek')]).toEqual([[42, 110], [42, 148], [200, 1]]);
   });
 });

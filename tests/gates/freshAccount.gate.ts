@@ -446,3 +446,21 @@ it.runIf(fightMode).each(fightQuests.map((q) => [q.id, q] as const))('%s is plan
   expect(run.open, run.log.slice(-8).join('\n')).toEqual([]);
   expect(run.unknownTime, 'turns with an unknown remaining time').toBe(0);
 }, 600_000);
+
+// STAGES=members|f2p [LEVEL=80] plays each quest as the only open one from its middle and its last stage, as the plugin reads them.
+// Example: STAGES=f2p npm run gate:f2p -- -t "goes on from stage"
+const stageMode = process.env.STAGES as GameMode | undefined;
+const halfDone = questCatalogue.filter((q) => stageMode === 'members' || !q.members).flatMap((q) => q.stepIds.slice(-1).flatMap((id) => {
+  const ats = stepById.get(id)!.questStages?.stages.map((stage) => stage.at).filter((at) => at > 0).sort((a, b) => a - b) ?? [];
+  return [...new Set([ats[ats.length >> 1], ats.at(-1)])].flatMap((at) => (at === undefined ? [] : [[q.id, at, id, q] as const]));
+}));
+it.runIf(stageMode).each(halfDone)('%s goes on from stage %i', (id, at, stepId, quest) => {
+  const level = Number(process.env.LEVEL) || 80, step = stepById.get(stepId)!, read = questVars(step.questStages!).map(({ varbit, said }, i) => (!i ? at : varbit ? 0 : said ? 9 : at));
+  const levels = Object.fromEntries((stageMode === 'members' ? SKILL_NAMES : F2P_SKILLS).map((s) => [s, Math.max(level, quest.requirements.skills[s] ?? 1)]));
+  const others = questCatalogue.filter((q) => q.id !== id && (stageMode === 'members' || !q.members)).map((q) => [q.id, { state: 'COMPLETED' as const }]);
+  const run = play(stageMode!, { name: `${id.replace(/\W+/g, '-')}-${at}`, levels, quests: { ...Object.fromEntries(others), [id]: { state: 'IN_PROGRESS', stepId, cursor: cursorFromValues(step, read) ?? undefined } },
+    coins: 20_000_000, worn: [], bag: id === 'The Fremennik Exiles' && at > 50 ? [["V's shield", 1]] : [] }); // Made in the quest at 50.
+  expect(run.blocked ?? null).toBeNull();
+  expect(run.open, run.log.slice(-8).join('\n')).toEqual([]);
+  expect(run.unknownTime, 'turns with an unknown remaining time').toBe(0);
+}, 600_000);

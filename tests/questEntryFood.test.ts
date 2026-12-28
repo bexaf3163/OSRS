@@ -44,8 +44,8 @@ describe('confirmed quest entry food through the existing readiness engine', () 
 
   it.each([[0, 0], [2, 2], [3, 2]])('does not keep an entry purchase active at %s.%s', (stage, line) => {
     const e = engine(stage, line);
-    // Past the Tree spirit the fight is over; the food stays as authored.
-    expect(e.ctx.steps[0]).toMatchObject({ itemsRequired: step.itemsRequired, itemsRecommended: step.itemsRecommended, threats: stage === 3 ? [] : step.threats });
+    // Past the Tree spirit the fight is over, and its runes with it; the food stays as authored.
+    expect(e.ctx.steps[0]).toMatchObject({ itemsRequired: step.itemsRequired!.filter(item => stage < 3 || !/ rune$/.test(item.nameEn)), itemsRecommended: step.itemsRecommended, threats: stage === 3 ? [] : step.threats });
     expect(e.plan(step, { ahead: 0 }).now.some(item => item.name === 'Tuna')).toBe(false);
     expect(aggregateShopping(e.ctx.steps).required.some(item => item.nameEn === 'Tuna')).toBe(false);
   });

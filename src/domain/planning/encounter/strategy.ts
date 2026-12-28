@@ -124,7 +124,8 @@ export function chooseEncounter(input: TacticalInput, step: Step, goalId: string
   // The kit too: a power amulet with a platebody and a strength amulet with a chainbody took turns for good (In Search of the Myreque).
   const kit = (row: typeof rows[number]) => (row.setup.gear.equipment ?? []).map(p => p.name).sort();
   const was = before?.trains, same = was ? rows.filter(row => row.total && !check(row) && skills(row.setup.targets) === skills(was)) : [];
-  const last = same.find(row => kit(row).join() === before!.kit?.join()) ?? same[0];
+  // The way as it was wins by its time alone: kept for its own sake, it held F2P to levels a better kit had made too high (1 h).
+  const fresh = same.filter(row => !row.setup.again), last = fresh.find(row => kit(row).join() === before!.kit?.join()) ?? fresh[0];
   const chosen = last && time(rows[0]) >= time(last) * (1 - SWITCH_THRESHOLD) ? last : rows[0];
   if (!chosen) return null;
   const describe = (row: typeof chosen) => `${row.setup.label}: ${row.preparation ? `${row.preparation.fast.toFixed(1)}–${row.preparation.slow.toFixed(1)} min preparation/travel` : 'preparation/travel time unknown'} + ${row.setup.fight.fast.toFixed(1)}–${row.setup.fight.slow.toFixed(1)} min combat${row.gp === null ? '; cost unknown' : `; ${row.gp.toLocaleString('en-US')} gp required including reserves`}`;
