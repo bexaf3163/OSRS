@@ -146,6 +146,9 @@ final class PluginPlayer
 		}
 	}
 
+	/** The four bird houses of Fossil Island as last seen. */
+	private final int[] birdHouses = new int[4];
+
 	/** The things of a death, until they are back. */
 	final Grave grave = new Grave();
 
@@ -766,6 +769,15 @@ final class PluginPlayer
 		if (e.getVarpId() == VarPlayerID.SLAYER_COUNT || e.getVarpId() == VarPlayerID.SLAYER_TARGET || e.getVarpId() == VarPlayerID.SLAYER_AREA)
 		{
 			containersChanged();
+		}
+		int house = e.getVarpId() - VarPlayerID.BIRDHOUSE_TRANSMIT_A;
+		if (house >= 0 && house < birdHouses.length)
+		{
+			if (RunHint.seeded(birdHouses[house], e.getValue()))
+			{
+				plugin.quests.planted();
+			}
+			birdHouses[house] = e.getValue();
 		}
 		if (RunePouch.reads(e.getVarbitId()))
 		{

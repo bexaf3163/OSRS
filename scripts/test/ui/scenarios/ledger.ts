@@ -227,6 +227,7 @@ export const scenarios = {
   'f2p-next-optional': f2pNextOptional,
   'started-quest': startedQuest,
   'grave': grave,
+  'contract': contract,
   'update-notice': updateNotice,
 };
 
@@ -423,5 +424,30 @@ async function grave(browser: Browser) {
   await settle(page);
   expect(!/grave/.test((await sent())?.title ?? 'grave'), 'grave: the player can go on without the things');
   expect(!errors.length && await noOverflow(page), 'grave: no console errors or horizontal overflow');
+  await page.context().close();
+}
+
+async function contract(browser: Browser) {
+  const stats = { attack: 60, strength: 60, defence: 60, hitpoints: 60, ranged: 60, prayer: 45, magic: 60, construction: 52 };
+  const gear = { equipment: [], inventory: [{ id: 1, name: 'Teak plank', count: 500 }, { id: 2, name: 'Steel bar', count: 40 }, { id: 3, name: 'Hammer', count: 1 }, { id: 4, name: 'Saw', count: 1 }], coins: 500000, bankCoins: 0 };
+  const questStates = questStatesBefore('S7-01');
+  const { page, errors } = await open(browser, 1440, { market: true, progress: progressBefore('S7-01', { gameMode: 'members' }),
+    localStorage: { 'osrs-put:planning-intent': JSON.stringify({ version: 1, intent: { kind: 'training', training: { skill: 'construction', mode: 'fast', target: 60 } } }) },
+    status: { protocol: 9, inGame: true, player: 'Fixture', accountType: 'normal', gear, stats, questStates, pos: { x: 2990, y: 3366, plane: 0 } },
+    events: [{ type: 'STATS', stats }, { type: 'GEAR', gear }, { type: 'OWNED', bankSeen: true, items: gear.inventory.map(i => ({ name: i.name, carried: i.count, bank: 0, noted: 0 })) }] }, '#/path');
+  await settle(page);
+  type Sent = { decision?: { title?: string; quests?: Record<string, { said?: string; names?: string[] }[]> }; step?: { npcNames?: string[] } | null; trainingStep?: { npcNames?: string[] } | null };
+  const sent = () => page.evaluate(() => (window as unknown as { __posts: { path: string; body?: unknown }[] }).__posts.filter(p => p.path === '/prep-plan').map(p => p.body as never).pop()) as Promise<Sent | undefined>;
+  const [step, asked] = Object.entries((await sent())?.decision?.quests ?? {}).find(([, vars]) => vars[0].names) ?? ['', []];
+  expect(!!asked[0]?.names?.includes('Barbara'), `contract: the app asks the plugin to listen for the customer (${JSON.stringify((await sent())?.decision)})`);
+  await page.evaluate(states => {
+    const w = window as unknown as { __status: object; __emit: (e: object) => void };
+    w.__status = { ...w.__status, questStates: states };
+    w.__emit({ type: 'QUESTS', done: [], questStates: states });
+  }, { ...questStates, revision: questStates.revision + 1, values: { [step]: [(asked[0]?.names ?? []).indexOf('Barbara') + 1] } });
+  await settle(page);
+  const now = await sent();
+  expect(JSON.stringify([now?.step?.npcNames, now?.trainingStep?.npcNames]).includes('Barbara'), `contract: the game leads to the customer (${JSON.stringify([now?.decision?.title, now?.step, now?.trainingStep]).slice(0, 700)})`);
+  expect(!errors.length && await noOverflow(page), 'contract: no console errors or horizontal overflow');
   await page.context().close();
 }

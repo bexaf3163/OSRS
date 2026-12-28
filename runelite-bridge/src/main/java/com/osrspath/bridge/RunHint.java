@@ -50,6 +50,12 @@ class RunHint
 		return planted.size() >= places.size();
 	}
 
+	/** A bird house's value is a multiple of 3 once its seeds are in (RuneLite). Only the filling is a planting, not the first sight of it. */
+	static boolean seeded(int before, int now)
+	{
+		return before > 0 && before % 3 != 0 && now > 0 && now % 3 == 0;
+	}
+
 	boolean leftOut(long now)
 	{
 		return plantedAt > 0 && now - plantedAt > LEFT_OUT_MS;

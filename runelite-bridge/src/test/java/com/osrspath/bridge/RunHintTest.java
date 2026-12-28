@@ -63,6 +63,14 @@ public class RunHintTest
 	}
 
 	@Test
+	public void aBirdHouseCountsWhenItsSeedsGoIn()
+	{
+		assertTrue(RunHint.seeded(5, 6));
+		assertFalse("seen for the first time", RunHint.seeded(0, 6));
+		assertFalse("taken down", RunHint.seeded(6, 0));
+	}
+
+	@Test
 	public void aRunWithoutAPlaceIsRefused()
 	{
 		RunHint r = run("");
