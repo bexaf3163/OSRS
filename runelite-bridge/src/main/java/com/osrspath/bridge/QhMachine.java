@@ -47,6 +47,12 @@ final class QhMachine
 		/** Widget texts (the widget itself first, then its children) or null if it is not on screen. */
 		List<String> widget(int group, int child, boolean children);
 
+		/** The model (m) or sprite (s) a widget shows, 0 for any other question; null when the widget is not there. */
+		Integer look(char what, int[] id);
+
+		/** The player's weight (kg), free places in the bag (free) or prayer points (pray). */
+		int self(String what);
+
 		/** Whether an NPC with this ID is in the scene (and in the zone if {x1,y1,x2,y2,plane1,plane2} is given). null means unknown. */
 		Boolean npc(int id, int[] zone);
 
@@ -85,14 +91,50 @@ final class QhMachine
 		boolean undecided;
 	}
 
+	/** What the character did for good in a quest although no variable tells it (keep: "You put a cabbage into the cauldron."). */
+	interface Memory
+	{
+		boolean has(String key);
+
+		void put(String key);
+	}
+
 	/** Condition latches: the state lives until the player changes the quest or leaves the game. */
 	static final class Session
 	{
 		private final IdentityHashMap<Object, Boolean> latched = new IdentityHashMap<>();
+		/** The answers of the memory, so that it is asked once. */
+		private final Map<String, Boolean> kept = new HashMap<>();
+		private final Memory memory;
+
+		Session()
+		{
+			this(null);
+		}
+
+		Session(Memory memory)
+		{
+			this.memory = memory;
+		}
+
+		private boolean kept(String key)
+		{
+			return kept.computeIfAbsent(key, k -> memory != null && memory.has(k));
+		}
+
+		private void keep(String key)
+		{
+			kept.put(key, Boolean.TRUE);
+			if (memory != null)
+			{
+				memory.put(key);
+			}
+		}
 
 		void reset()
 		{
 			latched.clear();
+			kept.clear();
 		}
 	}
 
@@ -465,7 +507,8 @@ final class QhMachine
 			return null;
 		}
 		boolean latch = n.has("latch");
-		if (latch && Boolean.TRUE.equals(s.latched.get(key)))
+		String keep = n.has("keep") ? n.get("keep").getAsString() : null;
+		if ((latch && Boolean.TRUE.equals(s.latched.get(key))) || (keep != null && s.kept(keep)))
 		{
 			return Boolean.TRUE;
 		}
@@ -473,6 +516,10 @@ final class QhMachine
 		if (latch && Boolean.TRUE.equals(v))
 		{
 			s.latched.put(key, Boolean.TRUE);
+		}
+		if (keep != null && Boolean.TRUE.equals(v))
+		{
+			s.keep(keep);
 		}
 		return v;
 	}
@@ -549,6 +596,13 @@ final class QhMachine
 				return seen(f, n, "MESBOX");
 			case "dlg":
 				return dialog(f, n);
+			case "look":
+			{
+				Integer shows = f.look(n.has("w") ? n.get("w").getAsString().charAt(0) : ' ', ints(n.getAsJsonArray("id")));
+				return shows != null && (!n.has("v") || shows == n.get("v").getAsInt());
+			}
+			case "self":
+				return compare(f.self(n.get("w").getAsString()), n.get("op").getAsString(), n.get("v").getAsInt());
 			case "wt":
 			{
 				List<String> texts = f.widget(n.get("g").getAsInt(), n.get("c").getAsInt(), n.has("ch"));

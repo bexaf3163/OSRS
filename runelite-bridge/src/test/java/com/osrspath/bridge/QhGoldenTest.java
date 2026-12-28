@@ -96,6 +96,22 @@ public class QhGoldenTest
 		}
 
 		@Override
+		public Integer look(char what, int[] id)
+		{
+			String key = java.util.Arrays.stream(id).mapToObj(String::valueOf).collect(java.util.stream.Collectors.joining("."));
+			JsonElement shows = f.getAsJsonObject("looks").get(key);
+			JsonElement value = shows == null ? null : shows.getAsJsonObject().get(String.valueOf(what));
+			return shows == null ? null : Integer.valueOf(value == null ? 0 : value.getAsInt());
+		}
+
+		@Override
+		public int self(String what)
+		{
+			JsonElement value = f.getAsJsonObject("own").get(what);
+			return value == null ? 0 : value.getAsInt();
+		}
+
+		@Override
 		public List<String> widget(int group, int child, boolean children)
 		{
 			JsonElement w = f.getAsJsonObject("widgets").get(group + ":" + child);

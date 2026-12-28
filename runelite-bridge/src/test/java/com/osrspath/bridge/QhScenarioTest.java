@@ -16,6 +16,36 @@ import org.junit.Test;
  */
 public class QhScenarioTest
 {
+	@Test
+	public void whatWasDoneForGoodIsRememberedAfterARestart()
+	{
+		// "You put a cabbage into the cauldron." is told once and no variable keeps it (The Fremennik Trials).
+		com.google.gson.JsonObject quest = new com.google.gson.Gson().fromJson("{'stages':{'0':{'c':[[{'o':'or','keep':'cabbage','a':[{'o':'chat','m':['a cabbage']}]},{'s':'next'}]],'d':{'s':'addCabbage'}}},'nodes':{},'reqs':{}}"
+			.replace('\'', '"'), com.google.gson.JsonObject.class);
+		java.util.Set<String> profile = new java.util.HashSet<>();
+		QhMachine.Memory memory = new QhMachine.Memory()
+		{
+			@Override
+			public boolean has(String key)
+			{
+				return profile.contains(key);
+			}
+
+			@Override
+			public void put(String key)
+			{
+				profile.add(key);
+			}
+		};
+		QhMachine m = new QhMachine(quest);
+		assertEquals("addCabbage", m.resolve(0, new QhFakeGame(), new QhMachine.Session(memory)).getLeaf());
+		QhFakeGame told = new QhFakeGame();
+		told.chat("You put a cabbage into the cauldron.");
+		assertEquals("next", m.resolve(0, told, new QhMachine.Session(memory)).getLeaf());
+		assertEquals("a new session of the same character", "next", m.resolve(0, new QhFakeGame(), new QhMachine.Session(memory)).getLeaf());
+		assertEquals("another character", "addCabbage", m.resolve(0, new QhFakeGame(), new QhMachine.Session()).getLeaf());
+	}
+
 	private static final int RUM = 431;
 	private static final int WHITE_APRON = 1005;
 

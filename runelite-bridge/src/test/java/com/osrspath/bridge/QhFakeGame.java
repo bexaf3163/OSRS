@@ -120,6 +120,18 @@ final class QhFakeGame implements QhMachine.Facts
 	}
 
 	@Override
+	public Integer look(char what, int[] id)
+	{
+		return null;
+	}
+
+	@Override
+	public int self(String what)
+	{
+		return 0;
+	}
+
+	@Override
 	public List<String> widget(int group, int child, boolean children)
 	{
 		List<String> w = widgets.get(group + ":" + child);

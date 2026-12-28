@@ -22,6 +22,8 @@ class Facts:
         self.vb = vb or {}
         self.vp = vp or {}
         self.events = events or []      # (type, name, text)
+        self.looks = {}  # 'group.child' -> what the widget shows: {'m': model} or {'s': sprite}
+        self.own = {}  # kg, free, pray
         self.widgets = widgets or {}    # (group, child) -> [texts]: the first is the widget itself, the rest are children
         self.npcs = npcs or []          # (id, x, y, plane)
         self.objs = objs or []
@@ -58,11 +60,11 @@ class Machine:
     def ev(self, ref, facts):
         node = self.r(ref)
         key = ref if isinstance(ref, str) else id(node)
-        if node.get('latch') and self.latched.get(key):
+        if (node.get('latch') or node.get('keep')) and self.latched.get(node.get('keep', key)):
             return T
         v = self._ev(node, facts)
-        if v is T and node.get('latch'):
-            self.latched[key] = True
+        if v is T and (node.get('latch') or node.get('keep')):
+            self.latched[node.get('keep', key)] = True
         return v
 
     def _ev(self, n, facts):
@@ -131,6 +133,11 @@ class Machine:
                 if any(m in s for m in n['m']):
                     return T
             return F
+        if o == 'look':
+            has = facts.looks.get('.'.join(map(str, n['id'])))
+            return F if has is None else 'v' not in n or has.get(n['w']) == n['v']
+        if o == 'self':
+            return OPS[n['op']](facts.own.get(n['w'], 0), n['v'])
         if o == 'wt':
             w = facts.widgets.get((n['g'], n['c']))
             if w is None:

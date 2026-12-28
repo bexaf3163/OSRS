@@ -102,6 +102,17 @@ def apply_atom(f, a, truth, rng):
             f.events.append((typ, '', msg))
         else:
             f.events = [e for e in f.events if not any(m in e[2] for m in a['m'])]
+    elif o == 'look':
+        key = '.'.join(map(str, a['id']))
+        if truth:
+            f.looks[key] = {a['w']: a['v']} if 'v' in a else {}
+        elif 'v' in a and rng.random() < 0.5:
+            f.looks[key] = {a['w']: a['v'] + 1}
+        else:
+            f.looks.pop(key, None)
+    elif o == 'self':
+        v, op = a['v'], a['op']
+        f.own[a['w']] = ({'==': v, '>=': v, '>': v + 1, '<=': v, '<': v - 1, '!=': v + 1} if truth else {'==': v + 1, '>=': v - 1, '>': v, '<=': v + 1, '<': v, '!=': v})[op]
     elif o == 'wt':
         key = (a['g'], a['c'])
         if truth:
@@ -171,13 +182,15 @@ def facts_json(f):
     return {'items': {str(k): v for k, v in f.items.items()}, 'equip': {str(k): v for k, v in f.equip.items()},
             'bank': {str(k): v for k, v in f.bank.items()}, 'pos': list(f.pos) if f.pos else None,
             'vb': {str(k): v for k, v in f.vb.items()}, 'vp': {str(k): v for k, v in f.vp.items()},
-            'events': [list(e) for e in f.events], 'widgets': {'%d:%d' % k: v for k, v in f.widgets.items()},
+            'events': [list(e) for e in f.events], 'looks': f.looks, 'own': f.own, 'widgets': {'%d:%d' % k: v for k, v in f.widgets.items()},
             'npcs': [list(n) for n in f.npcs], 'objs': [list(n) for n in f.objs], 'ground': [list(n) for n in f.ground], 'hint': f.hint, 'quests': f.quests, 'skills': f.skills}
 
 
 def copy_facts(f):
-    return Facts(dict(f.items), dict(f.equip), dict(f.bank), f.pos, dict(f.vb), dict(f.vp), list(f.events), dict(f.widgets), list(f.npcs),
+    g = Facts(dict(f.items), dict(f.equip), dict(f.bank), f.pos, dict(f.vb), dict(f.vp), list(f.events), dict(f.widgets), list(f.npcs),
                  list(f.objs), dict(f.quests), dict(f.skills), list(f.ground), f.hint)
+    g.looks, g.own = {k: dict(v) for k, v in f.looks.items()}, dict(f.own)
+    return g
 
 
 def expect(m, var, f):

@@ -229,7 +229,20 @@ final class PluginQuests
 	}
 
 	/** Latches of Quest Helper conditions: they live while the player is on this quest and has not left the game. */
-	private final QhMachine.Session qhSession = new QhMachine.Session();
+	private final QhMachine.Session qhSession = new QhMachine.Session(new QhMachine.Memory()
+	{
+		@Override
+		public boolean has(String key)
+		{
+			return plugin.configManager.getRSProfileConfiguration(OsrsPathBridgeConfig.GROUP, "qh." + key) != null;
+		}
+
+		@Override
+		public void put(String key)
+		{
+			plugin.configManager.setRSProfileConfiguration(OsrsPathBridgeConfig.GROUP, "qh." + key, true);
+		}
+	});
 
 	private QhLiveFacts qhFacts;
 

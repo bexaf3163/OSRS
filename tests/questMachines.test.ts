@@ -15,7 +15,7 @@ interface Machine { stages: Record<string, unknown>; nodes: Record<string, Node>
 const file = machinesRaw as unknown as { v: number; quests: Record<string, Machine> };
 const machines = file.quests;
 const quests = (stagesRaw as unknown as { quests: Record<string, QuestStages> }).quests;
-const KNOWN_OPS = new Set(['and', 'or', 'nor', 'nand', 'count', 'true', 'item', 'zone', 'vb', 'vp', 'chat', 'mes', 'dlg', 'wt', 'npc', 'obj', 'ground', 'hint', 'skill', 'quest', '?']);
+const KNOWN_OPS = new Set(['and', 'or', 'nor', 'nand', 'count', 'true', 'item', 'zone', 'vb', 'vp', 'chat', 'mes', 'dlg', 'wt', 'npc', 'obj', 'ground', 'hint', 'skill', 'quest', '?', 'look', 'self']);
 
 const nodeOf = (m: Machine, ref: unknown): Node => (typeof ref === 'string' ? m.nodes[ref] : (ref as Node));
 const reqOf = (m: Machine, ref: unknown): Req => (typeof ref === 'string' ? m.reqs[ref] : (ref as Req));
@@ -134,6 +134,7 @@ describe('Quest Helper state machines', () => {
         }
         if (['chat', 'mes', 'dlg', 'wt'].includes(r.o)) expect(r.m?.length ?? 0, `${id}: ${r.o} without text`).toBeGreaterThan(0);
         if (['and', 'or', 'nor', 'nand', 'count'].includes(r.o)) expect(r.a?.length ?? 0, `${id}: ${r.o} without conditions`).toBeGreaterThan(0);
+        if (r.o === 'look') expect((r.id as unknown as number[]).length, `${id}: a window without its part`).toBeGreaterThan(1);
         if (r.o === 'vb' || r.o === 'vp') expect(Number.isInteger(r.id), `${id}: a variable without an id`).toBe(true);
       });
     }

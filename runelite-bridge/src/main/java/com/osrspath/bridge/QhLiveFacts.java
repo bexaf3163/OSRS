@@ -9,6 +9,7 @@ import java.util.function.Predicate;
 import java.util.function.Supplier;
 import net.runelite.api.Client;
 import net.runelite.api.GameState;
+import net.runelite.api.ItemContainer;
 import net.runelite.api.NPC;
 import net.runelite.api.Player;
 import net.runelite.api.Quest;
@@ -19,6 +20,7 @@ import net.runelite.api.TileItem;
 import net.runelite.api.TileObject;
 import net.runelite.api.WorldView;
 import net.runelite.api.coords.WorldPoint;
+import net.runelite.api.gameval.InventoryID;
 import net.runelite.api.widgets.Widget;
 
 /**
@@ -135,6 +137,24 @@ final class QhLiveFacts implements QhMachine.Facts
 	public List<QhMachine.Event> events()
 	{
 		return events;
+	}
+
+	@Override
+	public Integer look(char what, int[] id)
+	{
+		Widget w = PuzzleWindow.widget(client, id);
+		return w == null || w.isHidden() ? null : Integer.valueOf(what == 'm' ? w.getModelId() : what == 's' ? w.getSpriteId() : 0);
+	}
+
+	@Override
+	public int self(String what)
+	{
+		if ("free".equals(what))
+		{
+			ItemContainer bag = client.getItemContainer(InventoryID.INV);
+			return bag == null ? 0 : 28 - bag.count();
+		}
+		return "kg".equals(what) ? client.getWeight() : client.getBoostedSkillLevel(Skill.PRAYER);
 	}
 
 	@Override

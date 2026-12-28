@@ -282,6 +282,8 @@ class Interp:
         ret, self.ret = self.ret, None
         # shortcut: a helper that assembles a conditional step (Jungle Potion's getReturnHerbStep, Monkey Madness I's
         # climbDownTo) stays unmodelled, because its inner steps have no lines yet; model it when those quests get them.
+        if isinstance(ret, Req):  # The Blood Moon Rises' openedDoor(varp, bit)
+            return ret
         if not isinstance(ret, Step) or ret.kind == 'cond':
             return None
         if ret.name in {s[1] for s in cls['methods'].get(name) or [] if s[0] == 'decl'}:
@@ -522,6 +524,16 @@ class Interp:
             return self.make_dialog(args)
         if typ == 'WidgetTextRequirement':
             return self.make_widget(args)
+        if typ in ('WidgetPresenceRequirement', 'WidgetModelRequirement', 'WidgetSpriteRequirement'):
+            return self.make_look(typ, args)
+        if typ == 'SpellbookRequirement' and args and isinstance(args[0], Enum):
+            return req('vb', id=4070, v=['NORMAL', 'ANCIENT', 'LUNAR', 'ARCEUUS'].index(args[0].name))
+        if typ in ('WeightRequirement', 'FreeInventorySlotRequirement', 'PrayerPointRequirement'):
+            ints = [a for a in args if isinstance(a, int) and not isinstance(a, bool)]
+            if not ints:
+                return req('?', d=typ)
+            op = next((OPS[a.name] for a in args if isinstance(a, Enum) and a.name in OPS), '==') if typ == 'WeightRequirement' else '>='
+            return req('self', w={'W': 'kg', 'F': 'free', 'P': 'pray'}[typ[0]], op=op, v=ints[0])
         if typ in ('NpcCondition', 'NpcRequirement'):
             return self.make_npc(args)
         if typ == 'NpcInteractingRequirement' and args and isinstance(args[0], int):
@@ -553,6 +565,9 @@ class Interp:
             return self.make_quest(args)
         if typ in ('QuestPointRequirement',):
             return req('qp', n=args[0] if args and isinstance(args[0], int) else None)
+        if typ == 'RuneliteRequirement' and len(args) > 2 and isinstance(args[1], str) and (isinstance(args[2], Req) or args[2:3] == ['true'] and len(args) > 3 and isinstance(args[3], Req)):
+            # (config, id[, "true"], condition): true for good once the condition was; Quest Helper keeps it per character, and so does the plugin
+            return req('or', a=[next(a for a in args if isinstance(a, Req))], keep=args[1])
         if typ in ('RuneliteRequirement', 'ManualRequirement', 'NpcHintArrowRequirement', 'NpcInteractingRequirement',
                    'PrayerRequirement', 'PrayerPointRequirement', 'InInstanceRequirement', 'FreeInventorySlotRequirement',
                    'CombatLevelRequirement', 'NoItemRequirement', 'MultiChatMessageRequirement', 'WidgetModelRequirement',
@@ -732,6 +747,16 @@ class Interp:
                 who = flat_args[0]
                 text = [x for x in flat(flat_args[1:]) if isinstance(x, str)]
         return req('dlg', m=text, who=who, act=bools[0] if bools else None)
+
+    def make_look(self, typ, args):
+        """(group, child[, index]) or a packed component, then the model or the sprite it must show."""
+        ints = [x for x in args if isinstance(x, int) and not isinstance(x, bool)]
+        shows = None if typ == 'WidgetPresenceRequirement' else ints.pop() if ints else None
+        if ints and ints[0] > 65535:
+            ints = [ints[0] >> 16, ints[0] & 0xFFFF, *ints[1:]]
+        if len(ints) < 2 or (typ != 'WidgetPresenceRequirement' and shows is None):
+            return req('?', d=typ)
+        return req('look', id=ints[:3], w=None if shows is None else typ[6].lower(), v=shows)
 
     def make_widget(self, args):
         ints = [x for x in args if isinstance(x, int) and not isinstance(x, bool)]
@@ -937,6 +962,11 @@ class Interp:
             return None
         if name == 'getPoints' and obj[0] == 'field':
             return enum_points(obj[1][1], obj[2])
+        if obj == ('name', 'ZoneRequirement') and name == 'square':
+            a = [self.ev(x) for x in rawargs]
+            return self.make_zone_req([Zone(min(a[0], a[3]), max(a[0], a[3]), min(a[1], a[4]), max(a[1], a[4]), a[2], a[5])])
+        if obj == ('name', 'WidgetTextRequirement') and name == 'messageBox':
+            return self.make_widget([(229 << 16) + 1, *(self.ev(x) for x in rawargs)])
         # List.of / Arrays.asList / ImmutableList.of
         if obj[0] == 'name' and obj[1] in ('List', 'Arrays', 'ImmutableList', 'Set', 'Collections') and name in ('of', 'asList', 'singletonList', 'copyOf'):
             return flat([self.ev(a) for a in rawargs])
@@ -996,6 +1026,8 @@ class Interp:
                     for st in body:
                         self.stmt(st)
             return None
+        if isinstance(target, WP) and name in ('dx', 'dy', 'dz') and args and isinstance(args[0], int):
+            return WP(target.x + args[0] * (name == 'dx'), target.y + args[0] * (name == 'dy'), target.p + args[0] * (name == 'dz'))
         if isinstance(target, Enum) and name == 'getId':
             return target.value if target.value is not None else Unk('getId')
         if isinstance(target, tuple) and target and target[0] == 'vbuilder':
