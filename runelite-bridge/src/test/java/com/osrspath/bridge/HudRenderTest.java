@@ -63,6 +63,12 @@ public class HudRenderTest
 		Preflight.Block pb = new Preflight.Block("Salmon", 21, 3, Preflight.Via.BANK, null, 3117, 9856, 0);
 		out.put("coins-first", HudModel.build(HudModelTest.with(HudModelTest.with(HudModelTest.input(HudModelTest.view(s403, null), HudModelTest.quiet(), null),
 			"plannerAction", "Earn 3,000 gp: Kill Hill Giants"), "first", HudModelTest.GSON.fromJson("{\"stepId\": \"S1-01\", \"why\": \"Short of 3,000 gp for Doric's Quest\", \"place\": {\"x\": 3111, \"y\": 9838, \"plane\": 0, \"label\": \"Hill Giants, Edgeville Dungeon\"}, \"steps\": [\"Take food from the bank. Keep the Big bones the route needs.\", \"Go to the Hill Giants in the Edgeville Dungeon.\", \"Kill giants until the bag is full of loot or the food runs low.\", \"Bank the loot in Edgeville.\", \"Sell the loot you do not need to keep at the Grand Exchange.\", \"Buy the supplies you were short of, then go back to your step.\"]}", PrepEnvelope.DecisionRef.First.class))));
+		PrepPlan buy = HudModelTest.plan(HudModelTest.line("Bronze med helm", 1, "MISSING", "CRITICAL", "NOW", null, "Free: Draynor Manor (Ground floor)").replaceFirst("\\{", "{\"at\":{\"label\":\"Draynor Manor\",\"x\":3236,\"y\":3425,\"plane\":0},"),
+			HudModelTest.line("Iron chainbody", 1, "MISSING", "CRITICAL", "NOW", null, "Buy: Horvik's Armour Shop — Varrock, 210 gp").replaceFirst("\\{", "{\"at\":{\"label\":\"Horvik\",\"x\":3236,\"y\":3425,\"plane\":0},"),
+			HudModelTest.line("Cabbage", 1, "MISSING", "CRITICAL", "NOW", null, "Buy: Grand Exchange, 38 gp").replaceFirst("\\{", "{\"at\":{\"label\":\"Grand Exchange\",\"x\":3236,\"y\":3425,\"plane\":0},"));
+		out.put("shopping", HudModel.build(HudModelTest.input(HudModelTest.view(s403, buy, HudModelTest.item("Bronze med helm", StepGuide.Have.NONE, 0, 1, 0, 0, null, false),
+			HudModelTest.item("Iron chainbody", StepGuide.Have.NONE, 0, 1, 0, 0, null, false),
+			HudModelTest.item("Cabbage", StepGuide.Have.NONE, 0, 1, 0, 0, null, false)), HudModelTest.quiet(), null)));
 		out.put("preflight", HudModel.build(HudModelTest.with(HudModelTest.input(HudModelTest.view(s403, null), HudModelTest.quiet(), HudModelTest.attack(30)),
 			"preflight", pb)));
 		return out;

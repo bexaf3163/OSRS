@@ -153,7 +153,7 @@ final class HudBlocks
 			if (i == first && !b.now.isEmpty() && b.now.get(0).getAction() != GuideList.Action.DETOUR)
 			{
 				Line how = b.now.get(0);
-				b.now.set(0, new Line(Icon.MISSING, own + how.getText(), amount(i), Tone.CAUTION, true, how.getAction(), how.getHint()));
+				b.now.set(0, buyRow(own + how.getText(), amount(i), how.getAction(), how.getHint()));
 			}
 			else if (i != first)
 			{
@@ -161,12 +161,18 @@ final class HudBlocks
 				GuideList.Action action = way(i, prep, plan);
 				String where = plan != null && plan.getAction() != null && !plan.getAction().isEmpty() ? plan.getAction()
 					: i.getWhere() == null || i.getWhere().isEmpty() ? whereWord(i, in) : i.getWhere();
-				b.now.add(new Line(Icon.MISSING, own + where, amount(i), Tone.CAUTION, true, action,
+				b.now.add(buyRow(own + where, amount(i), action,
 					name + ": " + where + (action.isClickable() ? " Click for the arrow and path there." : "")));
 			}
 		}
 		b.headline = "Buy " + buys.size() + " items";
 		b.status = String.join(", ", names);
+	}
+
+	/** A thing to buy: a link with the arrow's look when a click leads there, else a warning. */
+	private static Line buyRow(String text, String amount, GuideList.Action action, String hint)
+	{
+		return new Line(action.isClickable() ? Icon.GO : Icon.MISSING, text, amount, action.isClickable() ? Tone.LINK : Tone.CAUTION, true, action, hint);
 	}
 
 	/** Where a click on an item leads: its place in the step, else the shop, exchange or spawn the app's plan chose. */
