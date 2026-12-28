@@ -62,6 +62,10 @@ final class PluginNavigation
 	/** The way is drawn this many tiles around the player. */
 	private static final int WAY_DRAWN = 25;
 	private WorldPoint bend;
+	/** The app's walk to the arrow's place, and where it was asked for last. */
+	private WalkLine walk;
+	private WorldPoint walkAskedTo;
+	private WorldPoint walkAskedFrom;
 	@Getter
 	private List<LocalPoint> wayTiles = java.util.Collections.emptyList();
 	/** The safespots and traps of the card's line. */
@@ -279,6 +283,33 @@ final class PluginNavigation
 		windowMoved = true;
 	}
 
+	void applyWalk(WalkLine w)
+	{
+		walk = w;
+		followWay();
+	}
+
+	/** The app's walk to the arrow's place; null and a question to the app where there is none yet or the player left it. */
+	private int[][] realWalk(WorldPoint at)
+	{
+		WorldPoint nav = plugin.server == null || !plugin.config.walkLine() || plugin.config.useShortestPath() && shortestPathActive() ? null : navTarget();
+		if (nav == null || !WalkLine.fits(at.getX(), at.getY(), at.getPlane(), nav.getX(), nav.getY(), nav.getPlane()))
+		{
+			return null;
+		}
+		if (walk != null && walk.getBends() != null && walk.leadsTo(nav.getX(), nav.getY()) && QuestWay.next(walk.getBends(), at.getX(), at.getY(), 0) != null)
+		{
+			return walk.getBends();
+		}
+		if (!nav.equals(walkAskedTo) || walkAskedFrom.distanceTo2D(at) >= WalkLine.ASK_AGAIN)
+		{
+			walkAskedTo = nav;
+			walkAskedFrom = at;
+			plugin.server.walkWanted(new int[] {at.getX(), at.getY(), at.getPlane()}, new int[] {nav.getX(), nav.getY(), nav.getPlane()});
+		}
+		return null;
+	}
+
 	/** The way of the card's line near the player, tile by tile (null breaks it), and its next bend. Counted when the tile or the line changes. */
 	void followWay()
 	{
@@ -290,6 +321,10 @@ final class PluginNavigation
 		NavTarget n = plugin.navTarget;
 		Player me = plugin.client.getLocalPlayer();
 		int[][] way = l == null || n == null || me == null || !l.hasPoint() || l.getX() != n.getX() || l.getY() != n.getY() ? null : l.getWay();
+		if (way == null && me != null)
+		{
+			way = realWalk(me.getWorldLocation());
+		}
 		WorldPoint at = way == null ? null : me.getWorldLocation();
 		int[] to = way == null ? null : QuestWay.next(way, at.getX(), at.getY(), at.getPlane());
 		boolean led = bend != null;
@@ -636,6 +671,13 @@ final class PluginNavigation
 			title = here == null ? title : here;
 			distance = r.getText();
 			tiles = r.getTiles();
+			// The card counts the walk around the river, not the line across it.
+			int left = tiles < 0 || plugin.near || walk == null || walk.getBends() == null || !walk.leadsTo(nav.getX(), nav.getY()) ? -1 : QuestWay.left(walk.getBends(), pos.getX(), pos.getY(), pos.getPlane());
+			if (left > tiles)
+			{
+				distance = distance.replace("~" + Navigation.tiles(tiles), "~" + Navigation.tiles(left));
+				tiles = left;
+			}
 			// Where the arrow goes when it is not the line's own place: a way in or out, or Quest Helper's step (a ladder, a hole).
 			Portals.Portal portal = plugin.portalShown;
 			QhVia.Via via = plugin.stageVia;

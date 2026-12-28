@@ -200,6 +200,8 @@ export type NavResult =
 export type BridgeEvent =
   | { type: 'STEP_AUTO_COMPLETED'; stepId: string }
   | { type: 'RUN_PLANTED'; id: string }
+  /** The arrow points over the surface: the plugin wants the real walk (services/walkLine.ts). */
+  | { type: 'WALK'; from: unknown; to: unknown }
   | { type: 'STATUS'; inGame: boolean; player?: string | null }
   | { type: 'XP'; xp?: PlayerStats | null }
   | { type: 'QUESTS'; done?: string[] | null; questStates?: QuestObservation | null }
@@ -208,7 +210,7 @@ export type BridgeEvent =
   | { type: string; [key: string]: unknown };
 
 /** All the plugin addresses the app uses. The desktop app lets only them through (electron/runelite-bridge.cjs). */
-export const BRIDGE_PATHS = ['/status', '/active-step', '/clear', '/shopping-plan', '/nav-target', '/bank-tags', '/gear-hint', '/prep-plan', '/telemetry'] as const;
+export const BRIDGE_PATHS = ['/status', '/active-step', '/clear', '/shopping-plan', '/nav-target', '/walk', '/bank-tags', '/gear-hint', '/prep-plan', '/telemetry'] as const;
 export type BridgePath = typeof BRIDGE_PATHS[number];
 
 export interface BridgeResponse {
@@ -373,20 +375,22 @@ export async function checkStatus(t: BridgeTransport = defaultTransport()): Prom
   };
 }
 
+/** A tile the plugin sent; null for anything else. */
+export const parseTile = (v: unknown): { x: number; y: number; plane: number } | null => {
+  if (!v || typeof v !== 'object') return null;
+  const p = v as Record<string, unknown>;
+  return Number.isInteger(p.x) && Number.isInteger(p.y) && Number.isInteger(p.plane)
+    && (p.x as number) > 0 && (p.x as number) < 20000 && (p.y as number) > 0 && (p.y as number) < 20000 && (p.plane as number) >= 0 && (p.plane as number) <= 3
+    ? { x: p.x as number, y: p.y as number, plane: p.plane as number }
+    : null;
+};
+
 /** The MOVED event from the plugin: a teleport (a jump of 20+ tiles) or death. Garbage — null. */
 export function parseMove(raw: unknown): Omit<MoveEvent, 'at'> | null {
   if (!raw || typeof raw !== 'object') return null;
   const o = raw as Record<string, unknown>;
   if (o.kind !== 'DEATH' && o.kind !== 'TELEPORT') return null;
-  const point = (v: unknown): { x: number; y: number; plane: number } | null => {
-    if (!v || typeof v !== 'object') return null;
-    const p = v as Record<string, unknown>;
-    return Number.isInteger(p.x) && Number.isInteger(p.y) && Number.isInteger(p.plane)
-      && (p.x as number) > 0 && (p.x as number) < 20000 && (p.y as number) > 0 && (p.y as number) < 20000 && (p.plane as number) >= 0 && (p.plane as number) <= 3
-      ? { x: p.x as number, y: p.y as number, plane: p.plane as number }
-      : null;
-  };
-  return { kind: o.kind, from: point(o.from), to: point(o.to) };
+  return { kind: o.kind, from: parseTile(o.from), to: parseTile(o.to) };
 }
 
 /**

@@ -103,6 +103,11 @@ public final class BridgeServer
 			return "not supported";
 		}
 
+		/** The real walk to the arrow's place, the answer to a WALK event. */
+		default void onWalk(WalkLine walk)
+		{
+		}
+
 		/** The stage's items for highlighting in the bank. Returns the reason for refusal or null. */
 		default String onBankTags(BankTags tags)
 		{
@@ -347,6 +352,12 @@ public final class BridgeServer
 		reports.moved(kind, from, to);
 	}
 
+	/** The arrow points over the surface: the app answers with the real walk (POST /walk). */
+	void walkWanted(int[] from, int[] to)
+	{
+		reports.walkWanted(from, to);
+	}
+
 	/** "Planted" on the card: the app starts the run's timer. */
 	void runPlanted(String id)
 	{
@@ -475,6 +486,23 @@ public final class BridgeServer
 					}
 					String refused = listener.onNavTarget(nav);
 					json(ex, refused == null ? 200 : 409, refused == null ? ok() : error(refused));
+					return;
+				}
+				case "/walk":
+				{
+					WalkLine walk = readJson(ex, method, WalkLine.class);
+					if (walk == null)
+					{
+						return;
+					}
+					String problem = walk.problem();
+					if (problem != null)
+					{
+						json(ex, 400, error(problem));
+						return;
+					}
+					listener.onWalk(walk);
+					json(ex, 200, ok());
 					return;
 				}
 				case "/bank-tags":

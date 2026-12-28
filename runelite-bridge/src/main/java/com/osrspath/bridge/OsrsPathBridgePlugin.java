@@ -605,6 +605,12 @@ public class OsrsPathBridgePlugin extends Plugin implements BridgeServer.Listene
 	}
 
 	@Override
+	public void onWalk(WalkLine w)
+	{
+		clientThread.invokeLater(() -> navigation.applyWalk(w));
+	}
+
+	@Override
 	public String onGearHint(GearHint h)
 	{
 		if (!h.isClear() && !config.upgradeRouter())

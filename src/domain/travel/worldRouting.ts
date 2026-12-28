@@ -94,6 +94,14 @@ export function collisionSubset(data: CollisionSubset) {
     source: `Walking map ${data.source.revision}`,
     covers: (p: WorldPoint) => p.plane === 0 && Number.isInteger(p.x) && Number.isInteger(p.y) && regions.has((p.x >> 6) * 256 + (p.y >> 6)),
     index, flood, depth, land,
+    pointOf: (tile: number): WorldPoint => ({ x: x0 + Math.floor(tile / height), y: y0 + tile % height, plane: 0 }),
+    /** The tile one step nearer to the start of the last flood; the direction of the step before is kept where it can. */
+    back(tile: number, before: number): number {
+      const nearer = (next: number) => depth[next] === depth[tile] - 1;
+      if (moves.includes(before) && steps[tile] & (1 << moves.indexOf(before)) && nearer(tile + before)) return tile + before;
+      for (let i = 0; i < 8; i++) if (steps[tile] & (1 << i) && nearer(tile + moves[i])) return tile + moves[i];
+      return (links.get(tile) ?? []).find(nearer) ?? tile;
+    },
     groupOf: (tile: number) => group[land[tile]],
     canStep(x: number, y: number, dx: number, dy: number): boolean {
       const i = DELTAS.findIndex(([ex, ey]) => ex === dx && ey === dy);
@@ -113,32 +121,33 @@ export async function walkingMap(file: Omit<CollisionSubset, 'bits'> & { bits: s
 /** The tile outdoors that a place is reached from: the ground floor below it, or the ground above a dungeon. */
 export const surfaceTile = (p: WorldPoint): WorldPoint => ({ x: p.x, y: isUnderground(p) ? p.y - 6400 : p.y, plane: 0 });
 
+/** The open tiles nearest to a place, all at one distance. */
+function around(topology: SurfaceTopology, p: WorldPoint) {
+  for (let r = 0; r <= REACH; r++) {
+    const ring: number[] = [];
+    for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) {
+      const q = { x: p.x + dx, y: p.y + dy, plane: 0 };
+      if (Math.max(Math.abs(dx), Math.abs(dy)) === r && topology.covers(q) && topology.land[topology.index(q.x, q.y)]) ring.push(topology.index(q.x, q.y));
+    }
+    if (ring.length) return { gap: r, ring };
+  }
+  return null;
+}
+
 /** One flood for all requested targets. Run in a worker, never a React render or RuneLite tick. */
 export function walkRoutes(topology: SurfaceTopology, from: WorldPoint, targets: readonly WorldPoint[]): WalkRoute[] {
   const unknown = (reason: string): WalkRoute => ({ status: 'UNKNOWN', source: topology.source, tiles: null, reason });
   // A quest that ends upstairs or in a dungeon left the player without any walking time.
   const start = surfaceTile(from);
   if (!topology.covers(start)) return targets.map(() => unknown('Origin is outside the walking map'));
-  /** The open tiles nearest to a place, all at one distance. */
-  const around = (p: WorldPoint) => {
-    for (let r = 0; r <= REACH; r++) {
-      const ring: number[] = [];
-      for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) {
-        const q = { x: p.x + dx, y: p.y + dy, plane: 0 };
-        if (Math.max(Math.abs(dx), Math.abs(dy)) === r && topology.covers(q) && topology.land[topology.index(q.x, q.y)]) ring.push(topology.index(q.x, q.y));
-      }
-      if (ring.length) return { gap: r, ring };
-    }
-    return null;
-  };
   // An origin inside furniture or a booth ring (the Grand Exchange centre) starts from the open tiles next to it.
-  const out = around(start);
+  const out = around(topology, start);
   if (!out) return targets.map(() => unknown('The origin tile is enclosed'));
   const lands = new Set(out.ring.map(tile => topology.land[tile])), groups = new Set(out.ring.map(tile => topology.groupOf(tile)));
   const goals = targets.map(target => {
     const place = surfaceTile(target);
     if (!topology.covers(place)) return null;
-    const { gap, ring } = around(place) ?? { gap: 0, ring: [] }, joined = ring.filter(tile => lands.has(topology.land[tile]));
+    const { gap, ring } = around(topology, place) ?? { gap: 0, ring: [] }, joined = ring.filter(tile => lands.has(topology.land[tile]));
     return { gap, ring: joined, apart: !ring.some(tile => groups.has(topology.groupOf(tile))) };
   });
   const open = new Map<number, number[]>();
@@ -159,6 +168,39 @@ export function walkRoutes(topology: SurfaceTopology, from: WorldPoint, targets:
     }
     return { status: 'ESTIMATED', source: topology.source, tiles: walked, reason: 'Real steps on the map of the installed game; doors count as open, movement speed is not verified' };
   });
+}
+
+/** Corners the game gets at once; near the last one it asks again. */
+const MAX_CORNERS = 120;
+
+/** The corners of the walk between two places on the surface, for the arrow in the game; null where no walk is known. */
+export function walkCorners(topology: SurfaceTopology, from: WorldPoint, to: WorldPoint): WorldPoint[] | null {
+  if (!topology.covers(from) || !topology.covers(to)) return null;
+  const start = around(topology, from), goal = around(topology, to);
+  if (!start || !goal) return null;
+  let end = -1;
+  topology.flood(start.ring, goal.ring, tile => { end = tile; return true; });
+  if (end < 0) return null;
+  const tiles = [end];
+  for (let tile = end, move = 0; topology.depth[tile] > 1;) {
+    const next = topology.back(tile, move);
+    move = next - tile;
+    tiles.push(tile = next);
+  }
+  const walk = tiles.reverse().map(topology.pointOf);
+  /** Whether the straight line the game draws between two tiles crosses no wall. */
+  const clear = (a: WorldPoint, b: WorldPoint) => {
+    const dx = b.x - a.x, dy = b.y - a.y, n = Math.max(Math.abs(dx), Math.abs(dy));
+    for (let k = 0, x = a.x, y = a.y; k < n; k++) {
+      const nx = a.x + Math.round(dx * (k + 1) / n), ny = a.y + Math.round(dy * (k + 1) / n);
+      if (!topology.canStep(x, y, nx - x, ny - y)) return false;
+      x = nx; y = ny;
+    }
+    return true;
+  };
+  const corners = [walk[0]];
+  for (let i = 1; i < walk.length && corners.length < MAX_CORNERS; i++) if (i + 1 === walk.length || !clear(corners[corners.length - 1], walk[i + 1])) corners.push(walk[i]);
+  return corners;
 }
 
 /** Real steps between the way in of a spot and its bank; null in a dungeon or where no walk is known. The stairs to the bank are not counted. */

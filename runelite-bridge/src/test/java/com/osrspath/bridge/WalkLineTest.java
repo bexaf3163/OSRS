@@ -1,0 +1,51 @@
+package com.osrspath.bridge;
+
+import static org.junit.Assert.assertArrayEquals;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+
+import com.google.gson.Gson;
+import org.junit.Test;
+
+public class WalkLineTest
+{
+	private static WalkLine walk(String way)
+	{
+		return new Gson().fromJson("{\"to\":{\"x\":3213,\"y\":3424,\"plane\":0},\"way\":\"" + way + "\"}", WalkLine.class);
+	}
+
+	@Test
+	public void theArrowGoesFromBendToBend()
+	{
+		WalkLine w = walk("3222,3218,0 3230,3230,0 3213,3424,0");
+		assertNull(w.problem());
+		assertTrue(w.leadsTo(3213, 3424));
+		assertFalse(w.leadsTo(3213, 3425));
+		assertArrayEquals("the bend first", new int[] {3230, 3230, 0}, QuestWay.next(w.getBends(), 3223, 3219, 0));
+		assertArrayEquals("then the place", new int[] {3213, 3424, 0}, QuestWay.next(w.getBends(), 3230, 3230, 0));
+		assertEquals("11 tiles to the bend, 194 from there", 11 + 194, QuestWay.left(w.getBends(), 3223, 3219, 0));
+		assertEquals(-1, QuestWay.left(w.getBends(), 3280, 3300, 0));
+		assertNull("far from the walk the app is asked again", QuestWay.next(w.getBends(), 3280, 3300, 0));
+	}
+
+	@Test
+	public void noWalkIsAnAnswerToo()
+	{
+		WalkLine none = walk("");
+		assertNull(none.problem());
+		assertNull(none.getBends());
+		assertEquals("invalid walk", walk("3222,3218").problem());
+		assertEquals("invalid walk", new Gson().fromJson("{\"way\":\"\"}", WalkLine.class).problem());
+	}
+
+	@Test
+	public void onlyOutdoorsAndNotNextToThePlace()
+	{
+		assertTrue(WalkLine.fits(3222, 3218, 0, 3213, 3424, 0));
+		assertFalse("upstairs", WalkLine.fits(3222, 3218, 1, 3213, 3424, 0));
+		assertFalse("a dungeon", WalkLine.fits(3222, 3218, 0, 3104, 9571, 0));
+		assertFalse("a few steps away", WalkLine.fits(3222, 3218, 0, 3226, 3220, 0));
+	}
+}

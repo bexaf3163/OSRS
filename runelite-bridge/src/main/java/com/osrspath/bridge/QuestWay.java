@@ -102,6 +102,22 @@ final class QuestWay
 		return piece(way, to, plane) ? way[to + 1] : null;
 	}
 
+	/** Tiles left to the end of the way from here, over all its bends; -1 away from the way. */
+	static int left(int[][] way, int x, int y, int plane)
+	{
+		int[] to = next(way, x, y, plane);
+		if (to == null)
+		{
+			return -1;
+		}
+		int left = Math.max(Math.abs(to[0] - x), Math.abs(to[1] - y));
+		for (int i = java.util.Arrays.asList(way).indexOf(to); i + 1 < way.length && way[i] != null && way[i + 1] != null; i++)
+		{
+			left += Math.max(Math.abs(way[i + 1][0] - way[i][0]), Math.abs(way[i + 1][1] - way[i][1]));
+		}
+		return left;
+	}
+
 	/** The way's tiles within reach of the player, to draw; null breaks the line. */
 	static List<int[]> tiles(int[][] way, int x, int y, int plane, int reach)
 	{

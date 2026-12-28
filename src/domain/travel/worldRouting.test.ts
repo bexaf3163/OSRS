@@ -4,7 +4,7 @@ import { allSteps, majorLocationsJson, processingJson, questStagesJson, skilling
 import { STAIRS_TILES_PER_FLOOR, nearestBank } from './banks';
 import { TRANSPORT } from './network';
 import { worldRoutingJson } from '../../data/worldRouting';
-import { bankTable, bankWalks, collisionSubset, questPlaces, walkingMap, walkRoutes, type CollisionSubset } from './worldRouting';
+import { bankTable, bankWalks, collisionSubset, questPlaces, walkCorners, walkingMap, walkRoutes, type CollisionSubset } from './worldRouting';
 
 const point = (x: number, y: number) => ({ x, y, plane: 0 });
 /** One region drawn from rows of text, the first row in the south. Two letters side by side are joined, a dot is blocked. */
@@ -50,6 +50,12 @@ describe('walking on the map', () => {
     expect(gated.status).toBe('UNKNOWN');
     expect(gated.apart).toBeUndefined();
   });
+  it('gives the game the bends of a walk, never a line through a wall', () => {
+    const map = drawn(['x.x', 'x.x', 'xxx']);
+    expect(walkCorners(map, point(0, 0), point(2, 0))).toEqual([point(0, 0), point(0, 2), point(2, 2), point(2, 0)]);
+    expect(walkCorners(drawn(field(30, 30)), point(0, 0), point(20, 7))).toEqual([point(0, 0), point(20, 7)]);
+    expect(walkCorners(drawn(['xx.xx'.padEnd(20, '.') + 'xx']), point(0, 0), point(21, 0))).toBeNull();
+  });
   it('invents nothing off the map', () => {
     const map = drawn(['xx']);
     expect(walkRoutes(map, point(0, 0), [point(70, 1)])[0]).toMatchObject({ status: 'UNKNOWN', tiles: null });
@@ -81,6 +87,24 @@ describe('the shipped map', async () => {
     expect(tiles(point(3222, 3218), point(2540, 2850))).toBe('apart'); // Corsair Cove
     expect(tiles(point(3045, 3235), point(2925, 3150))).toBe('apart'); // Karamja: a ship goes there
     expect(tiles(point(3405, 3157), point(3361, 3147))).toBeGreaterThan(250); // down from the Eagles' Eyrie, where the necklace of passage lands: 44 tiles in a straight line
+  });
+  it('leads the arrow of the game around rivers and walls', () => {
+    const stiles = new Set(worldRoutingJson.links.flatMap(([ax, ay, bx, by]) => [`${ax},${ay}>${bx},${by}`, `${bx},${by}>${ax},${ay}`]));
+    for (const [a, b] of [[point(3222, 3218), point(3213, 3424)], [point(3093, 3243), point(2965, 3380)], [point(3109, 3364), point(3185, 3440)]]) {
+      const bends = walkCorners(map, a, b)!;
+      expect(bends.length).toBeGreaterThan(2);
+      expect(bends.length).toBeLessThan(60);
+      bends.slice(1).forEach((to, i) => {
+        const from = bends[i];
+        if (stiles.has(`${from.x},${from.y}>${to.x},${to.y}`)) return;
+        const dx = to.x - from.x, dy = to.y - from.y, n = Math.max(Math.abs(dx), Math.abs(dy));
+        for (let k = 0, x = from.x, y = from.y; k < n; k++) {
+          const nx = from.x + Math.round(dx * (k + 1) / n), ny = from.y + Math.round(dy * (k + 1) / n);
+          expect(map.canStep(x, y, nx - x, ny - y)).toBe(true);
+          x = nx; y = ny;
+        }
+      });
+    }
   });
   it('gives the training spots their real walk to the bank (npm run build-bank-walks)', () => {
     const spots = [...skillingJson.spots, ...trainersJson.trainers, ...processingJson.stations] as Parameters<typeof bankWalks>[1];

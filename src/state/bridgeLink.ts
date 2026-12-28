@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { gateAllows } from '../domain/persistence/profiles';
 import { guardedProfileGate as profileGate, readProfiles } from './profiles';
 import { desktop, type RuneliteLaunch } from '../services/desktop';
+import { answerWalk } from '../services/walkLine';
 import { checkStatus, connectEvents, parseNavTarget, parseMove, supportsSnapshot, syncShoppingPlan, pluginCompat, type BridgeEvent, type ShoppingPlanPayload } from '../services/runeliteBridge';
 import { parseGear, parsePacing, parsePlayer, parseQuests, parseStats, parseXp } from '../services/bridgeEvents';
 import { parseOwned } from '../domain/items/checklist';
@@ -240,6 +241,7 @@ export function useLink({ enabled, setEnabledState, setState, setInGame, setStat
       else if (e.type === 'NAV_SET') setNavFromPlugin(parseNavTarget((e as { target?: unknown }).target));
       else if (e.type === 'NAV_DONE') onNavDone(e);
       else if (e.type === 'STEP_AUTO_COMPLETED' && typeof (e as { stepId?: unknown }).stepId === 'string') onCompleted((e as { stepId: string }).stepId);
+      else if (e.type === 'WALK') void answerWalk(e as { from?: unknown; to?: unknown });
       else if (e.type === 'RUN_PLANTED' && typeof (e as { id?: unknown }).id === 'string') onPlanted((e as { id: string }).id);
     };
     const handle = connectEvents(onEvent, (online) => {

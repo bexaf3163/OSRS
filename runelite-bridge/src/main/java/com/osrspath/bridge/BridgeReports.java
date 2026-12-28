@@ -379,6 +379,15 @@ final class BridgeReports
 		broadcast(e);
 	}
 
+	void walkWanted(int[] from, int[] to)
+	{
+		Map<String, Object> e = new LinkedHashMap<>();
+		e.put("type", "WALK");
+		e.put("from", point(from));
+		e.put("to", point(to));
+		sendAll("data: " + bridge.gson.toJson(e) + "\n\n");
+	}
+
 	private static Map<String, Integer> point(int[] p)
 	{
 		Map<String, Integer> m = new LinkedHashMap<>();

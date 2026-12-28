@@ -1,0 +1,29 @@
+import { describe, expect, it, vi } from 'vitest';
+
+const request = vi.fn();
+vi.mock('./worldRoutes', () => ({ requestWorldRoutes: (...args: unknown[]) => request(...args) }));
+const { answerWalk } = await import('./walkLine');
+
+const from = { x: 3222, y: 3218, plane: 0 }, to = { x: 3213, y: 3424, plane: 0 };
+const transport = () => ({ request: vi.fn(async () => ({ ok: true, status: 200 })) });
+
+describe('the walk line of the game', () => {
+  it('answers the plugin with the bends of the walk', async () => {
+    request.mockResolvedValue({ corners: [from, { x: 3230, y: 3230, plane: 0 }, to] });
+    const t = transport();
+    await answerWalk({ from, to }, t as never);
+    expect(request).toHaveBeenCalledWith(expect.anything(), from, [to], 'corners');
+    expect(t.request).toHaveBeenCalledWith('POST', '/walk', { to, way: '3222,3218,0 3230,3230,0 3213,3424,0' });
+  });
+  it('says so when no walk is known, and stays silent on a bad or replaced question', async () => {
+    const t = transport();
+    request.mockResolvedValue({ corners: null });
+    await answerWalk({ from, to }, t as never);
+    expect(t.request).toHaveBeenCalledWith('POST', '/walk', { to, way: '' });
+    t.request.mockClear();
+    request.mockResolvedValue(null);
+    await answerWalk({ from, to }, t as never);
+    await answerWalk({ from: { x: 'a' }, to }, t as never);
+    expect(t.request).not.toHaveBeenCalled();
+  });
+});

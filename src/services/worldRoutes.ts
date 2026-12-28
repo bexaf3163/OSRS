@@ -3,14 +3,15 @@ import type { DecisionScope } from '../domain/planning/contracts';
 import type { WorldPoint } from '../domain/player/playerState';
 import type { WalkRoute } from '../domain/travel/worldRouting';
 
-export interface RouteBatch { scope: DecisionScope; from: WorldPoint; targets: readonly WorldPoint[]; routes: readonly WalkRoute[] }
-export interface RouteRequest { id: number; scope: DecisionScope; from: WorldPoint; targets: readonly WorldPoint[] }
+export interface RouteBatch { scope: DecisionScope; from: WorldPoint; targets: readonly WorldPoint[]; routes: readonly WalkRoute[]; /** The bends of the walk to the first target, when asked for. */ corners?: readonly WorldPoint[] | null }
+export interface RouteRequest { id: number; scope: DecisionScope; from: WorldPoint; targets: readonly WorldPoint[]; corners?: true }
 type Reply = { id: number; result: RouteBatch | null };
 const TIMEOUT_MS = 15_000;
 export const WORLD_ROUTE_TARGET_LIMIT = 256;
 let worker: Worker | null = null, sequence = 0;
 let inFlight: number | null = null;
-let queued: RouteRequest | null = null;
+/** The newest request of each kind: the arrow's walk does not push out the planner's distances. */
+const queued = new Map<'routes' | 'corners', RouteRequest>();
 const pending = new Map<number, { resolve: (value: RouteBatch | null) => void; timer: ReturnType<typeof setTimeout> }>();
 
 function finish(id: number, result: RouteBatch | null) {
@@ -21,9 +22,10 @@ function finish(id: number, result: RouteBatch | null) {
   request.resolve(result);
 }
 function dispatch() {
-  if (!worker || inFlight !== null || !queued) return;
-  const request = queued;
-  queued = null;
+  const [next] = queued;
+  if (!worker || inFlight !== null || !next) return;
+  const [kind, request] = next;
+  queued.delete(kind);
   inFlight = request.id;
   try { worker.postMessage(request); }
   catch { releaseWorldRoutes(); }
@@ -32,12 +34,12 @@ export function releaseWorldRoutes(): void {
   worker?.terminate();
   worker = null;
   inFlight = null;
-  queued = null;
+  queued.clear();
   for (const id of [...pending.keys()]) finish(id, null);
 }
 
 /** A timeout/unavailable worker is UNKNOWN. It never supplies straight-line distances as walking cost. */
-export function requestWorldRoutes(scope: DecisionScope, from: WorldPoint, targets: readonly WorldPoint[]): Promise<RouteBatch | null> {
+export function requestWorldRoutes(scope: DecisionScope, from: WorldPoint, targets: readonly WorldPoint[], kind: 'routes' | 'corners' = 'routes'): Promise<RouteBatch | null> {
   if (!targets.length || targets.length > WORLD_ROUTE_TARGET_LIMIT) return Promise.resolve(null);
   try {
     if (!worker) {
@@ -52,12 +54,13 @@ export function requestWorldRoutes(scope: DecisionScope, from: WorldPoint, targe
       instance.onerror = () => { if (worker === instance) releaseWorldRoutes(); };
     }
     // Coalesce before posting: one running search and one latest request, rather than a worker message backlog.
-    if (queued) finish(queued.id, null);
+    const older = queued.get(kind);
+    if (older) finish(older.id, null);
     const id = ++sequence;
     return new Promise(resolve => {
       const timer = setTimeout(() => { if (pending.has(id)) releaseWorldRoutes(); }, TIMEOUT_MS);
       pending.set(id, { resolve, timer });
-      queued = { id, scope: { ...scope }, from: { ...from }, targets: targets.map(target => ({ ...target })) };
+      queued.set(kind, { id, scope: { ...scope }, from: { ...from }, targets: targets.map(target => ({ ...target })), ...(kind === 'corners' ? { corners: true as const } : {}) });
       dispatch();
     });
   } catch { return Promise.resolve(null); }
