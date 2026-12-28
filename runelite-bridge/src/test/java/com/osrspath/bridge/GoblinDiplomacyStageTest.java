@@ -73,8 +73,8 @@ public class GoblinDiplomacyStageTest
 		int x = 2954;
 		int y = 3497;
 		assertEquals("no mail yet: the first crate", indexOf(lines, "goUpLadder"), t.update(ID, 0, lines, x, y, 0, bag(0, 0, 0)));
-		assertEquals("one mail: the western hut", indexOf(lines, "getCrate2"), t.update(ID, 0, lines, x, y, 2, bag(1, 0, 0)));
-		assertEquals("two mails: north of the generals' hut", indexOf(lines, "getCrate3"), t.update(ID, 0, lines, 2951, 3508, 0, bag(2, 0, 0)));
+		assertEquals("one mail: the western hut", indexOf(lines, "searchWestHut"), t.update(ID, 0, lines, x, y, 2, bag(1, 0, 0)));
+		assertEquals("two mails: north of the generals' hut", indexOf(lines, "searchBehindGenerals"), t.update(ID, 0, lines, 2951, 3508, 0, bag(2, 0, 0)));
 		assertEquals("three mails: dye the first", indexOf(lines, "dyeBlue"), t.update(ID, 0, lines, 2959, 3514, 0, bag(3, 0, 0)));
 	}
 
@@ -99,7 +99,7 @@ public class GoblinDiplomacyStageTest
 	public void theOtherCratesHaveTilesForTheArrow()
 	{
 		List<TargetStages.StageLine> lines = lines();
-		assertTrue(lines.get(indexOf(lines, "getCrate2")).hasPoint());
-		assertTrue(lines.get(indexOf(lines, "getCrate3")).hasPoint());
+		assertTrue(lines.get(indexOf(lines, "searchWestHut")).hasPoint());
+		assertTrue(lines.get(indexOf(lines, "searchBehindGenerals")).hasPoint());
 	}
 }

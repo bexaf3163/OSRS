@@ -6220,36 +6220,6 @@
        }
       },
       {
-       "t": "Search the crate north of the generals' hut in Goblin Village.",
-       "s": "Search the crate north of the generals' hut",
-       "k": "searchBehindGenerals",
-       "at": [
-        2959,
-        3514,
-        0
-       ],
-       "hl": {
-        "obj": [
-         16559
-        ]
-       }
-      },
-      {
-       "t": "Search the crate in the west of Goblin Village.",
-       "s": "Search the crate in the west",
-       "k": "searchWestHut",
-       "at": [
-        2951,
-        3508,
-        0
-       ],
-       "hl": {
-        "obj": [
-         16560
-        ]
-       }
-      },
-      {
        "t": "The second goblin mail is in a crate in the western hut.",
        "s": "Goblin mail #2: crate in the western hut",
        "hl": {
@@ -6264,7 +6234,7 @@
          0
        ],
        "has": "Goblin mail|Blue goblin mail|Orange goblin mail x2",
-       "k": "getCrate2"
+       "k": "searchWestHut"
       },
       {
        "t": "The third goblin mail is in a crate north of the generals' hut.",
@@ -6280,7 +6250,7 @@
          0
        ],
        "has": "Goblin mail|Blue goblin mail|Orange goblin mail x3",
-       "k": "getCrate3"
+       "k": "searchBehindGenerals"
       },
       {
        "t": "Use the blue dye on one of the goblin mail.",
@@ -6355,36 +6325,6 @@
        }
       },
       {
-       "t": "Search the crate north of the generals' hut in Goblin Village.",
-       "s": "Search the crate north of the generals' hut",
-       "k": "searchBehindGenerals",
-       "at": [
-        2959,
-        3514,
-        0
-       ],
-       "hl": {
-        "obj": [
-         16559
-        ]
-       }
-      },
-      {
-       "t": "Search the crate in the west of Goblin Village.",
-       "s": "Search the crate in the west",
-       "k": "searchWestHut",
-       "at": [
-        2951,
-        3508,
-        0
-       ],
-       "hl": {
-        "obj": [
-         16560
-        ]
-       }
-      },
-      {
        "t": "The second goblin mail is in a crate in the western hut.",
        "s": "Goblin mail #2: crate in the western hut",
        "hl": {
@@ -6399,7 +6339,7 @@
          0
        ],
        "has": "Goblin mail|Blue goblin mail|Orange goblin mail x2",
-       "k": "getCrate2"
+       "k": "searchWestHut"
       },
       {
        "t": "The third goblin mail is in a crate north of the generals' hut.",
@@ -6415,7 +6355,7 @@
          0
        ],
        "has": "Goblin mail|Blue goblin mail|Orange goblin mail x3",
-       "k": "getCrate3"
+       "k": "searchBehindGenerals"
       },
       {
        "t": "Use the blue dye on one of the goblin mail.",
@@ -6509,36 +6449,6 @@
        }
       },
       {
-       "t": "Search the crate north of the generals' hut in Goblin Village.",
-       "s": "Search the crate north of the generals' hut",
-       "k": "searchBehindGenerals",
-       "at": [
-        2959,
-        3514,
-        0
-       ],
-       "hl": {
-        "obj": [
-         16559
-        ]
-       }
-      },
-      {
-       "t": "Search the crate in the west of Goblin Village.",
-       "s": "Search the crate in the west",
-       "k": "searchWestHut",
-       "at": [
-        2951,
-        3508,
-        0
-       ],
-       "hl": {
-        "obj": [
-         16560
-        ]
-       }
-      },
-      {
        "t": "The second goblin mail is in a crate in the western hut.",
        "s": "Goblin mail #2: crate in the western hut",
        "hl": {
@@ -6553,7 +6463,7 @@
          0
        ],
        "has": "Goblin mail|Blue goblin mail|Orange goblin mail x2",
-       "k": "getCrate2"
+       "k": "searchWestHut"
       },
       {
        "t": "The third goblin mail is in a crate north of the generals' hut.",
@@ -6569,7 +6479,7 @@
          0
        ],
        "has": "Goblin mail|Blue goblin mail|Orange goblin mail x3",
-       "k": "getCrate3"
+       "k": "searchBehindGenerals"
       },
       {
        "t": "Use the blue dye on one of the goblin mail.",
@@ -6651,36 +6561,6 @@
        }
       },
       {
-       "t": "Search the crate north of the generals' hut in Goblin Village.",
-       "s": "Search the crate north of the generals' hut",
-       "k": "searchBehindGenerals",
-       "at": [
-        2959,
-        3514,
-        0
-       ],
-       "hl": {
-        "obj": [
-         16559
-        ]
-       }
-      },
-      {
-       "t": "Search the crate in the west of Goblin Village.",
-       "s": "Search the crate in the west",
-       "k": "searchWestHut",
-       "at": [
-        2951,
-        3508,
-        0
-       ],
-       "hl": {
-        "obj": [
-         16560
-        ]
-       }
-      },
-      {
        "t": "The second goblin mail is in a crate in the western hut.",
        "s": "Goblin mail #2: crate in the western hut",
        "hl": {
@@ -6695,7 +6575,7 @@
          0
        ],
        "has": "Goblin mail|Blue goblin mail|Orange goblin mail x2",
-       "k": "getCrate2"
+       "k": "searchWestHut"
       },
       {
        "t": "The third goblin mail is in a crate north of the generals' hut.",
@@ -6711,7 +6591,7 @@
          0
        ],
        "has": "Goblin mail|Blue goblin mail|Orange goblin mail x3",
-       "k": "getCrate3"
+       "k": "searchBehindGenerals"
       },
       {
        "t": "Talk to one of the Goblin Generals in Goblin Village once more. Dialogue: “So how is life for the goblins?” → “Yes, Wartface looks fat” → “I have some brown armour here”.",
