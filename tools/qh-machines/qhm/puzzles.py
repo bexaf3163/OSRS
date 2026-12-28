@@ -286,6 +286,7 @@ OLD_LOCK = ((47, 48), (49, 50), (51, 52), (53, 54))
 JESTER = rules(f'k0.0={i + 1} > 506.{button}' for i, button in enumerate((5, 9, 12, 15, 18, 21, 24)))
 GNOME_MACHINE = ('discs 185.0 856 | 145.12 - b2510:849@145.8 | 189.39 189.38 b2511:850@189.24 b2512:851@189.25,852@189.25 '
                  'b2513:853@189.26,854@189.26,855@189.26')
+PINS = 'pins 811.9 27.32 1121 1127 811.15'
 PUZZLES = {
     ("Icthlarin's Little Helper", 'solveDoorPuzzle'): GOLD_DOOR,
     ("Icthlarin's Little Helper", 'solvePuzzleAgain'): GOLD_DOOR,
@@ -343,6 +344,8 @@ PUZZLES = {
     ('Barbarian Training', 'makeBronzeHasta'): make('Bronze hasta'),
     (BLOOD_MOON, 'cookMeatOnRange'): make('Cooked meat'),
     (BLOOD_MOON, 'cookStew'): make('Stew'),
+    ('Secrets of the North', 'lockpickChest'): PINS,
+    (DT2, 'unlockCell'): PINS,
     ('Sins of the Father', 'doDoorPuzzle'): 'sums 665.19 665.26 665.32.0',
     ('Scrambled!', 'puzzleSolver'): 'jigsaw 922.0 922.7 ' + ' '.join(EGG.split()),
     # The picture of the emote's button, or the variable that chooses one.

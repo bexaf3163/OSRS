@@ -225765,8 +225765,8 @@
        }
       },
       {
-       "t": "Picklock the chest: set every pin to 1 and confirm. Green pins are right, so raise all others by 1 and confirm again. It takes 6 tries at most.",
-       "s": "Picklock: every pin at 1, then raise each pin that is not green",
+       "t": "Picklock the chest: set the same number on every pin and confirm. Green pins are right, so change all others by 1 and confirm again. It takes 6 tries at most.",
+       "s": "Pick the lock: green pins are right, change the others",
        "k": "lockpickChest",
        "at": [
         2535,
@@ -226030,8 +226030,8 @@
        }
       },
       {
-       "t": "Picklock the chest: set every pin to 1 and confirm. Green pins are right, so raise all others by 1 and confirm again. It takes 6 tries at most.",
-       "s": "Picklock: every pin at 1, then raise each pin that is not green",
+       "t": "Picklock the chest: set the same number on every pin and confirm. Green pins are right, so change all others by 1 and confirm again. It takes 6 tries at most.",
+       "s": "Pick the lock: green pins are right, change the others",
        "k": "lockpickChest",
        "at": [
         2535,
@@ -226295,8 +226295,8 @@
        }
       },
       {
-       "t": "Picklock the chest: set every pin to 1 and confirm. Green pins are right, so raise all others by 1 and confirm again. It takes 6 tries at most.",
-       "s": "Picklock: every pin at 1, then raise each pin that is not green",
+       "t": "Picklock the chest: set the same number on every pin and confirm. Green pins are right, so change all others by 1 and confirm again. It takes 6 tries at most.",
+       "s": "Pick the lock: green pins are right, change the others",
        "k": "lockpickChest",
        "at": [
         2535,
@@ -226560,8 +226560,8 @@
        }
       },
       {
-       "t": "Picklock the chest: set every pin to 1 and confirm. Green pins are right, so raise all others by 1 and confirm again. It takes 6 tries at most.",
-       "s": "Picklock: every pin at 1, then raise each pin that is not green",
+       "t": "Picklock the chest: set the same number on every pin and confirm. Green pins are right, so change all others by 1 and confirm again. It takes 6 tries at most.",
+       "s": "Pick the lock: green pins are right, change the others",
        "k": "lockpickChest",
        "at": [
         2535,
@@ -226825,8 +226825,8 @@
        }
       },
       {
-       "t": "Picklock the chest: set every pin to 1 and confirm. Green pins are right, so raise all others by 1 and confirm again. It takes 6 tries at most.",
-       "s": "Picklock: every pin at 1, then raise each pin that is not green",
+       "t": "Picklock the chest: set the same number on every pin and confirm. Green pins are right, so change all others by 1 and confirm again. It takes 6 tries at most.",
+       "s": "Pick the lock: green pins are right, change the others",
        "k": "lockpickChest",
        "at": [
         2535,
@@ -227090,8 +227090,8 @@
        }
       },
       {
-       "t": "Picklock the chest: set every pin to 1 and confirm. Green pins are right, so raise all others by 1 and confirm again. It takes 6 tries at most.",
-       "s": "Picklock: every pin at 1, then raise each pin that is not green",
+       "t": "Picklock the chest: set the same number on every pin and confirm. Green pins are right, so change all others by 1 and confirm again. It takes 6 tries at most.",
+       "s": "Pick the lock: green pins are right, change the others",
        "k": "lockpickChest",
        "at": [
         2535,
@@ -227355,8 +227355,8 @@
        }
       },
       {
-       "t": "Picklock the chest: set every pin to 1 and confirm. Green pins are right, so raise all others by 1 and confirm again. It takes 6 tries at most.",
-       "s": "Picklock: every pin at 1, then raise each pin that is not green",
+       "t": "Picklock the chest: set the same number on every pin and confirm. Green pins are right, so change all others by 1 and confirm again. It takes 6 tries at most.",
+       "s": "Pick the lock: green pins are right, change the others",
        "k": "lockpickChest",
        "at": [
         2535,
@@ -227620,8 +227620,8 @@
        }
       },
       {
-       "t": "Picklock the chest: set every pin to 1 and confirm. Green pins are right, so raise all others by 1 and confirm again. It takes 6 tries at most.",
-       "s": "Picklock: every pin at 1, then raise each pin that is not green",
+       "t": "Picklock the chest: set the same number on every pin and confirm. Green pins are right, so change all others by 1 and confirm again. It takes 6 tries at most.",
+       "s": "Pick the lock: green pins are right, change the others",
        "k": "lockpickChest",
        "at": [
         2535,
@@ -227885,8 +227885,8 @@
        }
       },
       {
-       "t": "Picklock the chest: set every pin to 1 and confirm. Green pins are right, so raise all others by 1 and confirm again. It takes 6 tries at most.",
-       "s": "Picklock: every pin at 1, then raise each pin that is not green",
+       "t": "Picklock the chest: set the same number on every pin and confirm. Green pins are right, so change all others by 1 and confirm again. It takes 6 tries at most.",
+       "s": "Pick the lock: green pins are right, change the others",
        "k": "lockpickChest",
        "at": [
         2535,
@@ -228150,8 +228150,8 @@
        }
       },
       {
-       "t": "Picklock the chest: set every pin to 1 and confirm. Green pins are right, so raise all others by 1 and confirm again. It takes 6 tries at most.",
-       "s": "Picklock: every pin at 1, then raise each pin that is not green",
+       "t": "Picklock the chest: set the same number on every pin and confirm. Green pins are right, so change all others by 1 and confirm again. It takes 6 tries at most.",
+       "s": "Pick the lock: green pins are right, change the others",
        "k": "lockpickChest",
        "at": [
         2535,
@@ -228415,8 +228415,8 @@
        }
       },
       {
-       "t": "Picklock the chest: set every pin to 1 and confirm. Green pins are right, so raise all others by 1 and confirm again. It takes 6 tries at most.",
-       "s": "Picklock: every pin at 1, then raise each pin that is not green",
+       "t": "Picklock the chest: set the same number on every pin and confirm. Green pins are right, so change all others by 1 and confirm again. It takes 6 tries at most.",
+       "s": "Pick the lock: green pins are right, change the others",
        "k": "lockpickChest",
        "at": [
         2535,
@@ -228680,8 +228680,8 @@
        }
       },
       {
-       "t": "Picklock the chest: set every pin to 1 and confirm. Green pins are right, so raise all others by 1 and confirm again. It takes 6 tries at most.",
-       "s": "Picklock: every pin at 1, then raise each pin that is not green",
+       "t": "Picklock the chest: set the same number on every pin and confirm. Green pins are right, so change all others by 1 and confirm again. It takes 6 tries at most.",
+       "s": "Pick the lock: green pins are right, change the others",
        "k": "lockpickChest",
        "at": [
         2535,
@@ -256581,8 +256581,8 @@
        "s": "Search the bed for a hairclip."
       },
       {
-       "t": "Guess the code of the cell door: set every pin to the lowest number and confirm. Green pins are right, so raise all others by 1 and confirm again.",
-       "s": "Guess the code: lowest numbers first, then raise pins not green",
+       "t": "Guess the code of the cell door: set the same number on every pin and confirm. Green pins are right, so change all others by 1 and confirm again.",
+       "s": "Guess the code: green pins are right, change the others",
        "k": "unlockCell",
        "at": [
         3107,

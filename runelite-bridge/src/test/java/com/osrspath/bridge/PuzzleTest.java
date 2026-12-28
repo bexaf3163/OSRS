@@ -504,6 +504,37 @@ public class PuzzleTest
 		assertEquals("3 from one disc, 2 + 1 from two", "852.0.1", framed(yewnock, s));
 	}
 
+	@Test
+	public void aPinLockOpensInSixTries() throws Exception
+	{
+		Puzzle lock = ofLine("S9-157", "lockpickChest");
+		int[] code = {0, 5, 3, 1}, pins = new int[4];
+		Screen s = new Screen();
+		assertEquals("no window", "", framed(lock, s));
+		for (int i = 0; i < 24; i++)
+		{
+			s.set("x811.9." + i, i / 6 * 27).set("y811.9." + i, i % 6 * 32);
+		}
+		int tries = 0;
+		while (!Arrays.equals(code, pins))
+		{
+			for (String next = framed(lock, s); !next.equals("811.15"); next = framed(lock, s))
+			{
+				int cell = Integer.parseInt(next.split(" ")[0].substring("811.9.".length()));
+				pins[cell / 6] = cell % 6;
+				s.set("c" + (1121 + cell / 6), cell % 6);
+			}
+			int tried = 0, answer = 0;
+			for (int j = 3; j >= 0; j--)
+			{
+				tried = tried * 6 + pins[j];
+				answer = answer * 3 + (pins[j] == code[j] ? 2 : 0);
+			}
+			s.set("c" + (1127 + 2 * tries), tried).set("c" + (1128 + 2 * tries), answer);
+			assertTrue("no end", ++tries <= 6);
+		}
+	}
+
 	/** Every puzzle the app sends is one this plugin reads. */
 	@Test
 	public void theAppsPuzzlesAreRead() throws Exception

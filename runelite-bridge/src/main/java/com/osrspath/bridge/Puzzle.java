@@ -71,6 +71,8 @@ abstract class Puzzle
 					return new Drag(rest.split(" "));
 				case "discs":
 					return new Discs(rest);
+				case "pins":
+					return new Pins(rest.split(" "));
 				case "code":
 					return new Code(rest.split(" "));
 				default:
@@ -424,6 +426,73 @@ abstract class Puzzle
 				}
 			}
 			return Collections.singletonList(button);
+		}
+	}
+
+	/**
+	 * A pin lock (since 2.330.0): "811.9 27.32 1121 1127 811.15": the pins' cells with the width and height of one, the client value of the first pin and
+	 * of the first try (then its answer, 2 for a right pin), and the button that tries. Each pin takes its right number, or the next one not tried. Zeros
+	 * come last, because a try of zeros looks like no try.
+	 */
+	private static final class Pins extends Puzzle
+	{
+		private static final int NUMBERS = 6;
+		private static final int TRIES = 8;
+		private final int[] cells;
+		private final int[] size;
+		private final int pin;
+		private final int first;
+		private final int[] go;
+
+		Pins(String[] p)
+		{
+			cells = numbers(p[0], "\\.");
+			size = numbers(p[1], "\\.");
+			pin = Integer.parseInt(p[2]);
+			first = Integer.parseInt(p[3]);
+			go = numbers(p[4], "\\.");
+		}
+
+		@Override
+		List<int[]> buttons(Window w)
+		{
+			boolean any = false;
+			List<int[]> out = new ArrayList<>();
+			for (int j = 0, six = 1, three = 1; j < NUMBERS; j++, six *= 6, three *= 3)
+			{
+				int right = -1, wanted = 1;
+				boolean[] wrong = new boolean[NUMBERS];
+				for (int n = 0; n < TRIES; n++)
+				{
+					int tried = w.read('c', first + 2 * n), answer = w.read('c', first + 2 * n + 1);
+					right = answer / three % 3 == 2 ? tried / six % NUMBERS : right;
+					wrong[tried / six % NUMBERS] |= tried + answer > 0;
+				}
+				for (int n = 1; n < NUMBERS && wrong[wanted]; n++)
+				{
+					wanted = (wanted + 1) % NUMBERS;
+				}
+				wanted = right < 0 ? wanted : right;
+				int cell = cell(w, j * size[0], wanted * size[1]);
+				any |= cell >= 0;
+				if (cell >= 0 && w.read('c', pin + j) != wanted)
+				{
+					out.add(new int[] {cells[0], cells[1], cell});
+				}
+			}
+			return any && out.isEmpty() ? Collections.singletonList(go) : out;
+		}
+
+		private int cell(Window w, int x, int y)
+		{
+			for (int i = 0; w.read('x', cells[0], cells[1], i) != Window.MISSING; i++)
+			{
+				if (w.read('x', cells[0], cells[1], i) == x && w.read('y', cells[0], cells[1], i) == y)
+				{
+					return i;
+				}
+			}
+			return -1;
 		}
 	}
 
