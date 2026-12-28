@@ -26,6 +26,14 @@ describe('work the game assigns', () => {
     expect([1, 7, 8].map(v => withJob(step, { [step.id]: [v] }).inGame?.worldPoint?.label)).toEqual(['Northern house', step.inGame?.worldPoint?.label, 'Captain Khaled']);
   });
 
+  it('tells the moulds of the sword Kovac wants', () => {
+    const step = withTrainingMethod({ ...construction(), followsMethod: 'smithing', inGame: { completionTrigger: { type: 'SKILL_LEVEL', levels: [{ skill: 'smithing', level: 70 }] } } }, 'sm-foundry-50');
+    const at = withJob(step, { [step.id]: [5, 4] });
+    expect(at.how).toContain('Broad and Heavy sword. Set Medusa Ricasso, Medusa Blade and Saw Tip');
+    expect(at.inGame).toMatchObject({ worldPoint: step.inGame!.worldPoint, objectNames: step.inGame!.objectNames });
+    expect(withJob(step, { [step.id]: [0, 0] })).toBe(step);
+  });
+
   it('knows the job of every method that has one', () => {
     for (const m of trainingMethodsJson.methods as { id: string; job?: string }[]) if (m.job) expect(Object.keys(trainingMethodsJson.jobs), m.id).toContain(m.job);
   });
