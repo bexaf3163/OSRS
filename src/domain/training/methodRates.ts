@@ -193,8 +193,8 @@ export function scopedMemo<T>(cache: Map<string, { out: T; state?: PlayerState }
     throw new Error(`${label}: the scope misses one of items ${[...new Set([...a.keys(), ...b.keys()])].filter(k => a.get(k) !== b.get(k)).join(', ')}; levels ${only(lv(kept.state), lv(state)).join(', ')} -> ${only(lv(state), lv(kept.state)).join(', ')}; quests ${[...only(qs(kept.state), qs(state)), ...only(qs(state), qs(kept.state))].join(', ')}`);
   }
   // A checked entry holds its whole state, so far fewer are kept.
-  if (cache.size > (scopeCheck.every === 1 ? Math.min(cap, 2_000) : cap)) cache.clear();
-  if (!kept) cache.set(key, { out, ...(scopeCheck.every === 1 ? { state } : {}) });
+  if (cache.size > (scopeCheck.every ? Math.min(cap, 20_000) : cap)) cache.clear();
+  if (!kept) cache.set(key, { out, ...(scopeCheck.every ? { state } : {}) });
   return out;
 }
 const NO_ITEMS: NonNullable<PlayerState['owned']>['items'] = new Map();
