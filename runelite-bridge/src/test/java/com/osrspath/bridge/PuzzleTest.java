@@ -41,9 +41,9 @@ public class PuzzleTest
 		}
 
 		@Override
-		public int child(int model, int... id)
+		public int child(char kind, int number, int... id)
 		{
-			return models.indexOf(model);
+			return models.indexOf(number);
 		}
 	}
 
@@ -190,6 +190,17 @@ public class PuzzleTest
 		}
 	}
 
+	@Test
+	public void anEmoteIsFoundByItsPicture()
+	{
+		Screen tab = new Screen(700, 701, 705, 2426);
+		assertEquals("216.2.3", framed(Puzzle.parse("emote 2426"), tab));
+		assertEquals("not in the list", "", framed(Puzzle.parse("emote 714"), tab));
+		Puzzle mimic = Puzzle.parse("emote 2420 705 703");
+		assertEquals("nothing asked yet", "", framed(mimic, tab));
+		assertEquals("216.2.2", framed(mimic, tab.set("b2420", 1)));
+	}
+
 	private static Puzzle ofLine(String step, String line) throws Exception
 	{
 		String all = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("../src/data/generated/questWays.json")), java.nio.charset.StandardCharsets.UTF_8);
@@ -273,6 +284,6 @@ public class PuzzleTest
 			assertTrue(m.group(1), Puzzle.parse(m.group(1)) != null);
 			found++;
 		}
-		assertTrue(found + " puzzles", found >= 34);
+		assertTrue(found + " puzzles", found >= 42);
 	}
 }

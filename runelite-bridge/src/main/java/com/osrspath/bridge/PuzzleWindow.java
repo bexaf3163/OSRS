@@ -56,13 +56,13 @@ final class PuzzleWindow implements Puzzle.Window
 	}
 
 	@Override
-	public int child(int model, int... id)
+	public int child(char kind, int number, int... id)
 	{
 		Widget list = widget(client, id);
 		Widget[] all = list == null ? null : list.getChildren();
 		for (int i = 0; all != null && i < all.length; i++)
 		{
-			if (all[i] != null && all[i].getModelId() == model)
+			if (all[i] != null && (kind == 's' ? all[i].getSpriteId() : all[i].getModelId()) == number)
 			{
 				return i;
 			}

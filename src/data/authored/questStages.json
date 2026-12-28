@@ -7584,8 +7584,8 @@
        "k": "talkToAtlas"
       },
       {
-       "t": "Talk to Checkal and flex your muscles to prove your worth.",
-       "s": "Talk to Checkal and use the Flex emote",
+       "t": "Talk to Checkal, then do the Flex emote to prove your worth.",
+       "s": "Do the Flex emote for Checkal",
        "at": [
         3087,
         3415,
@@ -41141,8 +41141,8 @@
        ]
       },
       {
-       "t": "Perform the Goblin Bow emote next to Mistag and talk to him.",
-       "s": "Perform the Goblin Bow emote next to Mistag and talk to him.",
+       "t": "Do the Goblin Bow emote next to Mistag and talk to him.",
+       "s": "Do the Goblin Bow emote next to Mistag",
        "k": "emoteAtMistag",
        "at": [
         3319,
@@ -113893,8 +113893,8 @@
        }
       },
       {
-       "t": "Dance in Princess Astrid's room.",
-       "s": "Dance in Princess Astrid's room.",
+       "t": "Do the Dance emote in Princess Astrid's room.",
+       "s": "Do the Dance emote in Princess Astrid's room",
        "k": "danceForAstrid"
       },
       {
@@ -113943,8 +113943,8 @@
        }
       },
       {
-       "t": "Blow kiss emote next to Princess Astrid.",
-       "s": "Blow kiss emote next to Princess Astrid.",
+       "t": "Do the Blow Kiss emote next to Princess Astrid.",
+       "s": "Do the Blow Kiss emote next to Princess Astrid",
        "k": "blowKissToAstrid"
       },
       {
@@ -114008,8 +114008,8 @@
        }
       },
       {
-       "t": "Use the Clap emote next to Prince Brand",
-       "s": "Use the Clap emote next to Prince Brand",
+       "t": "Do the Clap emote next to Prince Brand.",
+       "s": "Do the Clap emote next to Prince Brand",
        "k": "clapForBrand"
       },
       {
@@ -114058,8 +114058,8 @@
        }
       },
       {
-       "t": "Use the blow kiss emote next to Prince Brand",
-       "s": "Use the blow kiss emote next to Prince Brand",
+       "t": "Do the Blow Kiss emote next to Prince Brand.",
+       "s": "Do the Blow Kiss emote next to Prince Brand",
        "k": "blowKissToBrand"
       },
       {
@@ -114173,8 +114173,8 @@
        }
       },
       {
-       "t": "Dance in Princess Astrid's room.",
-       "s": "Dance in Princess Astrid's room.",
+       "t": "Do the Dance emote in Princess Astrid's room.",
+       "s": "Do the Dance emote in Princess Astrid's room",
        "k": "danceForAstrid"
       },
       {
@@ -114223,8 +114223,8 @@
        }
       },
       {
-       "t": "Blow kiss emote next to Princess Astrid.",
-       "s": "Blow kiss emote next to Princess Astrid.",
+       "t": "Do the Blow Kiss emote next to Princess Astrid.",
+       "s": "Do the Blow Kiss emote next to Princess Astrid",
        "k": "blowKissToAstrid"
       },
       {
@@ -114288,8 +114288,8 @@
        }
       },
       {
-       "t": "Use the Clap emote next to Prince Brand",
-       "s": "Use the Clap emote next to Prince Brand",
+       "t": "Do the Clap emote next to Prince Brand.",
+       "s": "Do the Clap emote next to Prince Brand",
        "k": "clapForBrand"
       },
       {
@@ -114338,8 +114338,8 @@
        }
       },
       {
-       "t": "Use the blow kiss emote next to Prince Brand",
-       "s": "Use the blow kiss emote next to Prince Brand",
+       "t": "Do the Blow Kiss emote next to Prince Brand.",
+       "s": "Do the Blow Kiss emote next to Prince Brand",
        "k": "blowKissToBrand"
       },
       {
@@ -114468,8 +114468,8 @@
        }
       },
       {
-       "t": "Dance in Princess Astrid's room.",
-       "s": "Dance in Princess Astrid's room.",
+       "t": "Do the Dance emote in Princess Astrid's room.",
+       "s": "Do the Dance emote in Princess Astrid's room",
        "k": "danceForAstrid"
       },
       {
@@ -114518,8 +114518,8 @@
        }
       },
       {
-       "t": "Blow kiss emote next to Princess Astrid.",
-       "s": "Blow kiss emote next to Princess Astrid.",
+       "t": "Do the Blow Kiss emote next to Princess Astrid.",
+       "s": "Do the Blow Kiss emote next to Princess Astrid",
        "k": "blowKissToAstrid"
       },
       {
@@ -114583,8 +114583,8 @@
        }
       },
       {
-       "t": "Use the Clap emote next to Prince Brand",
-       "s": "Use the Clap emote next to Prince Brand",
+       "t": "Do the Clap emote next to Prince Brand.",
+       "s": "Do the Clap emote next to Prince Brand",
        "k": "clapForBrand"
       },
       {
@@ -114633,8 +114633,8 @@
        }
       },
       {
-       "t": "Use the blow kiss emote next to Prince Brand",
-       "s": "Use the blow kiss emote next to Prince Brand",
+       "t": "Do the Blow Kiss emote next to Prince Brand.",
+       "s": "Do the Blow Kiss emote next to Prince Brand",
        "k": "blowKissToBrand"
       },
       {
@@ -114763,8 +114763,8 @@
        }
       },
       {
-       "t": "Dance in Princess Astrid's room.",
-       "s": "Dance in Princess Astrid's room.",
+       "t": "Do the Dance emote in Princess Astrid's room.",
+       "s": "Do the Dance emote in Princess Astrid's room",
        "k": "danceForAstrid"
       },
       {
@@ -114813,8 +114813,8 @@
        }
       },
       {
-       "t": "Blow kiss emote next to Princess Astrid.",
-       "s": "Blow kiss emote next to Princess Astrid.",
+       "t": "Do the Blow Kiss emote next to Princess Astrid.",
+       "s": "Do the Blow Kiss emote next to Princess Astrid",
        "k": "blowKissToAstrid"
       },
       {
@@ -114878,8 +114878,8 @@
        }
       },
       {
-       "t": "Use the Clap emote next to Prince Brand",
-       "s": "Use the Clap emote next to Prince Brand",
+       "t": "Do the Clap emote next to Prince Brand.",
+       "s": "Do the Clap emote next to Prince Brand",
        "k": "clapForBrand"
       },
       {
@@ -114928,8 +114928,8 @@
        }
       },
       {
-       "t": "Use the blow kiss emote next to Prince Brand",
-       "s": "Use the blow kiss emote next to Prince Brand",
+       "t": "Do the Blow Kiss emote next to Prince Brand.",
+       "s": "Do the Blow Kiss emote next to Prince Brand",
        "k": "blowKissToBrand"
       },
       {
@@ -115058,8 +115058,8 @@
        }
       },
       {
-       "t": "Dance in Princess Astrid's room.",
-       "s": "Dance in Princess Astrid's room.",
+       "t": "Do the Dance emote in Princess Astrid's room.",
+       "s": "Do the Dance emote in Princess Astrid's room",
        "k": "danceForAstrid"
       },
       {
@@ -115108,8 +115108,8 @@
        }
       },
       {
-       "t": "Blow kiss emote next to Princess Astrid.",
-       "s": "Blow kiss emote next to Princess Astrid.",
+       "t": "Do the Blow Kiss emote next to Princess Astrid.",
+       "s": "Do the Blow Kiss emote next to Princess Astrid",
        "k": "blowKissToAstrid"
       },
       {
@@ -115173,8 +115173,8 @@
        }
       },
       {
-       "t": "Use the Clap emote next to Prince Brand",
-       "s": "Use the Clap emote next to Prince Brand",
+       "t": "Do the Clap emote next to Prince Brand.",
+       "s": "Do the Clap emote next to Prince Brand",
        "k": "clapForBrand"
       },
       {
@@ -115223,8 +115223,8 @@
        }
       },
       {
-       "t": "Use the blow kiss emote next to Prince Brand",
-       "s": "Use the blow kiss emote next to Prince Brand",
+       "t": "Do the Blow Kiss emote next to Prince Brand.",
+       "s": "Do the Blow Kiss emote next to Prince Brand",
        "k": "blowKissToBrand"
       },
       {
@@ -115398,8 +115398,8 @@
        }
       },
       {
-       "t": "Dance in Princess Astrid's room.",
-       "s": "Dance in Princess Astrid's room.",
+       "t": "Do the Dance emote in Princess Astrid's room.",
+       "s": "Do the Dance emote in Princess Astrid's room",
        "k": "danceForAstrid"
       },
       {
@@ -115448,8 +115448,8 @@
        }
       },
       {
-       "t": "Blow kiss emote next to Princess Astrid.",
-       "s": "Blow kiss emote next to Princess Astrid.",
+       "t": "Do the Blow Kiss emote next to Princess Astrid.",
+       "s": "Do the Blow Kiss emote next to Princess Astrid",
        "k": "blowKissToAstrid"
       },
       {
@@ -115513,8 +115513,8 @@
        }
       },
       {
-       "t": "Use the Clap emote next to Prince Brand",
-       "s": "Use the Clap emote next to Prince Brand",
+       "t": "Do the Clap emote next to Prince Brand.",
+       "s": "Do the Clap emote next to Prince Brand",
        "k": "clapForBrand"
       },
       {
@@ -115563,8 +115563,8 @@
        }
       },
       {
-       "t": "Use the blow kiss emote next to Prince Brand",
-       "s": "Use the blow kiss emote next to Prince Brand",
+       "t": "Do the Blow Kiss emote next to Prince Brand.",
+       "s": "Do the Blow Kiss emote next to Prince Brand",
        "k": "blowKissToBrand"
       },
       {
@@ -115738,8 +115738,8 @@
        }
       },
       {
-       "t": "Dance in Princess Astrid's room.",
-       "s": "Dance in Princess Astrid's room.",
+       "t": "Do the Dance emote in Princess Astrid's room.",
+       "s": "Do the Dance emote in Princess Astrid's room",
        "k": "danceForAstrid"
       },
       {
@@ -115788,8 +115788,8 @@
        }
       },
       {
-       "t": "Blow kiss emote next to Princess Astrid.",
-       "s": "Blow kiss emote next to Princess Astrid.",
+       "t": "Do the Blow Kiss emote next to Princess Astrid.",
+       "s": "Do the Blow Kiss emote next to Princess Astrid",
        "k": "blowKissToAstrid"
       },
       {
@@ -115853,8 +115853,8 @@
        }
       },
       {
-       "t": "Use the Clap emote next to Prince Brand",
-       "s": "Use the Clap emote next to Prince Brand",
+       "t": "Do the Clap emote next to Prince Brand.",
+       "s": "Do the Clap emote next to Prince Brand",
        "k": "clapForBrand"
       },
       {
@@ -115903,8 +115903,8 @@
        }
       },
       {
-       "t": "Use the blow kiss emote next to Prince Brand",
-       "s": "Use the blow kiss emote next to Prince Brand",
+       "t": "Do the Blow Kiss emote next to Prince Brand.",
+       "s": "Do the Blow Kiss emote next to Prince Brand",
        "k": "blowKissToBrand"
       },
       {
@@ -116078,8 +116078,8 @@
        }
       },
       {
-       "t": "Dance in Princess Astrid's room.",
-       "s": "Dance in Princess Astrid's room.",
+       "t": "Do the Dance emote in Princess Astrid's room.",
+       "s": "Do the Dance emote in Princess Astrid's room",
        "k": "danceForAstrid"
       },
       {
@@ -116128,8 +116128,8 @@
        }
       },
       {
-       "t": "Blow kiss emote next to Princess Astrid.",
-       "s": "Blow kiss emote next to Princess Astrid.",
+       "t": "Do the Blow Kiss emote next to Princess Astrid.",
+       "s": "Do the Blow Kiss emote next to Princess Astrid",
        "k": "blowKissToAstrid"
       },
       {
@@ -116193,8 +116193,8 @@
        }
       },
       {
-       "t": "Use the Clap emote next to Prince Brand",
-       "s": "Use the Clap emote next to Prince Brand",
+       "t": "Do the Clap emote next to Prince Brand.",
+       "s": "Do the Clap emote next to Prince Brand",
        "k": "clapForBrand"
       },
       {
@@ -116243,8 +116243,8 @@
        }
       },
       {
-       "t": "Use the blow kiss emote next to Prince Brand",
-       "s": "Use the blow kiss emote next to Prince Brand",
+       "t": "Do the Blow Kiss emote next to Prince Brand.",
+       "s": "Do the Blow Kiss emote next to Prince Brand",
        "k": "blowKissToBrand"
       },
       {
@@ -246521,8 +246521,8 @@
        ]
       },
       {
-       "t": "Spin outside of the Underground Pass's cave entrance with nothing equipped.",
-       "s": "Spin outside the Underground Pass with nothing equipped.",
+       "t": "Do the Spin emote outside the Underground Pass's cave entrance with nothing equipped.",
+       "s": "Do the Spin emote at the Underground Pass, nothing equipped",
        "k": "spinOutsidePass",
        "at": [
         2309,

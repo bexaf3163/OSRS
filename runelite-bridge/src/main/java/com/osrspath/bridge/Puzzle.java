@@ -21,8 +21,8 @@ abstract class Puzzle
 
 		int read(char kind, int... id);
 
-		/** The place of the child with this model in a widget's list; -1 without one. */
-		int child(int model, int... id);
+		/** The place of the child with this model (m) or picture (s) in a widget's list; -1 without one. */
+		int child(char kind, int number, int... id);
 	}
 
 	/** The buttons to frame: group.child, a number in its list, or a spot in a widget as x, y, width and height. */
@@ -47,6 +47,8 @@ abstract class Puzzle
 					return new Jigsaw(rest.split(" "));
 				case "swap":
 					return new Swap(rest.split(" "));
+				case "emote":
+					return new Emote(rest.split(" "));
 				case "drag":
 					return new Drag(rest.split(" "));
 				default:
@@ -425,7 +427,7 @@ abstract class Puzzle
 		{
 			for (int[] piece : pieces)
 			{
-				int at = w.child(piece[0], loose);
+				int at = w.child('m', piece[0], loose);
 				if (at >= 0)
 				{
 					int[] button = {loose[0], loose[1], at};
@@ -434,6 +436,25 @@ abstract class Puzzle
 				}
 			}
 			return Collections.emptyList();
+		}
+	}
+
+	/** "2426": the button with this picture in the emote tab. "2420 705 703": the varbit that chooses the picture, counted from 1 (since 2.323.0). */
+	private static final class Emote extends Puzzle
+	{
+		private final int[] picture;
+
+		Emote(String[] p)
+		{
+			picture = Arrays.stream(p).mapToInt(Integer::parseInt).toArray();
+		}
+
+		@Override
+		List<int[]> buttons(Window w)
+		{
+			int chosen = picture.length == 1 ? 0 : w.read('b', picture[0]);
+			int at = chosen < 0 || chosen >= picture.length || (chosen == 0 && picture.length > 1) ? -1 : w.child('s', picture[chosen], 216, 2);
+			return at < 0 ? Collections.emptyList() : Collections.singletonList(new int[] {216, 2, at});
 		}
 	}
 }

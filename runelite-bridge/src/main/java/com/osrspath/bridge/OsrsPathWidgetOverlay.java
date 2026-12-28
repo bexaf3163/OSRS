@@ -93,6 +93,22 @@ class OsrsPathWidgetOverlay extends Overlay
 	}
 
 	/** The buttons the quest line is about, while their window is open. */
+	/** In a list with a scroll bar, a button out of view becomes a strip at the edge where it is (Flex is the 51st emote). */
+	private static Rectangle inView(Widget w, Rectangle r)
+	{
+		Widget list = w.getParent();
+		while (list != null && list.getScrollHeight() <= list.getHeight())
+		{
+			list = list.getParent();
+		}
+		Rectangle v = list == null ? null : list.getBounds();
+		if (v == null || (r.y >= v.y && r.y + r.height <= v.y + v.height))
+		{
+			return r;
+		}
+		return new Rectangle(v.x, r.y < v.y ? v.y : v.y + v.height - 5, v.width, 5);
+	}
+
 	private void renderButtons(Graphics2D g)
 	{
 		for (int[] b : plugin.navigation.getButtons())
@@ -107,6 +123,7 @@ class OsrsPathWidgetOverlay extends Overlay
 			{
 				r = new Rectangle(r.x + b[2], r.y + b[3], b[4], b[5]);
 			}
+			r = inView(w, r);
 			g.setColor(pulse(config.highlightColor()));
 			g.setStroke(new BasicStroke(2f));
 			g.drawRoundRect(r.x - 1, r.y - 1, r.width + 2, r.height + 2, 6, 6);
