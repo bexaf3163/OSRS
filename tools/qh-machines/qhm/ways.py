@@ -127,13 +127,13 @@ def main():
         for (quest, k), g in PUZZLES.items():
             if quest == it.quest_name:
                 own[k] = {**own.get(k, {}), 'g': g}
-        for (quest, k), ids in LOOT.items():
-            if quest == sid:
-                own[k] = {**own.get(k, {}), 'i': ids}
         for k, a in said.items():
             own[k] = {**own.get(k, {}), 'd': a}
         if own:
             ways[sid] = own
+    for (quest, k), ids in LOOT.items():
+        line = ways.setdefault(quest, {}).setdefault(k, {})
+        line['i'] = ids
     with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(ways, f, separators=(',', ':'))
         f.write('\n')
