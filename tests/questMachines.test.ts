@@ -214,7 +214,8 @@ describe('Quest Helper state machines', () => {
             const d = Math.max(Math.abs(l.at[0] - r.wp[0]), Math.abs(l.at[1] - r.wp[1]));
             if (l.at[2] !== r.wp[2] || d > 12) far.push(`${id}#${st.at} ${l.k}: ours ${l.at.join(',')}, Quest Helper ${r.wp.join(',')}`);
           }
-          if (r.typ === 'NpcStep' && r.id !== undefined && !(l.hl?.npc ?? []).includes(r.id)) noHl.push(`${id}#${st.at} ${l.k}: NPC ${r.id} not highlighted`);
+          // Quest Helper writes 1 for a person whose number it does not know yet.
+          if (r.typ === 'NpcStep' && r.id !== undefined && r.id !== 1 && !(l.hl?.npc ?? []).includes(r.id)) noHl.push(`${id}#${st.at} ${l.k}: NPC ${r.id} not highlighted`);
           if (r.typ === 'ObjectStep' && r.id !== undefined && !(l.hl?.obj ?? []).includes(r.id)) noHl.push(`${id}#${st.at} ${l.k}: object ${r.id} not highlighted`);
         }
       }
