@@ -366,6 +366,14 @@ final class Portals
 		return null;
 	}
 
+	/** The tile above ground where the player's cave starts; the player's own tile on the surface. */
+	static int[] above(int px, int py)
+	{
+		int layer = Navigation.layer(py);
+		Portal in = layer == 0 ? null : hole(all(), px, py);
+		return in != null ? new int[] {in.getX(), in.getY()} : new int[] {px, layer == 2 ? py - 6400 : py};
+	}
+
 	/** From one cave to another: the way out toward the hole of the target's cave; null when they share the hole. */
 	static Portal wayOut(int px, int py, int tx, int ty)
 	{
@@ -415,8 +423,7 @@ final class Portals
 
 	/**
 	 * The staircase or ladder toward a target on another floor of the same layer (Arsen in the central hut, a floor up), or null. Only the first flight.
-	 * Up: the one that comes out nearest the target (its building). Down: the one nearest the player (out of the player's building). As pickFloor in
-	 * src/domain/travel/portals.ts.
+	 * Up: the one that comes out nearest the target (its building). Down: the one nearest the player (out of the player's building).
 	 */
 	static Portal pickFloor(List<Portal> floors, int px, int py, int pplane, int tx, int ty, int tplane)
 	{

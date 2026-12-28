@@ -201,6 +201,14 @@ public class PreflightTest
 	}
 
 	@Test
+	public void fromACaveTheBankNearItsHoleWins()
+	{
+		List<TargetStages.Spot> banks = List.of(spot(3093, 3495, "Edgeville Bank"), spot(3093, 3243, "Draynor Bank"));
+		assertEquals("the Lumbridge Swamp caves", "Draynor Bank", Preflight.nearest(banks, 3169, 9572, 0).getLabel());
+		assertEquals("Edgeville Dungeon", "Edgeville Bank", Preflight.nearest(banks, 3097, 9880, 0).getLabel());
+	}
+
+	@Test
 	public void aQuestPlaceKnowsItsWalkToTheBank()
 	{
 		java.util.List<TargetStages.Spot> banks = java.util.Arrays.asList(new com.google.gson.Gson().fromJson(

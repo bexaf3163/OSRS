@@ -226,6 +226,8 @@ final class Preflight
 	{
 		TargetStages.Spot best = null;
 		double bestD = Double.MAX_VALUE;
+		// Caves are drawn 6,400 tiles north: from there Edgeville was the nearest bank to everything.
+		int[] up = Portals.above(px, py);
 		// At a quest place the walk is known: Draynor Manor is nearer to Varrock's bank on the map, but its way leads to Draynor.
 		int here = PLACE_TILES + 1;
 		for (TargetStages.Spot b : banks == null ? Collections.<TargetStages.Spot>emptyList() : banks)
@@ -233,7 +235,7 @@ final class Preflight
 			int[] near = b.nearTiles();
 			for (int i = 0; i + 1 < near.length; i += 2)
 			{
-				int d = Math.max(Math.abs(near[i] - px), Math.abs(near[i + 1] - py));
+				int d = Math.max(Math.abs(near[i] - up[0]), Math.abs(near[i + 1] - up[1]));
 				if (d < here)
 				{
 					here = d;
@@ -247,7 +249,8 @@ final class Preflight
 		}
 		for (TargetStages.Spot b : banks == null ? Collections.<TargetStages.Spot>emptyList() : banks)
 		{
-			double d = Math.sqrt(DangerRadar.distanceSq(px, py, b.getX(), b.getY())) + Math.abs(b.getPlane() - plane) * STAIRS_TILES_PER_FLOOR;
+			int[] at = Navigation.layer(b.getY()) == Navigation.layer(py) ? new int[] {px, py} : up;
+			double d = Math.sqrt(DangerRadar.distanceSq(at[0], at[1], b.getX(), b.getY())) + Math.abs(b.getPlane() - plane) * STAIRS_TILES_PER_FLOOR;
 			if (d < bestD)
 			{
 				best = b;
