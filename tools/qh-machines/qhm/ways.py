@@ -41,6 +41,14 @@ def marks(step):
     return ' '.join(dict.fromkeys('%s%d,%d,%d' % (k, p.x, p.y, p.p) for k, p in getattr(step, 'marks', [])))
 
 
+def lying(step, line):
+    """"1965 1967": the numbers of the items that the step picks up from the ground."""
+    typ = getattr(step, 'typ', None)
+    if typ != 'ItemStep' and not (typ == 'DetailedQuestStep' and re.match(r'(Pick|Take|Grab|Get|Collect)\b', line)):
+        return ''
+    return ' '.join(map(str, list(dict.fromkeys(i for r in step.items if r['o'] == 'item' for i in r['ids']))[:16]))
+
+
 def answers(step, line):
     """"Yes.|I'll take it.": the dialogue answers of the step that the line itself does not name."""
     plain = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())  # noqa: E731
@@ -72,8 +80,9 @@ def main():
                 a = answers(s, texts[k] + ' ' + listed) if k in texts else ''
                 if a:
                     said[k] = '|'.join(dict.fromkeys(said[k].split('|') + a.split('|'))) if k in said else a
-            if ' ' in w or m or u:
-                own[s.name] = {**({'w': w} if ' ' in w else {}), **({'m': m} if m else {}), **({'u': u} if u else {})}
+            i = lying(s, texts.get(s.name, ''))
+            if ' ' in w or m or u or i:
+                own[s.name] = {**({'w': w} if ' ' in w else {}), **({'m': m} if m else {}), **({'u': u} if u else {}), **({'i': i} if i else {})}
         # A puzzle's real step is the line's; its fake and hidden copies are Quest Helper's own.
         own = {k.removesuffix('RealStep'): w for k, w in sorted(own.items()) if not k.endswith(('FakeStep', 'HiddenStep'))}
         lines = {l.get('k') for stage in quests[sid]['stages'] for l in stage['do']}

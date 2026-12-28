@@ -122,7 +122,7 @@ final class PluginHighlights
 			return;
 		}
 		lineHlKey = key;
-		lineHl = hl == null ? TargetStages.LineHighlight.NONE : new TargetStages.LineHighlight(hl, at);
+		lineHl = hl == null && at == null ? TargetStages.LineHighlight.NONE : new TargetStages.LineHighlight(hl, at);
 		plugin.debug.tel("highlight", "key", key, "npc", hl == null ? null : hl.getNpc(), "obj", hl == null ? null : hl.getObj(), "on", hl == null ? null : hl.getOn(),
 			"item", hl == null ? null : hl.getItem());
 		rescan();

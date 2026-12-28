@@ -74,4 +74,14 @@ public class LineHighlightTest
 		assertEquals(1, new TargetStages.LineHighlight(luthas.getHl()).npcIds.size());
 		assertTrue(new TargetStages.LineHighlight(luthas.getHl()).objectIds.isEmpty());
 	}
+
+	@Test
+	public void aLinePicksUpItsItemsFromTheGround()
+	{
+		TargetStages.StageLine egg = new com.google.gson.Gson().fromJson("{\"t\":\"Grab an egg.\",\"has\":\"Egg x2\",\"i\":\"1944 1945\"}", TargetStages.StageLine.class);
+		TargetStages.LineHighlight h = new TargetStages.LineHighlight(null, egg);
+		assertEquals(java.util.Set.of(1944, 1945), h.groundIds);
+		assertEquals(java.util.Set.of("egg"), h.groundNames);
+		assertTrue("nothing to outline or to use", h.isEmpty());
+	}
 }

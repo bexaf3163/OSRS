@@ -217,6 +217,10 @@ final class TargetStages
 					{
 						return "invalid buttons";
 					}
+					if (line.i != null && !line.i.matches("\\d{1,6}( \\d{1,6}){0,15}"))
+					{
+						return "invalid items";
+					}
 					line.puzzle = line.g == null ? null : Puzzle.parse(line.g);
 				}
 				last = s.at;
@@ -385,6 +389,9 @@ final class TargetStages
 		final Set<Integer> objectIds = new HashSet<>();
 		final Set<String> objectNames = new HashSet<>();
 		final Set<String> itemNames = new HashSet<>();
+		/** What the line picks up, by number and by the names of what it gets. */
+		final Set<Integer> groundIds = new HashSet<>();
+		final Set<String> groundNames = new HashSet<>();
 		/** The line's tile: of several objects with one of objectIds only the nearest to it is the line's (the maze's same-coloured doors). */
 		final boolean hasPoint;
 		final int x;
@@ -402,6 +409,14 @@ final class TargetStages
 			x = hasPoint ? at.getX() : 0;
 			y = hasPoint ? at.getY() : 0;
 			plane = hasPoint ? at.getPlane() : 0;
+			if (at != null && at.i != null)
+			{
+				Arrays.stream(at.i.split(" ")).map(Integer::valueOf).forEach(groundIds::add);
+			}
+			if (at != null && at.has != null)
+			{
+				at.hasNames().forEach(n -> groundNames.add(nameKey(n)));
+			}
 			if (h == null)
 			{
 				return;
@@ -469,6 +484,8 @@ final class TargetStages
 		/** Buttons to click (since 2.314.0): "247.68 718.12.9", group.child and the number in a list; null for none. */
 		private String u;
 		private transient List<int[]> buttons;
+		/** Items to pick up from the ground (since 2.326.0): "1965 1967", item numbers; null for none. */
+		private String i;
 		/** A puzzle window (since 2.321.0), see {@link Puzzle}; null for none. */
 		private String g;
 		private transient Puzzle puzzle;

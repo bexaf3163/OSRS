@@ -42026,16 +42026,7 @@
         ]
        }
       },
-      {
-       "t": "Pick up the Corpse of Woman.",
-       "s": "Pick up the Corpse of Woman.",
-       "k": "grabCorpse",
-       "at": [
-        2784,
-        10078,
-        0
-       ]
-      },
+      {"t": "Pick up the Corpse of Woman.", "s": "Pick up the Corpse of Woman.", "k": "grabCorpse", "at": [2784, 10078, 0], "hl": {"item": ["Corpse of woman"]}},
       {
        "t": "Bring the corpse to Hamal.",
        "s": "Bring the corpse to Hamal.",
@@ -161782,11 +161773,7 @@
         ]
        }
       },
-      {
-       "t": "Pick up the jail key.",
-       "s": "Pick up the jail key.",
-       "k": "pickUpJailKey"
-      },
+      {"t": "Pick up the jail key.", "s": "Pick up the jail key.", "k": "pickUpJailKey", "hl": {"item": ["Jail key"]}},
       {
        "t": "Open the south door with the jail key and talk to Velrak for a dusty key.",
        "s": "Free Velrak with the jail key for a dusty key.",
@@ -255823,11 +255810,7 @@
        "k": "whispererSteps.recallShadowBlocker",
        "s": "Right-click the blackstone fragment and choose \"Recall\"."
       },
-      {
-       "t": "Pick up the shadow blocker.",
-       "k": "whispererSteps.retrieveShadowBlocker",
-       "s": "Pick up the shadow blocker."
-      },
+      {"t": "Pick up the shadow blocker.", "k": "whispererSteps.retrieveShadowBlocker", "s": "Pick up the shadow blocker.", "hl": {"item": ["Shadow blocker"]}},
       {
        "t": "Enter the puddle outside the furnace building. You slowly lose sanity in the Shadow Realm, and the blackstone fragment takes you out.",
        "s": "Enter the puddle outside the furnace building",
@@ -255963,11 +255946,7 @@
        ],
        "s": "Place the idol by the teleporter."
       },
-      {
-       "t": "Pick up the revitalising idol.",
-       "k": "whispererSteps.pickUpIdol",
-       "s": "Pick up the revitalising idol."
-      },
+      {"t": "Pick up the revitalising idol.", "k": "whispererSteps.pickUpIdol", "s": "Pick up the revitalising idol.", "hl": {"item": ["Revitalising idol"]}},
       {
        "t": "Enter the puddle south-east of Ketla.",
        "k": "whispererSteps.enterResidentialPuddleAgain",
@@ -255988,16 +255967,7 @@
         0
        ]
       },
-      {
-       "t": "Grab the shadow key in the room you've just unlocked.",
-       "k": "whispererSteps.getBlueShadowKeyRealRealm",
-       "at": [
-        2672,
-        6443,
-        0
-       ],
-       "s": "Grab the shadow key in the room you've just unlocked."
-      },
+      {"t": "Grab the shadow key in the room you've just unlocked.", "k": "whispererSteps.getBlueShadowKeyRealRealm", "at": [2672, 6443, 0], "s": "Grab the shadow key in the room you've just unlocked.", "hl": {"item": ["Shadow key"]}},
       {
        "t": "Choose \"Recall\" on the blackstone fragment to get your devices.",
        "k": "whispererSteps.recallDevices",

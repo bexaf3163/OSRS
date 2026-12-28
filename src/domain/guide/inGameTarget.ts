@@ -79,7 +79,7 @@ function banksOf(stages: StagePayload['stages'], who: BankAccess) {
   return banksFor(who).map((b) => ({ b, d: far(b) })).sort((a, b) => a.d - b.d).slice(0, 40).map(({ b: { x, y, plane, label } }) => ({ x, y, plane, label }));
 }
 
-const WAYS: Readonly<Record<string, Readonly<Record<string, { w?: string; m?: string; u?: string; g?: string; d?: string }>>>> = questWaysJson;
+const WAYS: Readonly<Record<string, Readonly<Record<string, { w?: string; m?: string; u?: string; g?: string; d?: string; i?: string }>>>> = questWaysJson;
 const tileOf = (at: readonly number[] | undefined) => (at ? { x: at[0], y: at[1], plane: at[2] } : {});
 
 export function stagePayload(step: Step, places: StepGuidePayload['places'], who: BankAccess = {}): StagePayload | undefined {

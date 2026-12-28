@@ -21,7 +21,7 @@ final class GroundItems
 		found.remove(tile);
 		for (TileItem item : ActiveTarget.nonNull(tile.getGroundItems()))
 		{
-			if (item != gone && isWanted(plugin.player.itemName(item.getId())))
+			if (item != gone && isWanted(item.getId(), plugin.player.itemName(item.getId())))
 			{
 				found.put(tile, plugin.itemManager.getItemComposition(item.getId()).getName());
 				return;
@@ -29,10 +29,11 @@ final class GroundItems
 		}
 	}
 
-	private boolean isWanted(String nameKey)
+	private boolean isWanted(int id, String nameKey)
 	{
 		NavTarget nav = plugin.navTarget;
-		return plugin.highlights.isLineItem(nameKey) || plugin.highlights.work.getLootKeys().contains(nameKey)
+		TargetStages.LineHighlight line = plugin.highlights.lineHl;
+		return line.groundIds.contains(id) || line.groundNames.contains(nameKey) || line.itemNames.contains(nameKey) || plugin.highlights.work.getLootKeys().contains(nameKey)
 			|| (nav != null && nav.getItemName() != null && ActiveTarget.nameKey(nav.getItemName()).equals(nameKey));
 	}
 
