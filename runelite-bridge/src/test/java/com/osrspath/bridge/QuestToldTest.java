@@ -118,6 +118,10 @@ public class QuestToldTest
 	{
 		String chompy = after("S9-12", "cookChompy", "Rantz|Me wants Onion wiv mine!", "Bugs|Me has to have equa leaves wiv mine!", "Fycie|Me's wants tomato wiv mine!");
 		assertTrue(chompy, chompy.contains("with onion, equa leaves, tomato."));
+		String errand = after("S9-26", "talkToSecretary", "Purple Pewter Secretary|We need 4 pieces of iron ore in the next 14 minutes.");
+		assertTrue(errand, errand.contains("bring them 4 iron ore, not noted"));
+		String bars = after("S9-26", "talkToDirector", "Purple Pewter Director|We need 3 bars of steel in the next 16 minutes.");
+		assertTrue(bars, bars.contains("bring them 3 steel bars, not noted"));
 		String tomb = after("S9-160", "solveCryptPuzzle", "Four friends met. The one from Karville sat at the north of the table opposite the one with the axe. The one with a crossbow asked the others.");
 		assertTrue(tomb, tomb.contains("Tristan north, Camorra south, Aivas west, the last one east."));
 		String urns = after("S9-103", "solveTombRiddle", "The goddess of companionship arrived just before the god of health. To the one that arrived first, he offered a necklace. The one that was offered a carving came from just south.");

@@ -8638,7 +8638,13 @@
         "type": "QUEST_COMPLETED",
         "questName": "The Giant Dwarf"
       }
-    }
+    },
+    "fields": [
+      {
+        "label": "Errands",
+        "text": "You need 100 points at one mining company. The secretary asks for 3 to 5 of 1 ore (20 points), later the director for 2 to 4 of 1 bar (12 points), not noted, in about 10 minutes. The Ore Seller near the Blast Furnace sells every ore but clay. With 5 clay and 5 of each cheap ore in the bank you walk less. Another errand costs 2 points."
+      }
+    ]
   },
   {
     "id": "S9-27",

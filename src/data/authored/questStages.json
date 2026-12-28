@@ -45733,6 +45733,11 @@
    ]
   },
   "S9-26": {
+   "told": [
+    {"say": "some of", "vars": [{"said": "We need ", "names": ["2 ", "3 ", "4 ", "5 "]}], "words": ["", "2", "3", "4", "5"]},
+    {"say": "the ore they ask for", "vars": [{"said": "pieces of ", "names": ["copper ore", "tin ore", "clay", "iron ore", "silver ore", "coal", "gold ore", "mithril ore"]}], "words": ["", "copper ore", "tin ore", "clay", "iron ore", "silver ore", "coal", "gold ore", "mithril ore"]},
+    {"say": "the bars they ask for", "vars": [{"said": "bars of ", "names": ["bronze", "iron", "steel", "silver", "gold", "mithril"]}], "words": ["", "bronze bars", "iron bars", "steel bars", "silver bars", "gold bars", "mithril bars"]}
+   ],
    "var": [
     "varbit",
     571
@@ -46206,8 +46211,8 @@
        }
       },
       {
-       "t": "Keep talking to the same secretary and complete the tasks given. If you don't want to do one of the tasks, just talk to them again for a different one.",
-       "s": "Do a secretary's task; ask again for another if you don't want it",
+       "t": "Talk to the same secretary until they send you to the director, and bring them some of the ore they ask for, not noted. Say no to get a different ore.",
+       "s": "Bring the secretary some of the ore they ask for",
        "k": "talkToSecretary",
        "at": [
         2869,
@@ -46221,8 +46226,8 @@
        }
       },
       {
-       "t": "Keep talking to the director of the same secretary and complete the tasks given. If you don't want to do one of the task, just talk to them again for a different one.",
-       "s": "Do the director's task; ask again for another if you don't want it",
+       "t": "Talk to the director of the same company until they let you join, and bring them some of the bars they ask for, not noted. Say no to get other bars.",
+       "s": "Bring the director some of the bars they ask for",
        "k": "talkToDirector",
        "at": [
         2879,
@@ -84028,8 +84033,8 @@
        }
       },
       {
-       "t": "Talk to Tinsay on Cairn Isle west of Shilo Village, south of fairy ring CKR. Keep talking to him, giving him the items he asks for.",
-       "s": "Talk to Tinsay on Cairn Isle (ring CKR) and give what he asks for.",
+       "t": "Talk to Tinsay on Cairn Isle west of Shilo Village, south of fairy ring CKR. Keep talking to him: he takes the banana rum, the monkey sandwich and the marinated bones, in that order.",
+       "s": "Give Tinsay the banana rum, the sandwich, the marinated bones",
        "k": "talkToTinsay",
        "at": [
         2764,
@@ -153767,8 +153772,8 @@
        }
       },
       {
-       "t": "Perform the actions that Mawnis requests of you.",
-       "s": "Perform the actions that Mawnis requests of you.",
+       "t": "Mawnis calls the next act above his head: talk, dance, juggle, skip, pie, jig or bow. Click its button in the panel each time, until the scene ends.",
+       "s": "Click the act that Mawnis calls above his head",
        "k": "performForMawnis"
       }
      ]
@@ -153852,8 +153857,8 @@
        }
       },
       {
-       "t": "Perform the actions that Mawnis requests of you.",
-       "s": "Perform the actions that Mawnis requests of you.",
+       "t": "Mawnis calls the next act above his head: talk, dance, juggle, skip, pie, jig or bow. Click its button in the panel each time, until the scene ends.",
+       "s": "Click the act that Mawnis calls above his head",
        "k": "performForMawnis"
       }
      ]
@@ -154847,8 +154852,8 @@
        }
       },
       {
-       "t": "Perform the actions that Mawnis requests of you.",
-       "s": "Perform the actions that Mawnis requests of you.",
+       "t": "Mawnis calls the next act above his head: talk, dance, juggle, skip, pie, jig or bow. Click its button in the panel each time, until the scene ends.",
+       "s": "Click the act that Mawnis calls above his head",
        "k": "performForMawnisAgain"
       }
      ]
