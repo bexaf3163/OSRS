@@ -1,7 +1,9 @@
 // Aggregate the shared staged forecast; this does not select recipes, grant stock or finance future purchases.
 import { xpForLevel } from '../player/xp';
-import { validConsumption, namesOf, mergeGoalNeeds, type Item } from '../items/consumption';
+import { validConsumption, namesOf, mergeGoalNeeds, type Consumption, type Item } from '../items/consumption';
 import type { MethodNeed, PathLeg } from './trainingRouter';
+
+type Input = Consumption & { name: string; anyOf?: string[] };
 
 /** The whole goal's expected ingredients (consumed) and reusable kit (kept), or null for incomplete/unsupported forecasts. */
 export function processingGoalFlows(path: readonly PathLeg[], level: number, target: number, xp = xpForLevel(level)): { materials: Item[]; tools: Item[] } | null {
@@ -10,13 +12,17 @@ export function processingGoalFlows(path: readonly PathLeg[], level: number, tar
   let end = level;
   for (const leg of path) {
     const { method } = leg;
-    if (!Number.isInteger(leg.toLevel) || leg.fromLevel !== end || leg.toLevel <= end || leg.toLevel > target || !method.consumables?.length || !method.xpa || !Number.isFinite(method.xpa) || method.xpa <= 0) return null;
-    const actions = leg.processingActions ?? (xpForLevel(leg.toLevel) - Math.max(xpForLevel(leg.fromLevel), xp)) / method.xpa;
-    if (!Number.isFinite(actions) || actions <= 0) return null;
-    const consumed = new Set(method.consumables.flatMap(namesOf));
-    for (const input of method.consumables) {
+    if (!Number.isInteger(leg.toLevel) || leg.fromLevel !== end || leg.toLevel <= end || leg.toLevel > target) return null;
+    // A recipe uses its inputs by the action, a minigame its planks or bars by the hour at its lower rate.
+    const recipe = method.consumables, inputs: readonly Input[] = recipe?.length ? recipe : method.perHour?.uses ?? [];
+    const xpEach = (recipe?.length ? method.xpa : method.xph?.[0]) ?? 0;
+    const actions = (recipe?.length ? leg.processingActions : undefined) ?? (xpForLevel(leg.toLevel) - Math.max(xpForLevel(leg.fromLevel), xp)) / xpEach;
+    if (!inputs.length || !Number.isFinite(actions) || actions <= 0) return null;
+    const consumed = new Set(inputs.flatMap(namesOf));
+    for (const input of inputs) {
       if (!validConsumption(input)) return null;
-      materials.push({ type: 'item', name: input.name, count: Math.ceil(actions) * input.qty + (input.initialReserve ?? 0), ...(input.anyOf?.length ? { anyOf: [...input.anyOf] } : {}) });
+      const used = recipe?.length ? Math.ceil(actions) * input.qty : Math.ceil(actions * input.qty);
+      materials.push({ type: 'item', name: input.name, count: used + (input.initialReserve ?? 0), ...(input.anyOf?.length ? { anyOf: [...input.anyOf] } : {}) });
     }
     for (const need of leg.needs ?? method.needs) {
       if (need.type !== 'item') continue;

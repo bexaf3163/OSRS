@@ -54,6 +54,14 @@ describe('conditional full-goal processing supplies through the shared path', ()
     path[0].method.needs = [{ type: 'item', name: 'Needle', count: 1 }, { type: 'item', name: 'Thread', count: 26, anyOf: ['Equivalent thread'] }];
     expect(processingGoalNeeds(path, 1, 2)).toContainEqual({ type: 'item', name: 'Thread', count: 2, anyOf: ['Equivalent thread'] });
   });
+  it('counts the planks and bars of a minigame by the hour', () => {
+    const homes = trainingMethods.find(m => m.id === 'co-mh-novice')!, needs = processingGoalNeeds([{ fromLevel: 20, toLevel: 38, method: homes }], 20, 38)!;
+    const hours = (xpForLevel(38) - xpForLevel(20)) / homes.xph![0];
+    expect(needs).toContainEqual({ type: 'item', name: 'Oak plank', count: Math.ceil(400 * hours) });
+    expect(needs).toContainEqual(expect.objectContaining({ name: 'Saw' }));
+    // One bag of them on the card, the whole goal in the shopping list.
+    expect(homes.needs).toContainEqual({ type: 'item', name: 'Oak plank', count: 20 });
+  });
   it('does not call an incomplete or unsupported path a full-goal estimate', () => {
     expect(processingGoalNeeds([leg(2, 3)], 1, 3)).toBeNull();
     expect(processingGoalNeeds([leg(1, 2)], 1, 3)).toBeNull();

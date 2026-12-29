@@ -1931,6 +1931,12 @@
    "volume": 106862,
    "limit": 10000
   },
+  "Willow blackjack": {
+   "buy": 317,
+   "sell": 170,
+   "volume": 78,
+   "limit": 125
+  },
   "Willow longbow": {
    "buy": 100,
    "sell": 95,

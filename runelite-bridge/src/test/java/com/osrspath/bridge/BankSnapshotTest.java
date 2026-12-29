@@ -22,6 +22,12 @@ public class BankSnapshotTest
 	}
 
 	@Test
+	public void aFilledWateringCanIsAWateringCan()
+	{
+		org.junit.Assert.assertEquals("watering can", ActiveTarget.nameKey("Watering can(8)"));
+	}
+
+	@Test
 	public void aWrittenBankIsReadBackWithoutLoss()
 	{
 		String raw = BankSnapshot.write(bank(), 1_700_000_000_000L);

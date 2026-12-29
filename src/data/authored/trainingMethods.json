@@ -424,6 +424,7 @@
       "cost": "profit",
       "risk": "none",
       "where": "Piscatoris Fishing Colony",
+      "note": "Use the small net at the spots of the colony, near fairy ring AKQ.",
       "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Fishing_training",
       "manualSetup": "Reference method: verify Swan Song access and set up the Piscatoris catch/bank cycle manually. Its complete gathering route and personalized rate are not modelled yet."
     },
@@ -445,6 +446,10 @@
         {
           "type": "item",
           "name": "Raw karambwanji"
+        },
+        {
+          "type": "quest",
+          "quest": "Tai Bwo Wannai Trio"
         }
       ],
       "xph": [
@@ -455,6 +460,7 @@
       "cost": "profit",
       "risk": "none",
       "where": "Near the DKP fairy ring",
+      "note": "Net raw karambwanji first, in the Holy Lake south of Tai Bwo Wannai (fairy ring CKR): nobody sells them. Then catch karambwan with the vessel and use the ring beside the spots for the bank and back. Tai Bwo Wannai Trio teaches it.",
       "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Fishing_training",
       "manualSetup": "Reference method: verify Tai Bwo Wannai Trio fishing access, vessel bait and an accessible banking route manually. Its complete catch/bait/bank cycle is not modelled yet."
     },
@@ -807,7 +813,7 @@
     {
       "id": "ag-brimhaven",
       "at": { "x": 2809, "y": 3194, "plane": 0, "label": "Brimhaven" },
-      "clicks": {"objects": ["Ticket Dispenser"]},
+      "clicks": {"npcs": ["Cap'n Izzy No-Beard"], "objects": ["Ticket Dispenser"]},
       "skill": "agility",
       "from": 20,
       "to": 47,
@@ -828,6 +834,7 @@
       "cost": "free",
       "risk": "low",
       "where": "Karamja (Brimhaven)",
+      "note": "Pay Cap'n Izzy No-Beard 200 coins for each entry. Every minute another ticket dispenser wakes up: reach it over the obstacles and tag it for a ticket. Keep crossing obstacles while you wait. Pirate Jackie the Fruit trades the tickets for Agility XP.",
       "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Agility_training",
       "place": "Brimhaven"
     },
@@ -3465,6 +3472,7 @@
       "cost": "profit",
       "risk": "low",
       "where": "The East Ardougne market",
+      "note": "The theft fails when the baker or a guard nearby sees you. The bread and cakes are food for later.",
       "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Thieving_training",
       "place": "East Ardougne"
     },
@@ -3513,6 +3521,21 @@
         {
           "type": "quest",
           "quest": "The Feud"
+        },
+        {
+          "type": "item",
+          "name": "Willow blackjack",
+          "equip": true,
+          "anyOf": [
+            "Oak blackjack",
+            "Maple blackjack",
+            "Oak blackjack(o)",
+            "Oak blackjack(d)",
+            "Willow blackjack(o)",
+            "Willow blackjack(d)",
+            "Maple blackjack(o)",
+            "Maple blackjack(d)"
+          ]
         }
       ],
       "xph": [
@@ -3523,6 +3546,7 @@
       "cost": "profit",
       "risk": "low",
       "where": "Pollnivneach",
+      "note": "Wield a blackjack of any kind. Lure one bandit into an empty house, knock him out and pickpocket him twice while he lies there, then again. Bearded bandits to 55, the others to 65, Menaphite Thugs from there. When the blow fails, pickpocket at once with a full bag or strike again, or he fights.",
       "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Thieving_training",
       "place": "Pollnivneach"
     },
@@ -3868,7 +3892,10 @@
           "type": "skill",
           "skill": "farming",
           "min": 34
-        }
+        },
+        {"type": "item", "name": "Spade"},
+        {"type": "item", "name": "Seed dibber"},
+        {"type": "item", "name": "Watering can", "count": 8}
       ],
       "xph": [
         28273,
@@ -3878,7 +3905,7 @@
       "cost": "free",
       "risk": "none",
       "where": "Tithe Farm (Hosidius)",
-      "note": "Plant, water and harvest Golovanova seeds, the best tier at this level. The Wiki gives 28,273 XP an hour for its basic run of 20 plants, and 28,980 with the farmer's outfit (OSRS Wiki Tithe Farm/Strategies, checked 2026-12-16).",
+      "note": "Plant, water and harvest Golovanova seeds, the best tier at this level. Take the seeds from the table by the entrance and fill the cans at the water barrels. The Wiki gives 28,273 XP an hour for its basic run of 20 plants, and 28,980 with the farmer's outfit (OSRS Wiki Tithe Farm/Strategies, checked 2026-12-16).",
       "url": "https://oldschool.runescape.wiki/w/Tithe_Farm/Strategies",
       "place": "Tithe Farm"
     },
@@ -3895,7 +3922,10 @@
           "type": "skill",
           "skill": "farming",
           "min": 54
-        }
+        },
+        {"type": "item", "name": "Spade"},
+        {"type": "item", "name": "Seed dibber"},
+        {"type": "item", "name": "Watering can", "count": 8}
       ],
       "xph": [
         65970,
@@ -3905,7 +3935,7 @@
       "cost": "free",
       "risk": "none",
       "where": "Tithe Farm (Hosidius)",
-      "note": "Plant, water and harvest Bologano seeds, the best tier at this level. The Wiki gives 65,970 XP an hour for its basic run of 20 plants, and 67,619 with the farmer's outfit (OSRS Wiki Tithe Farm/Strategies, checked 2026-12-16).",
+      "note": "Plant, water and harvest Bologano seeds, the best tier at this level. Take the seeds from the table by the entrance and fill the cans at the water barrels. The Wiki gives 65,970 XP an hour for its basic run of 20 plants, and 67,619 with the farmer's outfit (OSRS Wiki Tithe Farm/Strategies, checked 2026-12-16).",
       "url": "https://oldschool.runescape.wiki/w/Tithe_Farm/Strategies",
       "place": "Tithe Farm"
     },
@@ -3922,7 +3952,10 @@
           "type": "skill",
           "skill": "farming",
           "min": 74
-        }
+        },
+        {"type": "item", "name": "Spade"},
+        {"type": "item", "name": "Seed dibber"},
+        {"type": "item", "name": "Watering can", "count": 8}
       ],
       "xph": [
         108380,
@@ -3932,7 +3965,7 @@
       "cost": "free",
       "risk": "none",
       "where": "Tithe Farm (Hosidius)",
-      "note": "Plant, water and harvest Logavano seeds, the best tier at this level. The Wiki gives 108,380 XP an hour for its basic run of 20 plants, and 111,090 with the farmer's outfit (OSRS Wiki Tithe Farm/Strategies, checked 2026-12-16).",
+      "note": "Plant, water and harvest Logavano seeds, the best tier at this level. Take the seeds from the table by the entrance and fill the cans at the water barrels. The Wiki gives 108,380 XP an hour for its basic run of 20 plants, and 111,090 with the farmer's outfit (OSRS Wiki Tithe Farm/Strategies, checked 2026-12-16).",
       "url": "https://oldschool.runescape.wiki/w/Tithe_Farm/Strategies",
       "place": "Tithe Farm"
     },
@@ -4648,7 +4681,9 @@
         {
           "type": "item",
           "name": "Saw"
-        }
+        },
+        {"type": "item", "name": "Plank", "count": 20},
+        {"type": "item", "name": "Steel bar", "count": 3}
       ],
       "xph": [
         35000,
@@ -4681,7 +4716,9 @@
         {
           "type": "item",
           "name": "Saw"
-        }
+        },
+        {"type": "item", "name": "Oak plank", "count": 20},
+        {"type": "item", "name": "Steel bar", "count": 3}
       ],
       "xph": [
         80000,
@@ -4714,7 +4751,9 @@
         {
           "type": "item",
           "name": "Saw"
-        }
+        },
+        {"type": "item", "name": "Teak plank", "count": 20},
+        {"type": "item", "name": "Steel bar", "count": 3}
       ],
       "xph": [
         130000,
@@ -4747,7 +4786,9 @@
         {
           "type": "item",
           "name": "Saw"
-        }
+        },
+        {"type": "item", "name": "Mahogany plank", "count": 20},
+        {"type": "item", "name": "Steel bar", "count": 3}
       ],
       "xph": [
         185000,

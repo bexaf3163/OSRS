@@ -271,7 +271,7 @@ public class ActiveTarget
 		return out;
 	}
 
-	/** A name as a comparison key: without tags, without non-breaking spaces, in lower case, and a tablet without the exchange's "(tablet)". */
+	/** A name as a comparison key: without tags, without non-breaking spaces, in lower case, a tablet without the exchange's "(tablet)", a can without its water. */
 	static String nameKey(String s)
 	{
 		if (s == null)
@@ -280,7 +280,7 @@ public class ActiveTarget
 		}
 		String t = TAGS.matcher(s).replaceAll("").replace(' ', ' ');
 		String key = SPACES.matcher(t).replaceAll(" ").trim().toLowerCase(Locale.ROOT);
-		return key.endsWith(" (tablet)") ? key.substring(0, key.length() - 9) : key;
+		return key.endsWith(" (tablet)") ? key.substring(0, key.length() - 9) : key.startsWith("watering can(") ? "watering can" : key;
 	}
 
 	/** A dialogue option as a key: its words only, because guides write punctuation and "okay" their own way. */

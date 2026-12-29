@@ -5,7 +5,7 @@ const NAME_KEYS = new Map<string, string>();
 export function nameKey(s: string): string {
   let k = NAME_KEYS.get(s);
   if (k === undefined) {
-    k = s.replace(/<[^>]*>/g, '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase().replace(/ \(tablet\)$/, '');
+    k = s.replace(/<[^>]*>/g, '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase().replace(/ \(tablet\)$/, '').replace(/^(watering can)\(\d\)$/, '$1');
     if (NAME_KEYS.size >= 20000) NAME_KEYS.clear();
     NAME_KEYS.set(s, k);
   }
