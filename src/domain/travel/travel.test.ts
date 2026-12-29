@@ -55,6 +55,20 @@ describe('how to get there', () => {
     expect(varrock!.legs.at(-1)!.tiles).toBe(2 * dist(TRANSPORT.teleports.find((t) => t.id === 'varrock-teleport')!.dest, base.to));
   });
 
+  it('offers the free teleports to minigames, when their levels, quests and cooldown allow', () => {
+    const trip = (over: Partial<TravelInput>) => travelOptions(input({ from: at(3165, 3487), to: at(2660, 3170), members: true, levels: { fishing: 15 }, carried: [], bankSeen: true, ...over }));
+    const best = trip({});
+    expect(best[0]).toMatchObject({ id: 'minigame-fishing-trawler', availability: 'ready' });
+    expect(recommendedTransport(best)).toMatchObject({ type: 'spell_teleport', destination: 'Port Khazard', state: 'ready', window: 'text 951.4,219.1,218.3 Fishing Trawler|Minigame Teleport' });
+    const state = (over: Partial<TravelInput>, id = 'minigame-fishing-trawler') => trip(over).find((o) => o.id === id)?.availability;
+    expect(state({ levels: { fishing: 14 } })).toBe('locked');
+    expect(state({ minigameCooldownSec: 600 })).toBe('locked');
+    expect(state({ homeCooldownKnown: false })).toBe('maybe');
+    expect(state({ members: false })).toBeUndefined();
+    expect(state({ questsDone: [] }, 'minigame-rat-pits-ardougne')).toBe('locked');
+    expect(state({ questsDone: ['Ratcatchers'] }, 'minigame-rat-pits-ardougne')).toBe('ready');
+    expect(state({ levels: { attack: 40, strength: 40, defence: 40, hitpoints: 40 }, to: at(2660, 2660) }, 'minigame-pest-control')).toBe('ready');
+  });
   it('goes to a far pier by the best ride and names the boat after it', () => {
     const jatizso = at(2407, 3804), pier = TRANSPORT.boats.find((b) => b.id === 'rellekka-jatizso')!;
     const sea: TravelInput['walk'] = (a, b) => (b.x === jatizso.x && a.x !== pier.to.x ? NO_WALK : null);
@@ -361,7 +375,7 @@ describe('detour caps by kind of place, and teleports that shorten the way to th
 
 describe('bridge payload: the transport and the detour reach the game together', () => {
   it('a teleport in the bag is the recommended transport, with a destination, a tile or an item, and a text', () => {
-    const o = travelOptions(input({ from: at(3222, 3218), to: at(2957, 3512), levels: { magic: 37 }, carried: bag(['Falador teleport', 1], ['Coins', 100]), bankSeen: true }));
+    const o = travelOptions(input({ from: at(3222, 3218), to: at(2957, 3512), levels: { magic: 37 }, carried: bag(['Falador teleport', 1], ['Coins', 100]), bankSeen: true, minigameCooldownSec: 600 }));
     const t = recommendedTransport(o);
     expect(t, JSON.stringify(o.map((x) => x.id))).not.toBeNull();
     expect(t!.type).not.toBe('walk' as never);

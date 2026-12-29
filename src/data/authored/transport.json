@@ -91,6 +91,24 @@
       }
     }
   ],
+  "minigames": [
+    { "id": "minigame-burthorpe", "kind": "minigame", "name": "Minigame Teleport (Burthorpe Games Room)", "dest": { "x": 2899, "y": 3553, "plane": 0, "label": "Burthorpe" }, "castSeconds": 15 },
+    { "id": "minigame-castle-wars", "kind": "minigame", "name": "Minigame Teleport (Castle Wars)", "dest": { "x": 2442, "y": 3093, "plane": 0, "label": "Castle Wars" }, "castSeconds": 15 },
+    { "id": "minigame-fishing-trawler", "kind": "minigame", "name": "Minigame Teleport (Fishing Trawler)", "dest": { "x": 2658, "y": 3157, "plane": 0, "label": "Port Khazard" }, "castSeconds": 15, "levels": {"fishing": 15} },
+    { "id": "minigame-giants-foundry", "kind": "minigame", "name": "Minigame Teleport (Giants' Foundry)", "dest": { "x": 3361, "y": 3149, "plane": 0, "label": "the Giants' Foundry east of Al Kharid" }, "castSeconds": 15, "levels": {"smithing": 15} },
+    { "id": "minigame-nightmare-zone", "kind": "minigame", "name": "Minigame Teleport (Nightmare Zone)", "dest": { "x": 2609, "y": 3114, "plane": 0, "label": "Yanille" }, "castSeconds": 15, "check": "5 finished quests of the Nightmare Zone" },
+    { "id": "minigame-pest-control", "kind": "minigame", "name": "Minigame Teleport (Pest Control)", "dest": { "x": 2658, "y": 2663, "plane": 0, "label": "the Void Knights' Outpost" }, "castSeconds": 15, "levels": {"combat": 40} },
+    { "id": "minigame-rat-pits-ardougne", "kind": "minigame", "name": "Minigame Teleport (Rat Pits)", "dest": { "x": 2561, "y": 3320, "plane": 0, "label": "Ardougne" }, "castSeconds": 15, "quest": "Ratcatchers" },
+    { "id": "minigame-rat-pits-varrock", "kind": "minigame", "name": "Minigame Teleport (Rat Pits)", "dest": { "x": 3267, "y": 3400, "plane": 0, "label": "Varrock" }, "castSeconds": 15, "quest": "Ratcatchers" },
+    { "id": "minigame-rat-pits-port-sarim", "kind": "minigame", "name": "Minigame Teleport (Rat Pits)", "dest": { "x": 3018, "y": 3232, "plane": 0, "label": "Port Sarim" }, "castSeconds": 15, "quest": "Ratcatchers" },
+    { "id": "minigame-shades", "kind": "minigame", "name": "Minigame Teleport (Shades of Mort'ton)", "dest": { "x": 3506, "y": 3304, "plane": 0, "label": "Mort'ton" }, "castSeconds": 15, "quest": "Shades of Mort'ton" },
+    { "id": "minigame-soul-wars", "kind": "minigame", "name": "Minigame Teleport (Soul Wars)", "dest": { "x": 2210, "y": 2857, "plane": 0, "label": "the Isle of Souls" }, "castSeconds": 15 },
+    { "id": "minigame-tithe-farm", "kind": "minigame", "name": "Minigame Teleport (Tithe Farm)", "dest": { "x": 1792, "y": 3501, "plane": 0, "label": "the Tithe Farm in Hosidius" }, "castSeconds": 15, "levels": {"farming": 34}, "check": "you were in the Tithe Farm once" },
+    { "id": "minigame-trouble-brewing", "kind": "minigame", "name": "Minigame Teleport (Trouble Brewing)", "dest": { "x": 3816, "y": 3024, "plane": 0, "label": "Mos Le'Harmless" }, "castSeconds": 15, "quest": "Cabin Fever", "levels": {"cooking": 40} },
+    { "id": "minigame-mastering-mixology", "kind": "minigame", "name": "Minigame Teleport (Mastering Mixology)", "dest": { "x": 1388, "y": 2918, "plane": 0, "label": "Aldarin" }, "castSeconds": 15, "quest": "Children of the Sun", "levels": {"herblore": 60} },
+    { "id": "minigame-mage-training-arena", "kind": "minigame", "name": "Minigame Teleport (Mage Training Arena)", "dest": { "x": 3363, "y": 3295, "plane": 0, "label": "the Mage Training Arena" }, "castSeconds": 15, "check": "you spoke to the Entrance Guardian there" },
+    { "id": "minigame-barbarian-assault", "kind": "minigame", "name": "Minigame Teleport (Barbarian Assault)", "dest": { "x": 2531, "y": 3577, "plane": 0, "label": "the Barbarian Outpost" }, "castSeconds": 15, "check": "the tutorial of Barbarian Assault is done" }
+  ],
   "staves": {
     "source": "https://oldschool.runescape.wiki/w/Elemental_staves ; https://oldschool.runescape.wiki/w/Combination_runes",
     "checked": "2026-10-14",

@@ -5,6 +5,7 @@
 import { majorLocationsJson as locationsJson } from '../../data';
 import { nameKey } from '../items/itemKey';
 import type { GearItem } from '../../services/runeliteBridge';
+import { combatLevel } from '../player/xp';
 import { hasWayOut, tripEnd } from './entrances';
 import { isInstancedPoint, isOverworld } from './instances';
 import { purchaseCost, purchaseFees, type PurchaseFee } from '../items/purchaseCost';
@@ -139,6 +140,8 @@ export interface TravelInput {
   homeCooldownSec?: number | null;
   /** true: the game read the cooldown. False/absent means unknown, never zero. */
   homeCooldownKnown?: boolean;
+  /** Seconds until the Minigame Teleport can be cast again; read together with the Home Teleport. */
+  minigameCooldownSec?: number | null;
   /** The standard spellbook is active: false locks its spells, null/absent is unknown (a thing to check). */
   standardSpellbook?: boolean | null;
   /** Where a missing thing can be got (the app's source router). Absent: the runes, coins and tools of a way are not fetched, only what the bank holds. */
@@ -172,6 +175,20 @@ function teleportNeeds(t: Teleport, inp: TravelInput): { needs: Need[]; availabi
     if (inp.standardSpellbook === false) return { needs: [{ text: 'the standard spellbook (another one is active)', ok: false }], availability: 'locked' };
     const needs: Need[] = [...(inp.homeCooldownKnown !== true ? [{ text: 'the Home Teleport cooldown (once every 30 minutes)', ok: null }] : []), ...(inp.standardSpellbook !== true ? [{ text: 'the standard spellbook', ok: null }] : [])];
     return { needs, availability: needs.length ? 'maybe' : 'ready' };
+  }
+  if (t.kind === 'minigame') {
+    if (inp.minigameCooldownSec) return { needs: [{ text: `Minigame Teleport is on cooldown: ready in ${cooldownText(inp.minigameCooldownSec)}`, ok: false }], availability: 'locked' };
+    const needs: Need[] = [
+      membersNeed(inp.members),
+      ...(inp.homeCooldownKnown !== true ? [{ text: 'the Minigame Teleport cooldown (20 minutes)', ok: null }] : []),
+      ...(t.quest ? [questNeed(inp, t.quest)] : []),
+      ...Object.entries(t.levels ?? {}).map(([skill, level]) => {
+        const own = skill === 'combat' ? combatLevel(inp.levels) ?? undefined : inp.levels[skill];
+        return { text: `${skill[0].toUpperCase()}${skill.slice(1)} ${level}${own !== undefined ? ` (you have ${own})` : ''}`, ok: own === undefined ? null : own >= level };
+      }),
+      ...(t.check ? [{ text: t.check, ok: null }] : []),
+    ];
+    return { needs, availability: needs.some((n) => n.ok === false) ? 'locked' : needs.some((n) => n.ok === null) ? 'maybe' : 'ready' };
   }
   if (t.kind === 'item') {
     const held = inp.carried ? count(inp.carried, t.items ?? []) : null;
@@ -469,7 +486,7 @@ type ReachInput = Pick<TravelInput, 'from' | 'levels' | 'carried' | 'bankSeen' |
 export function readyTeleports(inp: Omit<ReachInput, 'from'>): { via: string; dest: Point }[] {
   // The Home Teleport is a teleport like the others, but its cooldown and the long cast make it a poor shortcut: it is left out of the reach.
   // Unknown charges cannot establish a usable shortcut, even when the book itself is carried.
-  const ready = teleportsFor(inp.members).filter((t) => t.kind !== 'home' && teleportNeeds(t, inp as TravelInput).availability === 'ready').map((t) => ({ via: t.name, dest: t.dest }));
+  const ready = teleportsFor(inp.members).filter((t) => t.kind !== 'home' && t.kind !== 'minigame' && teleportNeeds(t, inp as TravelInput).availability === 'ready').map((t) => ({ via: t.name, dest: t.dest }));
   const open = (c: StopCondition) => (!c.quest || inp.questsDone?.includes(c.quest)) && proven(inp, c);
   if (inp.carried && inp.members === true) {
     for (const tb of NET.tablets) {

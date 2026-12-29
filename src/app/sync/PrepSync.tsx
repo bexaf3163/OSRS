@@ -101,6 +101,7 @@ function StepPlan({ step }: { step: Step }) {
         step, pos, instruction: b.questInstruction, nextStep: b.nextStep,
         levels: b.levels, stats: b.stats, gear: b.gear, owned: b.owned, mode: b.mode, fairyRings: b.fairyRings, oneTimeUsed: b.oneTimeUsed, questsDone: b.questsDone, priceOf: b.priceOf,
         homeCooldownSec: live ? st.homeTeleportSeconds : null,
+        minigameCooldownSec: live ? st.minigameTeleportSeconds : null,
         // An unread cooldown stays a check, including with an older plugin.
         homeCooldownKnown: live && st.homeTeleportKnown === true,
         ...(live ? { spellbook: st.spellbook, chronicleCharges: charges } : {}),

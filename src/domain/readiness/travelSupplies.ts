@@ -172,7 +172,7 @@ export function planTravelSupplies(inp: SupplyInput): TravelSupplies {
     levels: inp.levels, carried, worn: inp.gear?.equipment ?? null, bankSeen: true, bank: null, members: inp.members, questsDone: inp.questsDone ?? null, fairyRings: inp.fairyRings ?? null,
     chronicleCharges: PLENTY,
     // The Home Teleport is free but once every 30 minutes: it is not a supply, and it is not counted on.
-    homeCooldownSec: 30 * 60, standardSpellbook: inp.spellbook === undefined || inp.spellbook === null ? null : inp.spellbook === 0,
+    homeCooldownSec: 30 * 60, minigameCooldownSec: 20 * 60, standardSpellbook: inp.spellbook === undefined || inp.spellbook === null ? null : inp.spellbook === 0,
   };
   const supplied = new Set([...TELEPORTS.filter((t) => t.kind === 'spell' || t.charges), ...rings].map((t) => t.id));
   const ringOf = (wayId: string) => rings.find((t) => t.id === wayId);

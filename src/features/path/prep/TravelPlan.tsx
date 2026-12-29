@@ -33,6 +33,7 @@ export function TravelPlan({ step }: { step: Step }) {
   const spots = useMemo(() => stepPlaces(step), [step]), places = useMemo(() => spots.map(tripEnd), [spots]);
   const [pos, setPos] = useState<Point | null>(null);
   const [homeCooldown, setHomeCooldown] = useState<number | null>(null);
+  const [gameCooldown, setGameCooldown] = useState<number | null>(null);
   const [homeKnown, setHomeKnown] = useState<boolean | null>(null);
   const [spellbook, setSpellbook] = useState<number | null>(null);
   const [charges, setCharges] = useState<number | null>(null);
@@ -47,7 +48,7 @@ export function TravelPlan({ step }: { step: Step }) {
 
   const pairKey = (a: Point, b: Point) => `${a.x},${a.y},${a.plane}>${b.x},${b.y},${b.plane}`;
   const inputOf = (from: Point, dest: Point): TravelInput => travelInputOf({
-    from, to: dest, levels: progress.levels, stats, gear, owned, priceOf: prices.priceOf, mode, homeCooldownSec: homeCooldown, fairyRings: fairyRingsUnlocked(progress, questsDone), oneTimeUsed: oneTimeUsedOf(progress), questsDone,
+    from, to: dest, levels: progress.levels, stats, gear, owned, priceOf: prices.priceOf, mode, homeCooldownSec: homeCooldown, minigameCooldownSec: gameCooldown, fairyRings: fairyRingsUnlocked(progress, questsDone), oneTimeUsed: oneTimeUsedOf(progress), questsDone,
     ...(homeKnown !== null ? { homeCooldownKnown: homeKnown } : {}),
     spellbook, chronicleCharges: charges, sourceOf: transportSources(player, prices.priceOf),
   });
@@ -64,6 +65,7 @@ export function TravelPlan({ step }: { step: Step }) {
     setPos(live ? st.pos : null);
     if (live && st.pos) void routeFor(st.pos, target);
     setHomeCooldown(live ? st.homeTeleportSeconds : null);
+    setGameCooldown(live ? st.minigameTeleportSeconds : null);
     setHomeKnown(live ? st.homeTeleportKnown : null);
     setSpellbook(live ? st.spellbook : null);
     setCharges(live ? st.chronicleCharges : null);

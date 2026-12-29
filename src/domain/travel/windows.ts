@@ -30,4 +30,6 @@ export const listWindow = (to: string) => `text ${W.lists} ${W.names[to] ?? to}`
 export const talkWindow = (id: string) => (W.talk[id] ? `text 219.1 ${W.talk[id].join('|')}` : undefined);
 /** One of these products or spells in the "make" window, the anvil, gold and silver jewellery or the spellbook. */
 export const makeWindow = (names: string) => rules(click(W.tanner[names])) ?? `make 270.14,312.0,446.0,6.4,218.3 ${names}`;
+/** The minigame's row in the open list, else the spell in the book. The rat pits ask for the town after it. */
+export const minigameWindow = (game: string, town: string) => `text 951.4,219.1,218.3 ${game}${game === 'Rat Pits' ? `|${town}` : ''}|Minigame Teleport`;
 export const spellWindow = (spell: string) => `text 218.3 ${spell}`;

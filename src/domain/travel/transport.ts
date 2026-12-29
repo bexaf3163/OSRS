@@ -6,7 +6,7 @@
 // the game highlights: the plugin already finds NPCs and objects by name. An id is added only where it is known.
 
 import { NO_WALK, TILES_PER_SECOND, NET, TELEPORTS, TRANSPORT, effectiveTiles, shortOnHand, stopText, type Point, type PrepStop, type TravelOption } from './travel';
-import { canoeWindow, gliderWindow, listWindow, ringWindow, spellWindow, talkWindow } from './windows';
+import { canoeWindow, gliderWindow, listWindow, minigameWindow, ringWindow, spellWindow, talkWindow } from './windows';
 
 /** A way shorter than walking by at least this many tiles (about half a minute of running) earns a tip. */
 export const TIP_MIN_SAVING_TILES = 80;
@@ -255,6 +255,10 @@ export function recommendedTransport(options: readonly TravelOption[]): Recommen
     }, use, once.name);
   }
   const spell = TELEPORTS.find((t) => t.id === id);
+  if (spell?.kind === 'minigame') {
+    const game = /\((.*)\)/.exec(spell.name)![1], use = `Minigame Teleport → ${game}`;
+    return finish({ type: 'spell_teleport', destination: spell.dest.label, window: minigameWindow(game, spell.dest.label), text: `Teleport: ${spell.name} to ${spell.dest.label} ${tail}`, chip: chipOf(use) }, use, spell.name);
+  }
   if (spell) {
     const item = spell.kind === 'item' ? spell.items?.[0] : undefined;
     const to = placeOf(spell.dest.label);

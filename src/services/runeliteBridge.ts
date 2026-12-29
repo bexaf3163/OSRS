@@ -48,6 +48,8 @@ export interface BridgeStatus {
   pos: { x: number; y: number; plane: number } | null;
   /** Seconds until the Home Teleport can be cast again (plugin 2.37+); null — it is ready, or the plugin does not know. */
   homeTeleportSeconds: number | null;
+  /** The same for the Minigame Teleport; homeTeleportKnown says whether both were read. */
+  minigameTeleportSeconds: number | null;
   /** The plugin read the Home Teleport state (plugin 2.52+): true — ready or the seconds above; false — the game's value is not a time; null — an older plugin. */
   homeTeleportKnown: boolean | null;
   /** The active spellbook (plugin 2.52+): 0 standard, 1 Ancient, 2 Lunar, 3 Arceuus; null — not in the game or an older plugin. */
@@ -340,7 +342,7 @@ export async function checkStatus(t: BridgeTransport = defaultTransport()): Prom
   const res = await t.request('GET', '/status');
   const d = res.data as {
     status?: string; inGame?: boolean; stats?: unknown; shortestPath?: unknown; activeStepId?: unknown; protocol?: unknown; pluginVersion?: unknown;
-    navTarget?: unknown; questInstruction?: unknown; xp?: unknown; questsDone?: unknown; questStates?: unknown; player?: unknown; pos?: unknown; homeTeleportSeconds?: unknown;
+    navTarget?: unknown; questInstruction?: unknown; xp?: unknown; questsDone?: unknown; questStates?: unknown; player?: unknown; pos?: unknown; homeTeleportSeconds?: unknown; minigameTeleportSeconds?: unknown;
     homeTeleportKnown?: unknown; spellbook?: unknown; chronicleCharges?: unknown; questPoints?: unknown; totalLevel?: unknown;
     combatLog?: unknown; accountType?: unknown;
   } | undefined;
@@ -364,6 +366,7 @@ export async function checkStatus(t: BridgeTransport = defaultTransport()): Prom
     player: inGame ? parsePlayer(d?.player) : null,
     pos: inGame ? parsePos(d?.pos) : null,
     homeTeleportSeconds: inGame ? parseSeconds(d?.homeTeleportSeconds) : null,
+    minigameTeleportSeconds: inGame ? parseSeconds(d?.minigameTeleportSeconds) : null,
     homeTeleportKnown: inGame && typeof d?.homeTeleportKnown === 'boolean' ? d.homeTeleportKnown : null,
     spellbook: inGame && typeof d?.spellbook === 'number' && Number.isInteger(d.spellbook) && d.spellbook >= 0 && d.spellbook <= 3 ? d.spellbook : null,
     chronicleCharges: inGame && typeof d?.chronicleCharges === 'number' && Number.isInteger(d.chronicleCharges) && d.chronicleCharges >= 0 && d.chronicleCharges <= 1000

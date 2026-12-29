@@ -6,7 +6,7 @@ import type { RuneStaff } from './castingStaff';
 export interface Point { x: number; y: number; plane: number }
 export interface Teleport {
   id: string;
-  kind: 'home' | 'spell' | 'item';
+  kind: 'home' | 'spell' | 'item' | 'minigame';
   name: string;
   magic?: number;
   runes?: Record<string, number>;
@@ -20,6 +20,9 @@ export interface Teleport {
   note?: string;
   /** The Members quest that teaches the spell. */
   quest?: string;
+  /** The levels that open a minigame's teleport, and what the app cannot read about it. */
+  levels?: Readonly<Record<string, number>>;
+  check?: string;
 }
 /** A teleport item (a ring, a necklace, a quest reward): its names, the most charges first, and where it lands. */
 export interface TeleportItem { id: string; names: string[]; traded: boolean; dests: (Point & StopCondition & { label: string })[] }
@@ -79,6 +82,9 @@ export const BOAT_SECONDS = 8;
 export const TRANSPORT = transportJson as unknown as {
   checked: string;
   teleports: Teleport[];
+  /** One free spell to a minigame of choice (members), once every 20 minutes: https://oldschool.runescape.wiki/w/Minigame_Teleport.
+   * Ferox Enclave is left out, because the way from there leads through the Wilderness. */
+  minigames: Teleport[];
   oneTime?: OneTimeWay[];
   /** Networks a route step opens, by the step that opens them (done, not skipped): data, so a new network or a moved milestone needs no code. */
   unlocks?: Record<string, { afterStep: string; /** Or one of these quests, finished. */ quests?: string[]; note?: string }>;
@@ -112,4 +118,4 @@ export const NET = netJson as unknown as {
 };
 
 /** Every spell and book: a members' one is left out on a known free-to-play account, where it is noise and not "not yet". */
-export const TELEPORTS: readonly Teleport[] = [...TRANSPORT.teleports, ...NET.spells];
+export const TELEPORTS: readonly Teleport[] = [...TRANSPORT.teleports, ...NET.spells, ...TRANSPORT.minigames];

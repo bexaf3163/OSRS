@@ -75,6 +75,7 @@ export interface TravelInputSources {
   fairyRings?: boolean | null;
   /** false: the game did not say whether the Home Teleport is ready. */
   homeCooldownKnown?: boolean;
+  minigameCooldownSec?: number | null;
   /** The spellbook from the game: 0 is the standard one; null or absent means the game did not say. */
   spellbook?: number | null;
   /** The Chronicle's charges from the game; null or absent: unknown. */
@@ -106,7 +107,7 @@ export function travelInputOf(s: TravelInputSources): TravelInput {
     ...(s.gear ? { worn: s.gear.equipment ?? null } : {}),
     ...(s.chronicleCharges !== undefined ? { chronicleCharges: s.chronicleCharges } : {}),
     bank: s.owned?.bankSeen ? bankReport(s.owned.items.values(), s.gear?.bankCoins) : null, bankComplete: s.owned?.complete,
-    priceOf: s.priceOf, members: s.mode === 'members', homeCooldownSec: s.homeCooldownSec ?? null,
+    priceOf: s.priceOf, members: s.mode === 'members', homeCooldownSec: s.homeCooldownSec ?? null, minigameCooldownSec: s.minigameCooldownSec ?? null,
     ...(s.fairyRings === undefined ? {} : { fairyRings: s.fairyRings }),
     homeCooldownKnown: s.homeCooldownKnown === true,
     // Account membership is not observation of the active spellbook.
