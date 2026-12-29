@@ -69,10 +69,15 @@ describe('walking on the map', () => {
     // The next walk starts with every tile open again.
     expect(walkCorners(open, point(10, 10), point(50, 10))).toEqual(straight);
   });
-  it('tells two caves apart, unless a locked passage joins them', () => {
+  it('tells two caves apart, and passes a locked door only when nothing else leads there', () => {
     const rows = ['xxx..xxx'];
     expect(apartOnFoot(drawn(rows), point(0, 0), point(7, 0))).toBe(true);
-    expect(apartOnFoot(drawn(rows, { gated: [[2, 0, 5, 0]] }), point(0, 0), point(7, 0))).toBe(false);
+    expect(walkCorners(drawn(rows), point(0, 0), point(7, 0))).toBeNull();
+    expect(walkCorners(drawn(rows, { gated: [[2, 0, 5, 0]] }), point(0, 0), point(7, 0))).toEqual([point(0, 0), point(2, 0), point(5, 0), point(7, 0)]);
+    // One way only: nobody comes back through it.
+    expect(walkCorners(drawn(rows, { gated: [[2, 0, 5, 0, 1]] }), point(7, 0), point(0, 0))).toBeNull();
+    // With a free way around, the door stays closed.
+    expect(walkRoutes(drawn(['x.x', 'x.x', 'xxx'], { gated: [[0, 0, 2, 0]] }), point(0, 0), [point(2, 0)])[0].tiles).toBe(6);
     expect(apartOnFoot(drawn(rows), point(0, 0), point(30, 0))).toBe(false);
   });
   it('names the hole whose cave reaches the place, not the nearest one', () => {
@@ -101,10 +106,11 @@ describe('walking on the map', () => {
     const [route] = walkRoutes(drawn(rows), point(20, 5), [point(30, 5)]);
     expect(route).toMatchObject({ status: 'UNKNOWN', apart: true });
     expect(route.nearest).toBeUndefined();
-    // A stile or a rope bridge joins them. One that needs a quest is no walk, but the app cannot say that none exists.
+    // A stile or a rope bridge joins them. One that needs a quest is only an estimate.
     expect(walkRoutes(drawn(rows, { links: [[24, 5, 28, 5]] }), point(20, 5), [point(30, 5)])[0]).toMatchObject({ status: 'ESTIMATED', tiles: 7 });
     const [gated] = walkRoutes(drawn(rows, { gated: [[24, 5, 28, 5]] }), point(20, 5), [point(30, 5)]);
     expect(gated.status).toBe('UNKNOWN');
+    expect(gated).toEqual(expect.objectContaining({ nearest: { tiles: 7, gap: 0 } }));
     expect(gated.apart).toBeUndefined();
   });
   it('gives the game the bends of a walk, never a line through a wall', () => {
@@ -146,7 +152,8 @@ describe('the shipped map', async () => {
     near(point(2660, 3300), point(2461, 3440), 400); // East Ardougne to the Gnome Stronghold
   });
   it('tells islands from the mainland, and a cliff from a short walk', () => {
-    expect(tiles(point(3222, 3218), point(2540, 2850))).toBe('apart'); // Corsair Cove
+    expect(tiles(point(3222, 3218), point(2540, 2850))).toBe('apart'); // Corsair Cove: the shortcut from the Feldip Hills is no way for a free player
+    expect(tiles(point(2354, 3170), point(2268, 3204))).toBeLessThan(150); // Lletya to the tracker of Regicide, through the traps
     expect(tiles(point(3222, 3218), point(3680, 2970))).toBe('apart'); // Mos Le'Harmless
     expect(tiles(point(3045, 3235), point(2925, 3150))).toBe('apart'); // Karamja: a ship goes there
     expect(tiles(point(3405, 3157), point(3361, 3147))).toBeGreaterThan(250); // down from the Eagles' Eyrie, where the necklace of passage lands: 44 tiles in a straight line

@@ -29,6 +29,12 @@ function openWays(inp: NetInput): { nodes: Point[]; edges: Edge[]; key: string }
   const done = (quest: string | undefined) => !quest || Boolean(inp.questsDone?.includes(quest));
   const open = (c: StopCondition) => done(c.quest) && (!c.proof || c.proof.some(done));
   const add = (id: string, { x, y, plane }: Point) => { ids.push(id); return nodes.push({ x, y, plane }) - 1; };
+  /** Ships from one pier share its node: the search time grows with the cube of the nodes. */
+  const docks = new Map<string, number>(), dock = ({ x, y, plane }: Point) => {
+    const at = docks.get(`${x},${y},${plane}`) ?? nodes.push({ x, y, plane }) - 1;
+    docks.set(`${x},${y},${plane}`, at);
+    return at;
+  };
   const members = inp.members === true;
   if (members && inp.fairyRings) {
     const rings = NET.fairyRings.filter((r) => !r.underground && open(r)).map((r) => ({ code: r.code, i: add(r.code, { ...r, plane: 0 }) }));
@@ -45,7 +51,8 @@ function openWays(inp: NetInput): { nodes: Point[]; edges: Edge[]; key: string }
     for (const a of stops) for (const b of stops) if (a !== b && !a.n.arriveOnly && (a.n.id === gliders.hub || b.n.id === gliders.hub)) edges.push([a.i, b.i, gliders.overheadSeconds, `glider to ${b.n.name}`]);
   }
   for (const b of TRANSPORT.boats) if (open(b) && !(b.needs?.length && !b.proof) && (members || !(b.quest || b.members))) {
-    edges.push([add(`${b.id}<`, b.from), add(`${b.id}>`, b.to), RIDE.boat, `${b.name.startsWith('Boat') ? 'ship' : 'quetzal'} to ${b.to.label}`]);
+    ids.push(b.id);
+    edges.push([dock(b.from), dock(b.to), RIDE.boat, `${b.name.startsWith('Boat') ? 'ship' : b.name.split(':')[0].toLowerCase()} to ${b.to.label}`]);
   }
   // A teleport starts anywhere: its landing is a node the trip can begin at (casts below).
   return { nodes, edges, key: `${ids.join()}|${members}` };

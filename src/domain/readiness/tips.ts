@@ -1,6 +1,6 @@
 // One-line tips for the step status. A tip says something the cards below do not say at a glance, and only when it is clearly worth a line.
 
-import { EXCHANGE, NO_WALK, TILES_PER_SECOND, effectiveTiles, shortOnHand, stopText, type TravelOption } from '../travel/travel';
+import { EXCHANGE, NO_WALK, TILES_PER_SECOND, effectiveTiles, shortOnHand, stopText, wayTitle, type TravelOption } from '../travel/travel';
 import { TIP_MIN_SAVING_TILES } from '../travel/transport';
 
 /**
@@ -28,5 +28,5 @@ export function travelTip(options: readonly TravelOption[]): string | null {
     const sec = Math.max(1, Math.ceil(tiles / TILES_PER_SECOND));
     return sec < 90 ? `${sec} s` : `${Math.round(sec / 60)} min`;
   };
-  return `Fastest: ${best.title.replace(/: get what it needs first$/, '')} — ${walk.walkTiles >= NO_WALK ? 'no way there on foot' : `saves ~${saved} tiles (about ${time(effectiveTiles(best))} instead of ${time(walk.walkTiles)} on foot)`}${first}`;
+  return `Fastest: ${wayTitle({ ...best, title: best.title.replace(/: get what it needs first$/, '') })} — ${walk.walkTiles >= NO_WALK ? 'no way there on foot' : `saves ~${saved} tiles (about ${time(effectiveTiles(best))} instead of ${time(walk.walkTiles)} on foot)`}${first}`;
 }

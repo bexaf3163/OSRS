@@ -55,6 +55,20 @@ describe('how to get there', () => {
     expect(varrock!.legs.at(-1)!.tiles).toBe(2 * dist(TRANSPORT.teleports.find((t) => t.id === 'varrock-teleport')!.dest, base.to));
   });
 
+  it('goes to a far pier by the best ride and names the boat after it', () => {
+    const jatizso = at(2407, 3804), pier = TRANSPORT.boats.find((b) => b.id === 'rellekka-jatizso')!;
+    const sea: TravelInput['walk'] = (a, b) => (b.x === jatizso.x && a.x !== pier.to.x ? NO_WALK : null);
+    const trip = (over: Partial<TravelInput>) => travelOptions(input({ from: at(3165, 3487), to: jatizso, members: true, fairyRings: true, questsDone: ['The Fremennik Trials'], carried: bag(['Dramen staff', 1]), walk: sea, ...over }));
+    const best = trip({})[0];
+    expect(best).toMatchObject({ id: 'fairy', then: 'boat Rellekka to Jatizso' });
+    expect(best.legs.map((l) => l.kind)).toEqual(['walk', 'fairy', 'walk', 'boat', 'walk']);
+    expect(new Set(trip({}).map((o) => o.id)).size).toBe(trip({}).length);
+    expect(recommendedTransport(trip({}))).toMatchObject({ type: 'fairy_ring', summary: expect.stringContaining('then boat Rellekka to Jatizso') });
+    // At the docks the boat comes first, and before The Fremennik Trials nobody sails.
+    expect(trip({ from: at(2650, 3680) })[0]).toMatchObject({ id: 'rellekka-jatizso' });
+    expect(trip({ questsDone: [] }).some((o) => /Jatizso/.test(`${o.title}${o.then}`))).toBe(false);
+  });
+
   it('distance — in a straight line with the diagonal', () => {
     expect(dist(at(0, 0), at(3, 4))).toBe(4);
     expect(walkText(0)).toBe('on the spot');

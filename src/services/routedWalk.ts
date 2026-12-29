@@ -4,12 +4,13 @@
 // them (walking is taken as the same both ways). A leg without a route keeps the straight line, which its option names.
 // A leg between two lands that no walk joins counts as NO_WALK, so a teleport across the water is not offered.
 import { requestWorldRoutes, WORLD_ROUTE_TARGET_LIMIT, type RouteBatch } from './worldRoutes';
-import { NO_WALK, STAIRS_TILES_PER_FLOOR, type Point, type TravelInput } from '../domain/travel/travel';
+import { NO_WALK, STAIRS_TILES_PER_FLOOR, TRANSPORT, type Point, type TravelInput } from '../domain/travel/travel';
 import type { DecisionScope } from '../domain/planning/contracts';
 
 type Walk = NonNullable<TravelInput['walk']>;
 const key = (p: Point) => `${p.x},${p.y},${p.plane}`;
 
+const PIERS = new Set(TRANSPORT.boats.map((boat) => key(boat.from)));
 /** Tiles per routed target: the route, or for an enclosed target the nearest reached tile plus its labelled allowance. */
 function tilesOf(batch: RouteBatch | null, from: Point): Map<string, number> {
   const out = new Map<string, number>();
@@ -22,16 +23,18 @@ function tilesOf(batch: RouteBatch | null, from: Point): Map<string, number> {
   return out;
 }
 
-/** The walk lookup for `run`'s legs between `from` and `to`; `run` is called once with a recorder to list them. */
+/** The walk lookup for `run`'s legs between `from` and `to`; `run` is called once with a recorder to list them. A boat's pier gets a search of its own. */
 export async function routedWalk(scope: DecisionScope, from: Point, to: Point, run: (walk: Walk) => unknown): Promise<Walk> {
-  const ends = new Map<string, Point>(), starts = new Map<string, Point>();
+  const ends = new Map<string, Point>(), starts = new Map([[key(to), new Map<string, Point>()]]), places = new Map([[key(to), to]]);
   run((a, b) => {
     if (key(a) === key(from)) ends.set(key(b), b);
-    else if (key(b) === key(to)) starts.set(key(a), a);
+    else if (key(b) === key(to) || PIERS.has(key(b))) {
+      starts.set(key(b), (starts.get(key(b)) ?? new Map<string, Point>()).set(key(a), a));
+      places.set(key(b), b);
+    }
     return null;
   });
-  const fromHere = await requestWorldRoutes(scope, from, [...ends.values()].slice(0, WORLD_ROUTE_TARGET_LIMIT));
-  const toTarget = await requestWorldRoutes(scope, to, [...starts.values()].slice(0, WORLD_ROUTE_TARGET_LIMIT));
-  const here = tilesOf(fromHere, from), there = tilesOf(toTarget, to);
-  return (a, b) => (key(a) === key(from) ? here.get(key(b)) : key(b) === key(to) ? there.get(key(a)) : undefined) ?? null;
+  const here = tilesOf(await requestWorldRoutes(scope, from, [...ends.values()].slice(0, WORLD_ROUTE_TARGET_LIMIT)), from), there = new Map<string, Map<string, number>>();
+  for (const [place, list] of starts) there.set(place, tilesOf(await requestWorldRoutes(scope, places.get(place)!, [...list.values()].slice(0, WORLD_ROUTE_TARGET_LIMIT)), places.get(place)!));
+  return (a, b) => (key(a) === key(from) ? here.get(key(b)) : there.get(key(b))?.get(key(a))) ?? null;
 }

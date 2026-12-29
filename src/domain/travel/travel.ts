@@ -105,6 +105,8 @@ export interface TravelOption {
   overheadTiles?: number;
   /** The first place to go to: the fairy ring, the port, the bank or the exchange. The "lead here" button uses it. */
   go?: Point & { label: string };
+  /** The boat after this way, when the target lies across the sea: "boat Rellekka to Jatizso". */
+  then?: string;
 }
 
 export interface TravelInput {
@@ -251,6 +253,7 @@ export function shortOnHand(o: Pick<TravelOption, 'needs' | 'prepare' | 'acquire
 }
 
 /** The tiles a way costs in all: the walk, and the time of the transport itself where it is known (a long cast). */
+export const wayTitle = (o: Pick<TravelOption, 'title' | 'then'>): string => (o.then ? `${o.title}, then ${o.then}` : o.title);
 export const effectiveTiles = (o: Pick<TravelOption, 'walkTiles' | 'overheadTiles'>): number => o.walkTiles + (o.overheadTiles ?? 0);
 
 /** "12 min" or "45 s". */
@@ -722,7 +725,21 @@ function itemTeleportOptions(inp: TravelInput, direct: number): TravelOption[] {
 }
 
 /** The possible ways to get there: the available ones first, within them by tiles on foot. The useless ones (not shorter on foot) are not shown. */
-export function travelOptions(inp: TravelInput): TravelOption[] {
+/** A pier farther away than this is worth a ride of its own. */
+const FAR_PIER = 150;
+/** The best boat of a trip across the sea, after each way that is quicker to its pier than running there. Only with real walks: on straight lines every island looks near. */
+function toThePier(inp: TravelInput, boats: readonly TravelOption[]): TravelOption[] {
+  const [boat] = !inp.walk ? [] : boats.filter((o) => o.availability !== 'locked' && o.legs[2].tiles < NO_WALK).sort((a, b) => a.legs[2].tiles - b.legs[2].tiles || a.legs[0].tiles - b.legs[0].tiles);
+  if (!boat?.go || boat.legs[0].tiles < FAR_PIER) return [];
+  const [walk, ...rest] = boat.legs, then = `${boat.title[0].toLowerCase()}${boat.title.slice(1).replace(':', '')}`;
+  return travelOptions({ ...inp, to: boat.go, onDecision: undefined }, true).filter((o) => o.id !== 'walk' && o.availability !== 'locked' && effectiveTiles(o) + MIN_SAVING_TILES <= walk.tiles).map((o) => ({
+    ...o, then, legs: [...o.legs, ...rest], walkTiles: o.walkTiles + rest[1].tiles,
+    needs: [...o.needs, ...boat.needs], ...(boat.availability === 'maybe' ? { availability: 'maybe' as const } : {}),
+  }));
+}
+
+/** `pier`: only the way to a pier is asked for, so no boat. */
+export function travelOptions(inp: TravelInput, pier = false): TravelOption[] {
   // An instance is not on the world map: there is nothing to route over it, in either direction. Nor is a dungeon: its tiles are a copy far to the north,
   // and a straight line from the surface to it is not a distance.
   if (isInstancedPoint(inp.to) || !isOverworld(inp.to) || !hasWayOut(inp.from)) return [];
@@ -841,7 +858,8 @@ export function travelOptions(inp: TravelInput): TravelOption[] {
   }
 
   // Boats: pier to pier for 30 coins.
-  for (const b of TRANSPORT.boats) {
+  const boats: TravelOption[] = [];
+  if (!pier) for (const b of TRANSPORT.boats) {
     const quest = b.quest ? questNeed(inp, b.quest) : null, shown = Boolean(b.proof && proven(inp, b));
     if ((quest || b.members) && (inp.members === false || quest?.ok === false)) continue;
     const tiles = leg(inp, inp.from, b.from) + leg(inp, b.to, inp.to);
@@ -858,9 +876,10 @@ export function travelOptions(inp: TravelInput): TravelOption[] {
         ...(b.cost > 0 ? [{ text: `${b.cost} gp in coins${coins !== null ? ` (in the bag: ${coins})` : ''}`, ok, item: { name: 'Coins', need: b.cost, have: coins, bank: bankOf(inp, 'Coins') } }] : []),
         ...(b.needs ?? []).map((text) => ({ text, ok: shown || null })), ...(quest ? [quest] : []),
       ],
-      ...(b.note ? { note: b.note } : {}),
+      ...(b.note ? { note: b.note } : {}), go: b.from,
     };
     out.push(option);
+    boats.push(option);
     // The fare is in the bank: the same boat after a stop there.
     const prepared = withPreparation(option, inp, direct, (from) => ({
       legs: [{ kind: 'walk', label: `to ${b.from.label}`, tiles: dist(from, b.from) }, ride, landing],
@@ -868,6 +887,7 @@ export function travelOptions(inp: TravelInput): TravelOption[] {
     }));
     if (prepared) out.push(prepared);
   }
+  out.push(...toThePier(inp, boats));
 
   // Fairy rings and charter ships (members), and the tablets that may have to be fetched first.
   // On a known free-to-play account the members-only ways are left out: they are noise there, not "not yet".
@@ -893,9 +913,11 @@ export function travelOptions(inp: TravelInput): TravelOption[] {
   out.push(...itemTeleportOptions(inp, direct));
 
   // When every way ends behind water or a wall, the map lacks a passage: the straight lines stand in.
-  if (inp.walk && out.every((o) => o.walkTiles >= NO_WALK)) return travelOptions({ ...inp, walk: undefined });
+  if (inp.walk && out.every((o) => o.walkTiles >= NO_WALK)) return travelOptions({ ...inp, walk: undefined }, pier);
   const rank = (o: TravelOption) => (o.availability === 'ready' ? 0 : o.availability === 'maybe' ? 1 : 2);
-  return out.filter((o) => o.id === 'walk' || (o.walkTiles < NO_WALK && effectiveTiles(o) + MIN_SAVING_TILES <= direct)).sort((x, y) => rank(x) - rank(y) || effectiveTiles(x) - effectiveTiles(y));
+  return out.filter((o) => o.id === 'walk' || (o.walkTiles < NO_WALK && effectiveTiles(o) + MIN_SAVING_TILES <= direct)).sort((x, y) => rank(x) - rank(y) || effectiveTiles(x) - effectiveTiles(y))
+    // The same ring network goes straight there or to a pier.
+    .filter((o, i, all) => all.findIndex((other) => other.id === o.id) === i);
 }
 
 /** "40 tiles · running at least 12 s": the lower bound — obstacles, combat and energy make it longer. */

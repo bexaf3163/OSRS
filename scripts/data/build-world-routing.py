@@ -3,8 +3,9 @@
 Reads the map files of the installed game (RuneLite's cache, read only) and keeps 2 bits a tile: can you step
 north, can you step east. No picture, name or model of the game is stored. The free passages (stiles, rope
 bridges, the Shantay Pass) are the rows without a requirement in the transport table of Shortest Path
-(Skretzo/shortest-path, BSD 2-Clause, the commit of build-portals.ts). Rows with one are kept apart as `gated`.
-Run after a game update: npm run build-world-routing -- --transports <transports.tsv>
+(Skretzo/shortest-path, BSD 2-Clause, the commit of build-portals.ts). Rows with one are kept apart as `gated`,
+and so are the agility shortcuts above ground. A cave keeps its way over the surface for players without the level.
+Run after a game update: npm run build-world-routing -- --transports <transports.tsv> --shortcuts <agility_shortcuts.tsv>
 """
 import argparse
 import base64
@@ -18,6 +19,7 @@ from game_map import OBJECTS, UNDERLAY, blocked_ground, maps, objects, raw, revi
 ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
 parser.add_argument('--transports', type=Path, required=True)
+parser.add_argument('--shortcuts', type=Path, required=True)
 args = parser.parse_args()
 
 # Regions 16 to 61 from west to east; the surface from 32 to 65 from south to north, caves and separate areas up to 199.
@@ -34,6 +36,8 @@ SHALLOWS = 200
 # A longer passage is a ride (a boat, a cart), which the travel options price themselves. A guide you follow is a walk:
 # Elkoy through the Gnome Maze (everybody who has a reason to go in has met him) and the Mountain Guide of Varlamore.
 MAX_PASSAGE = 12
+# Missing in the table: the stepping stone to the snail of A Shell of a Friend, west of fairy ring ALQ.
+MORE = {(3567, 3489, 3569, 3487), (3569, 3487, 3567, 3489)}
 
 def pack(data):
     packed = zlib.compressobj(9, zlib.DEFLATED, -15)
@@ -135,8 +139,9 @@ def build(SOUTH, NORTH, surface):
         return None
 
 
-    links, gated = set(), set()
-    for row in args.transports.read_text(encoding='utf-8').splitlines():
+    links, gated = set(MORE) if surface else set(), set()
+    tables = [args.transports] + ([args.shortcuts] if surface else [])
+    for row in '\n'.join(table.read_text(encoding='utf-8') for table in tables).splitlines():
         cells = [c.strip() for c in row.split('\t')] + [''] * 8
         ends = [re.fullmatch(r'(\d+) (\d+) 0', c) for c in cells[:2]]
         if row.startswith('#') or not all(ends): continue

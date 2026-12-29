@@ -20,7 +20,7 @@ self.addEventListener('message', async (event: MessageEvent<RouteRequest>) => {
     if (line) {
       const map = await (isOverworld(from) ? topology : below ??= walkingMap({ ...worldRoutingJson.below, source: worldRoutingJson.source }));
       const foes = level ? FOES.filter(foe => level <= foe.level * 2 && isOverworld(foe) === isOverworld(from)) : [], corners = walkCorners(map, from, targets[0], plain ? [] : foes);
-      self.postMessage({ id, result: { scope, from, targets, routes: [], corners, apart: apartOnFoot(map, from, targets[0]), cave: corners ? map.isHole(corners[corners.length - 1]) : false, foes: corners ? foesOnWalk(corners, targets[0], foes) : null } satisfies RouteBatch });
+      self.postMessage({ id, result: { scope, from, targets, routes: [], corners, apart: !corners && apartOnFoot(map, from, targets[0]), cave: corners ? map.isHole(corners[corners.length - 1]) : false, foes: corners ? foesOnWalk(corners, targets[0], foes) : null } satisfies RouteBatch });
       return;
     }
     const key = JSON.stringify([from, targets]);

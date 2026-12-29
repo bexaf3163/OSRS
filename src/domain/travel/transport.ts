@@ -187,10 +187,12 @@ export function recommendedTransport(options: readonly TravelOption[]): Recommen
   const doFirst = actions.length ? ` · ${actions.join(', ')}` : '';
   // The prepared and the fetched variants carry the id of the way they prepare.
   const id = best.id.replace(/-(prepare|acquire)$/, '');
-  const finish = (r: Omit<RecommendedTransport, 'state' | 'summary' | 'savedTiles' | 'interactionId'>, use: string, name: string): RecommendedTransport => {
+  const then = best.then ? `, then ${best.then}` : '';
+  const finish = (way: Omit<RecommendedTransport, 'state' | 'summary' | 'savedTiles' | 'interactionId'>, use: string, name: string): RecommendedTransport => {
+    const r = best.then ? { ...way, text: `${way.text}. Then ${best.then}` } : way;
     const summary = state === 'prepare' && first
-      ? `${name}${noWalk ? '' : ` saves ~${time}`}: ${stopText(first)}${best.prepare!.stops.length > 1 ? `, then ${best.prepare!.stops.slice(1).map((s) => stopText(s)).join(', then ')}` : ''}`
-      : `${use} · ${noWalk ? 'no way on foot' : `saves ~${time}`}${doFirst}${check ? ` · ${check}` : ''}`;
+      ? `${name}${then}${noWalk ? '' : ` saves ~${time}`}: ${stopText(first)}${best.prepare!.stops.length > 1 ? `, then ${best.prepare!.stops.slice(1).map((s) => stopText(s)).join(', then ')}` : ''}`
+      : `${use}${then} · ${noWalk ? 'no way on foot' : `saves ~${time}`}${doFirst}${check ? ` · ${check}` : ''}`;
     return {
       ...r, interactionId: 0, state, summary, savedTiles: saved,
       ...(check ? { check } : {}),

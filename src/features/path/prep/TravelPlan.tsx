@@ -14,7 +14,7 @@ import { usePlayerState } from '../../../state/playerStateContext';
 import { checkStatus } from '../../../services/runeliteBridge';
 import { fairyRingsUnlocked, oneTimeUsedOf, travelInputOf } from '../../../domain/travel/travelInput';
 import { stepPlaces } from '../../../domain/travel/stepPlaces';
-import { dist, NO_WALK, travelOptions, TRANSPORT, walkText, type Availability, type Point, type TravelInput, type TravelOption } from '../../../domain/travel/travel';
+import { dist, NO_WALK, travelOptions, TRANSPORT, walkText, wayTitle, type Availability, type Point, type TravelInput, type TravelOption } from '../../../domain/travel/travel';
 import { hasWayOut, inOneCave, tripEnd } from '../../../domain/travel/entrances';
 import { isOverworld } from '../../../domain/travel/instances';
 import { transportSources } from '../../../domain/readiness/liveTransport';
@@ -107,7 +107,7 @@ export function TravelPlan({ step }: { step: Step }) {
             {options.slice(0, 4).map((o) => (
               <li key={o.id} className={`travel-option is-${o.availability}`}>
                 <div className="travel-head">
-                  <strong className="travel-title">{o.title}</strong>
+                  <strong className="travel-title">{wayTitle(o)}</strong>
                   <span className={`badge travel-badge is-${o.availability}`}>{badgeOf(o)}</span>
                 </div>
                 <p className="muted small travel-walk">{o.walkTiles < NO_WALK && 'on foot '}{walkText(o.walkTiles)}</p>
