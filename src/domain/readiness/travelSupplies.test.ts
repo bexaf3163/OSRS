@@ -139,6 +139,17 @@ describe('supplies for the road', () => {
     expect(planTravelSupplies({ steps, levels: {}, members: false, gear: gear([]), owned: owned({ 'Ring of dueling(5)': 1 }) }).uses.map((u) => u.wayId)).not.toContain('ring-of-dueling');
   });
 
+  it('buys nothing for an item that never runs out, and no pile of scrolls', () => {
+    const trips = (to: { x: number; y: number; plane: number }, rows: Record<string, number>, sold: string) => {
+      const steps = Array.from({ length: 6 }, (_, i) => [at(3222, 3218), to].map((p, j) => ({ id: `S9-${i}${j}`, title: 'x', mapLocation: { ...p, label: 'x' } }))).flat() as never;
+      return planTravelSupplies({ steps, levels: {}, members: true, gear: gear([]), owned: owned(rows), questsDone: [], sourceOf: (name) => (name === sold ? { kind: 'exchange', where: 'Grand Exchange', point: EXCHANGE, price: 900 } : null) });
+    };
+    const cloak = trips(at(2607, 3221), { 'Ardougne cloak 2': 1 }, '');
+    expect(cloak.uses.map((u) => u.wayId)).toContain('ardougne-cloak');
+    expect(cloak.items.filter((i) => i.name.startsWith('Ardougne cloak')).map((i) => [i.name, i.buy])).toEqual([['Ardougne cloak 2', 0]]);
+    expect(trips(at(3425, 2915), {}, 'Nardah teleport').uses.map((u) => u.wayId)).not.toContain('nardah-teleport');
+  });
+
   it('what the bag, the bank and the book hold is subtracted; a worn staff saves its runes', () => {
     const base = { steps, levels: { magic: 25, woodcutting: 15 }, members: false, spellbook: 0, sourceOf } as const;
     const plain = planTravelSupplies({ ...base, gear: gear([]), owned: owned({ 'Teleport card': 0, Chronicle: 0, 'Law rune': 0, 'Air rune': 0, 'Fire rune': 0 }), chronicleCharges: 0 });

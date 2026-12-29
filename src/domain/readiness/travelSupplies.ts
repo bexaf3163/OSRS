@@ -159,7 +159,7 @@ function haveOf(name: string, need: number, gear: GearState | null, owned: Owned
 export function planTravelSupplies(inp: SupplyInput): TravelSupplies {
   const legs: SupplyLeg[] = [];
   const owns = (name: string) => (haveOf(name, 1, inp.gear, inp.owned) ?? 0) > 0;
-  const rings = inp.members === false ? [] : NET.items.filter((t) => t.names.some(owns) || (t.traded && (inp.sourceOf?.(t.names[0], 1)?.price ?? Infinity) <= OPPORTUNISTIC_MAX_COST));
+  const rings = inp.members === false ? [] : NET.items.filter((t) => t.names.some(owns) || (t.traded && t.names.length > 1 && (inp.sourceOf?.(t.names[0], 1)?.price ?? Infinity) <= OPPORTUNISTIC_MAX_COST));
   const carried: GearItem[] = [
     ...(inp.gear?.equipment ?? []), ...(inp.gear?.inventory ?? []),
     // As if every supply were on hand: the book (charged) and the runes of every spell.
@@ -209,11 +209,11 @@ export function planTravelSupplies(inp: SupplyInput): TravelSupplies {
   for (const u of uses) {
     const ring = ringOf(u.wayId);
     if (ring) {
-      // The names run from the most charges to one; a single name (the Ectophial) never runs out.
+      // The names run from the most charges to one; a single name (the Ectophial) never runs out. One more scroll is not worth a stop.
       const held = ring.names.find(owns), full = ring.names.length, label = `${bare(ring.names[0])} ×${u.count}`;
       const left = ring.names.reduce((sum, n, i) => sum + (haveOf(n, 1, inp.gear, inp.owned) ?? 0) * (full - i), 0);
       if (held) add(held, 1, label);
-      if (full > 1 && left < u.count) add(ring.names[0], Math.ceil((u.count - left) / full), label);
+      if (full > 1 && !ring.endless && left < u.count) add(ring.names[0], Math.ceil((u.count - left) / full), label);
       continue;
     }
     const t = TELEPORTS.find((x) => x.id === u.wayId);

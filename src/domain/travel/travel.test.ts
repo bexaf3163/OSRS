@@ -62,6 +62,9 @@ describe('how to get there', () => {
     const memoirs = (questsDone: string[]) => travelOptions(input({ from: at(3165, 3487), to: at(1714, 3611), members: true, carried: bag(["Kharedst's memoirs", 1]), bankSeen: true, questsDone })).find((o) => o.id === 'kharedsts-memoirs')?.legs[0].label;
     expect(memoirs(['The Depths of Despair'])).toMatch(/Hosidius/);
     expect(memoirs([])).toBeUndefined();
+    // A scroll is gone after one trip, so it has to save more for its price.
+    const scroll = (price: number) => travelOptions(input({ from: EXCHANGE, to: at(3425, 2915), members: true, carried: bag(['Coins', 50_000]), bankSeen: true, bank: new Map(), bankComplete: true, sourceOf: (name) => (name === 'Nardah teleport' ? { kind: 'exchange', where: 'Grand Exchange', point: EXCHANGE, price } : null) })).some((o) => o.id === 'nardah-teleport-acquire');
+    expect([scroll(2_000), scroll(2_900)]).toEqual([true, false]);
     // The Skull sceptre is the one of them for a free account.
     const free = (name: string) => travelOptions(input({ from: at(3222, 3218), to: at(3081, 3415), members: false, carried: bag([name, 1]), bankSeen: true }))[0];
     expect(free('Skull sceptre')).toMatchObject({ id: 'skull-sceptre', availability: 'ready' });

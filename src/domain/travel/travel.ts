@@ -45,6 +45,8 @@ export const OPPORTUNISTIC_MAX_DETOUR_TILES = 300;
 /** The Grand Exchange sells everything, so a longer walk to it is worth it (Al Kharid, Lumbridge and Port Sarim are 320 to 400 tiles away). */
 export const OPPORTUNISTIC_MAX_EXCHANGE_TILES = 500;
 export const OPPORTUNISTIC_MAX_COST = 3000;
+/** A scroll is gone after one trip, so it may cost this much per tile it saves: about 60,000 gp an hour. */
+const SCROLL_GP_PER_TILE = 5;
 
 /** Tiles of a leg between two lands that no walk joins: more than any way that arrives. */
 export const NO_WALK = 100_000;
@@ -649,7 +651,7 @@ function withPreparation(o: TravelOption, inp: TravelInput, direct: number, rest
  */
 function itemTeleportOptions(inp: TravelInput, direct: number): TravelOption[] {
   const out: TravelOption[] = [];
-  const entries: { id: string; item: string; title: string; dest: Teleport['dest']; note?: string; plain: boolean; free?: true; charges?: Teleport['charges']; stop?: StopCondition }[] = [];
+  const entries: { id: string; item: string; title: string; dest: Teleport['dest']; note?: string; plain: boolean; free?: true; scroll?: boolean; charges?: Teleport['charges']; stop?: StopCondition }[] = [];
   // Teleport tablets are members' items (the wiki's item cards): on a known free-to-play account they are not offered, in the bag or to buy.
   for (const tb of inp.members === false ? [] : NET.tablets) {
     const spell = TELEPORTS.find((t) => t.id === tb.spell);
@@ -665,7 +667,7 @@ function itemTeleportOptions(inp: TravelInput, direct: number): TravelOption[] {
     const item = heldName(it, inp);
     if (!it.traded && !(inp.carried && count(inp.carried, [item]) > 0) && !inp.bank?.get(nameKey(item))) continue;
     const dest = it.dests.filter((d) => !closed(inp, d)).sort((a, b) => leg(inp, a, inp.to) - leg(inp, b, inp.to))[0];
-    if (dest) entries.push({ id: it.id, item, title: `${item} → ${dest.label}`, dest, plain: true, stop: dest, ...(it.free ? { free: it.free } : {}) });
+    if (dest) entries.push({ id: it.id, item, title: `${item} → ${dest.label}`, dest, plain: true, stop: dest, scroll: it.traded && it.names.length === 1, ...(it.free ? { free: it.free } : {}) });
   }
   for (const e of entries) {
     const tail = leg(inp, e.dest, inp.to);
@@ -694,7 +696,7 @@ function itemTeleportOptions(inp: TravelInput, direct: number): TravelOption[] {
     const reject = (reason: DetourRejection) => { emitDecision({ subject: e.item, outcome: 'rejected', reason, detail }, inp.onDecision); };
     if (acq.tiles > (acq.source === 'exchange' ? OPPORTUNISTIC_MAX_EXCHANGE_TILES : OPPORTUNISTIC_MAX_DETOUR_TILES)) { reject('exceeds_detour_limit'); continue; }
     if (direct - total < OPPORTUNISTIC_MIN_SAVING_TILES) { reject('insufficient_savings'); continue; }
-    if (acq.cost !== null && acq.cost > OPPORTUNISTIC_MAX_COST) { reject('price_too_high'); continue; }
+    if (acq.cost !== null && acq.cost > Math.min(OPPORTUNISTIC_MAX_COST, e.scroll ? SCROLL_GP_PER_TILE * (direct - total) : Infinity)) { reject('price_too_high'); continue; }
     const coins = inp.carried ? count(inp.carried, ['Coins']) : null;
     const buying = acq.source !== 'bank' || charge !== null;
     const afford = !buying || acq.cost === null || coins === null ? null : needFrom(coins >= acq.cost, inp.bankSeen);

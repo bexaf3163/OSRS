@@ -25,7 +25,7 @@ export interface Teleport {
   check?: string;
 }
 /** A teleport item (a ring, a necklace, a quest reward): its names, the most charges first, and where it lands. */
-export interface TeleportItem { id: string; names: string[]; traded: boolean; /** A free account can use it too. */ free?: true; dests: (Point & StopCondition & { label: string })[] }
+export interface TeleportItem { id: string; names: string[]; traded: boolean; /** A free account can use it too. */ free?: true; /** Never runs out, and its names are versions. Otherwise they run from the most charges to one. */ endless?: true; dests: (Point & StopCondition & { label: string })[] }
 
 export interface CanoeStation { id: string; name: string; x: number; y: number; plane: number; wakaOnly?: boolean; /** The station attendant (River Dougne). */ npc?: string }
 
