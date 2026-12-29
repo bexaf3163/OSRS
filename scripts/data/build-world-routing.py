@@ -49,8 +49,9 @@ SHALLOWS = 200
 # A longer passage is a ride (a boat, a cart), which the travel options price themselves. A guide you follow is a walk:
 # Elkoy through the Gnome Maze (everybody who has a reason to go in has met him) and the Mountain Guide of Varlamore.
 MAX_PASSAGE = 12
-# Missing in the table: the stepping stone to the snail of A Shell of a Friend, west of fairy ring ALQ.
-MORE = {(3567, 3489, 3569, 3487), (3569, 3487, 3567, 3489)}
+# Missing in the table: the stepping stone to the snail of A Shell of a Friend, west of fairy ring ALQ,
+# and the door of the church of Arceuus, whose wall is 2 tiles thick.
+MORE = {(3567, 3489, 3569, 3487), (3569, 3487, 3567, 3489), (1687, 3794, 1690, 3794), (1690, 3794, 1687, 3794)}
 
 def pack(data):
     packed = zlib.compressobj(9, zlib.DEFLATED, -15)
