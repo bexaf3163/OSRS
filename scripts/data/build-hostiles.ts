@@ -3,7 +3,7 @@
 // (walkCorners). Source: the OSRS Wiki's monster table and the {{LocLine}}s of its articles. Run: npm run build-hostiles.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { walkingMap } from '../../src/domain/travel/worldRouting.ts';
+import { lifted, walkingMap } from '../../src/domain/travel/worldRouting.ts';
 import { bucket, num, pointsOf, templates, wikitexts } from './wiki.ts';
 
 /** Weaker monsters do no harm. */
@@ -20,12 +20,11 @@ for (const row of await bucket("bucket('infobox_monster').select('page_name','co
 const marks = new Map<string, { level: number; name: string }>();
 for (const [page, text] of await wikitexts([...levels.keys()])) for (const line of templates(text, 'LocLine')) {
   const plane = num(line.plane) ?? 0, own = levels.get(page) ?? [];
-  if (plane) continue;
   const here = (line.levels ?? '').match(/\d+/g)?.map(Number).filter(level => own.includes(level)) ?? [];
   if (line.levels && !here.length) continue;
   const level = Math.max(...(here.length ? here : own));
-  for (const { x, y } of pointsOf(line, 0)) if ((y < 4200 ? map : caves).covers({ x, y, plane: 0 })) {
-    const key = `${Math.round(x / GRID) * GRID},${Math.round(y / GRID) * GRID}`;
+  for (const at of pointsOf(line, plane)) if ((at.y < 4200 ? map : caves).covers(at)) {
+    const { x, y } = lifted(at), key = `${Math.round(x / GRID) * GRID},${Math.round(y / GRID) * GRID}`;
     if (level > (marks.get(key)?.level ?? 0)) marks.set(key, { level, name: page.replace(/ \(.*\)$/, '') });
   }
 }

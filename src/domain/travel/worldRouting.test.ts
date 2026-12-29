@@ -83,6 +83,10 @@ describe('walking on the map', () => {
     expect(foesOnWalk(around, point(50, 10), [{ ...wolf, y: 10 }])).toBeNull();
     // The next walk starts with every tile open again.
     expect(walkCorners(open, point(10, 10), point(50, 10))).toEqual(straight);
+    // Upstairs in a cave: the mark lies 4,096 tiles east.
+    const up = (x: number) => ({ x, y: 9500, plane: 1 }), shade = { x: 3050 + 4096, y: 9500, level: 73, name: 'Shadow' };
+    expect(foesOnWalk([up(3000), up(3100)], up(3100), [shade])?.text).toBe('Shadow (level 73)');
+    expect(foesOnWalk([{ ...up(3000), plane: 0 }, { ...up(3100), plane: 0 }], up(3100), [shade])).toBeNull();
   });
   it('tells two caves apart, and passes a locked door only when nothing else leads there', () => {
     const rows = ['xxx..xxx'];

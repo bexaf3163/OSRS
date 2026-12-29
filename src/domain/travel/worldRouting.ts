@@ -321,7 +321,9 @@ const MAX_CORNERS = 120;
 const JUMP = 12;
 
 const near = (a: { x: number; y: number }, b: { x: number; y: number }, reach: number): boolean => Math.abs(a.x - b.x) <= reach && Math.abs(a.y - b.y) <= reach;
-/** A place where a monster attacks players up to twice its level. */
+/** The place on the map: an upper floor of a cave lies 4,096 tiles east for each floor up. */
+export const lifted = (p: WorldPoint): { x: number; y: number } => ({ x: p.x + p.plane * 4096, y: p.y });
+/** A place on the map where a monster attacks players up to twice its level. */
 export interface Foe { x: number; y: number; level: number; name: string }
 /** The monsters a walk passes, strongest first, and the steps left after the last of them. */
 export interface FoesOnWalk { text: string; left: number }
@@ -351,7 +353,7 @@ export function walkCorners(topology: SurfaceTopology, from: WorldPoint, to: Wor
   let tiles = search(doors), over: typeof topology.everyWay | undefined;
   if (!tiles && near(from, to, LOCKED_WALK)) tiles = search(doors, over = topology.everyWay);
   if (!tiles || (over && tiles.length > LOCKED_WALK)) return null;
-  const noticed = new Set(foes.filter(foe => !near(foe, from, AT_THE_END) && !near(foe, to, AT_THE_END)).flatMap(foe => {
+  const noticed = new Set(foes.filter(foe => !near(foe, lifted(from), AT_THE_END) && !near(foe, lifted(to), AT_THE_END)).flatMap(foe => {
     const out: number[] = [];
     for (let x = foe.x - NOTICE; x <= foe.x + NOTICE; x++) for (let y = foe.y - NOTICE; y <= foe.y + NOTICE; y++) out.push(topology.index(x, y));
     return out.filter(tile => tile >= 0);
@@ -395,10 +397,10 @@ export function actsOnWalk(topology: SurfaceTopology, corners: readonly WorldPoi
 }
 
 /** The monsters beside a walk that the way around could not avoid; null for none. Those at its ends are no surprise, nor more of the kind at the target. */
-export function foesOnWalk(corners: readonly WorldPoint[], to: WorldPoint, foes: readonly Foe[]): FoesOnWalk | null {
-  const there = new Set(foes.filter(foe => near(foe, to, AT_THE_END)).map(foe => foe.name));
-  // The marks are those of the ground floor.
-  const passing = corners[0].plane ? [] : foes.filter(foe => !near(foe, corners[0], AT_THE_END) && !there.has(foe.name)), met = new Map<string, number>();
+export function foesOnWalk(bends: readonly WorldPoint[], to: WorldPoint, foes: readonly Foe[]): FoesOnWalk | null {
+  const corners = bends.map(lifted);
+  const there = new Set(foes.filter(foe => near(foe, lifted(to), AT_THE_END)).map(foe => foe.name));
+  const passing = foes.filter(foe => !near(foe, corners[0], AT_THE_END) && !there.has(foe.name)), met = new Map<string, number>();
   let steps = 0, last = 0;
   for (let i = 1; i < corners.length; i++) {
     const a = corners[i - 1], b = corners[i], n = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y));
