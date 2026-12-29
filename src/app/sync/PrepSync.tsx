@@ -109,7 +109,7 @@ function StepPlan({ step }: { step: Step }) {
       };
       // Real walks for the legs from the player and to the target (2.82.7); without a Decision or a position, straight lines.
       const scope = scopeRef.current, target = to;
-      const walk = scope && pos && target ? await routedWalk(scope, pos, target, (w) => decideTransport({ ...input, walk: w })) : undefined;
+      const walk = scope && pos && target ? await routedWalk(scope, pos, target, (w) => decideTransport({ ...input, walk: w }), b.mode === 'members' ? { ...b.levels, ...(b.stats ?? {}) }.agility : 0) : undefined;
       if (dead) return;
       const decision = decideTransport({ ...input, walk });
       publishTransport(decision);

@@ -54,7 +54,7 @@ export function TravelPlan({ step }: { step: Step }) {
   });
   const routeFor = async (from: Point, dest: Point) => {
     if (!decision || !hasWayOut(from) || !isOverworld(dest)) return;
-    const walk = await routedWalk(decision, from, dest, (w) => travelOptions({ ...inputOf(from, dest), walk: w }));
+    const walk = await routedWalk(decision, from, dest, (w) => travelOptions({ ...inputOf(from, dest), walk: w }), mode === 'members' ? inputOf(from, dest).levels.agility : 0);
     setRouted({ key: pairKey(from, dest), walk });
   };
   const ask = async () => {

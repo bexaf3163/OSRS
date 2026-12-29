@@ -1,6 +1,9 @@
 package com.osrspath.bridge;
 
 import lombok.Data;
+import net.runelite.api.Client;
+import net.runelite.api.Skill;
+import net.runelite.api.WorldType;
 import net.runelite.api.coords.WorldPoint;
 
 /**
@@ -67,6 +70,12 @@ class WalkLine
 	{
 		int[] last = bends[bends.length - 1];
 		return leadsTo(last[0], last[1]) || last[2] != plane || Math.max(Math.abs(last[0] - x), Math.abs(last[1] - y)) > 2 ? null : last;
+	}
+
+	/** The level for the shortcuts, with a boost; none on a free world. */
+	static int agility(Client client)
+	{
+		return client.getWorldType().contains(WorldType.MEMBERS) ? client.getBoostedSkillLevel(Skill.AGILITY) : 0;
 	}
 
 	/** Whether the app's map can answer: both ends on the ground floor of the surface or on any floor of the caves, and not side by side. */

@@ -3,10 +3,12 @@ import type { DecisionScope } from '../domain/planning/contracts';
 import type { WorldPoint } from '../domain/player/playerState';
 import type { FoesOnWalk, WalkRoute } from '../domain/travel/worldRouting';
 
-export interface RouteBatch { scope: DecisionScope; from: WorldPoint; targets: readonly WorldPoint[]; routes: readonly WalkRoute[]; /** The bends of the walk to the first target, when asked for. */ corners?: readonly WorldPoint[] | null; /** No passage joins the two. */ apart?: boolean; /** The bends end at a hole: the way goes on through its cave. */ cave?: boolean; /** Monsters the walk cannot avoid. */ foes?: FoesOnWalk | null }
-export interface RouteRequest { id: number; scope: DecisionScope; from: WorldPoint; targets: readonly WorldPoint[]; corners?: true; walker?: Walker }
-/** The player's combat level, for the monsters that would attack. `plain` when another plugin draws the way: the shortest one, whoever stands there. */
-export interface Walker { level?: number; plain?: boolean }
+/** The walks from one place to others. */
+export interface RouteSearch { from: WorldPoint; targets: readonly WorldPoint[] }
+export interface RouteBatch { scope: DecisionScope; from: WorldPoint; targets: readonly WorldPoint[]; routes: readonly WalkRoute[]; /** The answers of the other searches asked for with it. */ more?: readonly (readonly WalkRoute[])[]; /** The bends of the walk to the first target, when asked for. */ corners?: readonly WorldPoint[] | null; /** No passage joins the two. */ apart?: boolean; /** The bends end at a hole: the way goes on through its cave. */ cave?: boolean; /** Monsters the walk cannot avoid. */ foes?: FoesOnWalk | null }
+export interface RouteRequest { id: number; scope: DecisionScope; from: WorldPoint; targets: readonly WorldPoint[]; corners?: true; walker?: Walker; more?: readonly RouteSearch[] }
+/** The player's combat level, for the monsters that would attack. `plain` when another plugin draws the way: the shortest one, whoever stands there. `agility` opens the shortcuts. */
+export interface Walker { level?: number; plain?: boolean; agility?: number }
 type Reply = { id: number; result: RouteBatch | null };
 const TIMEOUT_MS = 15_000;
 export const WORLD_ROUTE_TARGET_LIMIT = 256;
@@ -41,7 +43,7 @@ export function releaseWorldRoutes(): void {
 }
 
 /** A timeout/unavailable worker is UNKNOWN. It never supplies straight-line distances as walking cost. */
-export function requestWorldRoutes(scope: DecisionScope, from: WorldPoint, targets: readonly WorldPoint[], kind: 'routes' | 'corners' = 'routes', walker?: Walker): Promise<RouteBatch | null> {
+export function requestWorldRoutes(scope: DecisionScope, from: WorldPoint, targets: readonly WorldPoint[], kind: 'routes' | 'corners' = 'routes', walker?: Walker, more?: readonly RouteSearch[]): Promise<RouteBatch | null> {
   if (!targets.length || targets.length > WORLD_ROUTE_TARGET_LIMIT) return Promise.resolve(null);
   try {
     if (!worker) {
@@ -62,7 +64,7 @@ export function requestWorldRoutes(scope: DecisionScope, from: WorldPoint, targe
     return new Promise(resolve => {
       const timer = setTimeout(() => { if (pending.has(id)) releaseWorldRoutes(); }, TIMEOUT_MS);
       pending.set(id, { resolve, timer });
-      queued.set(kind, { id, scope: { ...scope }, from: { ...from }, targets: targets.map(target => ({ ...target })), ...(kind === 'corners' ? { corners: true as const, walker } : {}) });
+      queued.set(kind, { id, scope: { ...scope }, from: { ...from }, targets: targets.map(target => ({ ...target })), ...(kind === 'corners' ? { corners: true as const } : {}), walker, more });
       dispatch();
     });
   } catch { return Promise.resolve(null); }

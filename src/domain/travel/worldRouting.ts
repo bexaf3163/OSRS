@@ -14,6 +14,8 @@ export interface CollisionSubset {
   tunnels?: readonly (readonly number[])[];
   /** Passages with a requirement (a quest, a level, an item): walked only to a place that nothing else leads to. */
   gated?: readonly (readonly number[])[];
+  /** Agility shortcuts, one way each: [x, y, x, y, level, steps]. */
+  climbs?: readonly (readonly number[])[];
 }
 export interface WalkRoute {
   status: 'ESTIMATED' | 'UNKNOWN'; source: string; tiles: number | null; reason: string;
@@ -81,11 +83,27 @@ export function collisionSubset(data: CollisionSubset) {
     links.set(a, [...links.get(a) ?? [], b]);
     edges[a] |= LINKED;
   }
-  const queue = new Int32Array(open + 2 * links.size + 512), depth = new Uint16Array(size);
+  for (const [ax, ay] of data.climbs ?? []) edges[index(ax, ay)] |= LINKED;
+  const queue = new Int32Array(open + 2 * (links.size + (data.climbs ?? []).length) + 512), depth = new Uint16Array(size);
   let reached = 0;
   let shut: Iterable<number> = [];
   /** The way out of each cave that begins at a tile, and the steps to it; `holes` is the same from the way out. */
   const caves = new Map<number, [tile: number, steps: number][]>(), holes = new Map<number, [tile: number, steps: number][]>();
+  /** The shortcuts of an Agility level, from each end: [other end, steps]. */
+  const levels = new Map<number, { out: Map<number, [tile: number, steps: number][]>; back: Map<number, [tile: number, steps: number][]> }>();
+  const climbsOf = (agility: number) => {
+    const known = levels.get(agility);
+    if (known) return known;
+    const out: typeof caves = new Map(), back: typeof caves = new Map();
+    for (const [ax, ay, bx, by, level, steps] of data.climbs ?? []) if (level <= agility) {
+      const a = index(ax, ay), b = index(bx, by);
+      out.set(a, [...out.get(a) ?? [], [b, steps]]);
+      back.set(b, [...back.get(b) ?? [], [a, steps]]);
+    }
+    levels.set(agility, { out, back });
+    return { out, back };
+  };
+  let climbs = climbsOf(0);
   /** The ways out ahead of a flood, with their depth. */
   let ahead: [tile: number, depth: number][] = [];
   const comeOut = (now: number, tail: number) => {
@@ -94,8 +112,10 @@ export function collisionSubset(data: CollisionSubset) {
     return tail;
   };
   /** Walks from the open tiles in `starts` until every goal tile is `found`, or everywhere without goals. Depth is 1 at a start, 0 where nobody came.
-   * Nobody enters the tiles in `closed`. `over` is `everyWay` to use the passages with a requirement too. */
-  function flood(starts: readonly number[], goals: Iterable<number> = [], found: (tile: number) => boolean = () => false, closed: Iterable<number> = [], over: ReadonlyMap<number, readonly number[]> = links) {
+   * Nobody enters the tiles in `closed`. `over` is `everyWay` to use the passages with a requirement too.
+   * `agility` opens the shortcuts up to that level. */
+  function flood(starts: readonly number[], goals: Iterable<number> = [], found: (tile: number) => boolean = () => false, closed: Iterable<number> = [], over: ReadonlyMap<number, readonly number[]> = links, agility = 0) {
+    climbs = climbsOf(agility);
     // The planner runs this over the whole mainland for each new position, so the loop works on locals and spells out open ground.
     const [up, upRight, right, downRight, down, downLeft, left, upLeft] = moves;
     let tail = 0, due = NEVER;
@@ -139,7 +159,7 @@ export function collisionSubset(data: CollisionSubset) {
       }
       if (marks & LINKED) {
         for (const next of over.get(tile) ?? []) if (depth[next] === 0) { depth[next] = d; queue[tail++] = next; }
-        for (const [next, steps] of caves.get(tile) ?? []) { ahead.push([next, d + steps - 1]); due = Math.min(due, d + steps - 1); }
+        for (const ways of [caves, climbs.out]) for (const [next, steps] of ways.get(tile) ?? []) { ahead.push([next, d + steps - 1]); due = Math.min(due, d + steps - 1); }
       }
     }
     reached = tail;
@@ -188,7 +208,7 @@ export function collisionSubset(data: CollisionSubset) {
     back(tile: number, before: number): [tile: number, direction: number] {
       const nearer = (next: number) => depth[next] === depth[tile] - 1;
       for (const i of [before, 0, 1, 2, 3, 4, 5, 6, 7]) if (i >= 0 && steps[tile] & (1 << i) && nearer(beside(tile, i))) return [beside(tile, i), i];
-      const hole = holes.get(tile)?.find(([from, steps]) => depth[from] > 0 && depth[from] + steps === depth[tile]);
+      const hole = [...holes.get(tile) ?? [], ...climbs.back.get(tile) ?? []].find(([from, steps]) => depth[from] > 0 && depth[from] + steps === depth[tile]);
       return [(into.get(tile) ?? []).find(nearer) ?? hole?.[0] ?? tile, -1];
     },
     /** Whether a walk goes on through a cave from here. */
@@ -231,7 +251,7 @@ function around(topology: SurfaceTopology, p: WorldPoint) {
 }
 
 /** One flood for all requested targets. Run in a worker, never a React render or RuneLite tick. */
-export function walkRoutes(topology: SurfaceTopology, from: WorldPoint, targets: readonly WorldPoint[]): WalkRoute[] {
+export function walkRoutes(topology: SurfaceTopology, from: WorldPoint, targets: readonly WorldPoint[], agility = 0): WalkRoute[] {
   const unknown = (reason: string): WalkRoute => ({ status: 'UNKNOWN', source: topology.source, tiles: null, reason });
   // A quest that ends upstairs or in a dungeon left the player without any walking time.
   const start = surfaceTile(from);
@@ -256,7 +276,7 @@ export function walkRoutes(topology: SurfaceTopology, from: WorldPoint, targets:
     if (wanted.size) topology.flood(out.ring, [...open.keys()], tile => {
       for (const i of open.get(tile)!) if (wanted.delete(i)) tiles.set(i, topology.depth[tile] - 1);
       return !wanted.size;
-    }, doors, locked ? topology.everyWay : undefined);
+    }, doors, locked ? topology.everyWay : undefined, agility);
   }
   return targets.map((target, i) => {
     const goal = goals[i], walked = tiles.get(i);
@@ -296,14 +316,14 @@ const DETOUR = 1.5, DETOUR_TILES = 15;
 
 /** The corners of the walk between two places of one map, for the arrow in the game; null where no walk is known.
  * It goes around `foes`, the marks of monsters that would attack, where the way around is not much longer. */
-export function walkCorners(topology: SurfaceTopology, from: WorldPoint, to: WorldPoint, foes: readonly { x: number; y: number }[] = []): WorldPoint[] | null {
+export function walkCorners(topology: SurfaceTopology, from: WorldPoint, to: WorldPoint, foes: readonly { x: number; y: number }[] = [], agility = 0): WorldPoint[] | null {
   if (!topology.covers(from) || !topology.covers(to)) return null;
   const start = around(topology, from), goal = around(topology, to);
   if (!start || !goal) return null;
   const doors = topology.guildDoors([from, to]);
   const search = (closed: Iterable<number>, over?: typeof topology.everyWay): number[] | null => {
     let end = -1;
-    topology.flood(start.ring, goal.ring, tile => { end = tile; return true; }, closed, over);
+    topology.flood(start.ring, goal.ring, tile => { end = tile; return true; }, closed, over, agility);
     if (end < 0) return null;
     const tiles = [end];
     for (let tile = end, direction = -1; topology.depth[tile] > 1;) {

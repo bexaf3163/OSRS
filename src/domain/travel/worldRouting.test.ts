@@ -30,6 +30,13 @@ describe('walking on the map', () => {
     expect(walkRoutes(map, point(0, 0), [point(0, 2)])[0].status).toBe('UNKNOWN');
     expect(walkCorners(map, point(0, 2), point(0, 0))).toEqual([point(0, 2), point(3, 2), point(3, 0), point(0, 0)]);
   });
+  it('takes a shortcut with the Agility level, when it is quicker than the way around', () => {
+    const wall = ['x'.repeat(12), ...Array<string>(9).fill('xxxxx.xxxxxx')], map = (steps: number) => drawn(wall, { climbs: [[4, 9, 6, 9, 20, steps]] });
+    const tiles = (steps: number, agility: number) => walkRoutes(map(steps), point(4, 9), [point(6, 9)], agility)[0].tiles;
+    // Around the wall it is 20 steps.
+    expect([tiles(8, 19), tiles(8, 20), tiles(30, 20)]).toEqual([20, 8, 20]);
+    expect(walkCorners(map(8), point(0, 9), point(11, 9), [], 20)).toEqual([point(0, 9), point(4, 9), point(6, 9), point(11, 9)]);
+  });
   it('goes through a cave at its real length, one way, and ends the arrow at its hole', () => {
     const wall = ['x'.repeat(12), ...Array<string>(9).fill('xxxxx.xxxxxx'), 'xxxxx.xxxxxx'], tunnels = [[4, 9, 6, 9, 7]];
     const steps = (map: ReturnType<typeof drawn>, a: [number, number], b: [number, number]) => walkRoutes(map, point(...a), [point(...b)])[0].tiles;

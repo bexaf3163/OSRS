@@ -28,10 +28,9 @@ def table(name):
 
 TRANSPORTS = table('transports')
 # The columns of the shortcuts in the order of the other table: there the quest comes last, after the time it takes.
-SHORTCUTS = '\n'.join('\t'.join(cells[:5] + cells[8:] + cells[5:7]) for cells in (row.split('\t') for row in table('agility_shortcuts').splitlines()))
+SHORTCUTS = '\n'.join('\t'.join(cells[:5] + cells[8:] + cells[5:8]) for cells in (row.split('\t') for row in table('agility_shortcuts').splitlines()))
 # Everybody has level 1: the traps of Isafdar, the stepping stone to Juna.
 FREE = '1 Agility'
-EASY = '\n'.join(row for row in SHORTCUTS.splitlines() if f'\t{FREE}\t' in row)
 QUESTS = json.loads((ROOT / 'src/data/authored/questStages.json').read_text(encoding='utf-8'))['quests']
 # An upper floor of a cave lies this far east of the ground floor for each floor up.
 LIFT = 4096
@@ -161,10 +160,10 @@ def build(SOUTH, NORTH, surface):
                 return x + dx + level * LIFT, y + dy
         return None
 
-    links, gated = set(MORE) if surface else set(), set()
+    links, gated, climbs, table_rows = set(MORE) if surface else set(), set(), {}, len(TRANSPORTS.splitlines())
     # Where people stand: an upper floor without them is a roof.
     stood = [standing(*line['at']) for quest in QUESTS.values() for stage in quest['stages'] for line in stage['do'] if line.get('at')]
-    for row in (TRANSPORTS + '\n' + (SHORTCUTS if surface else EASY)).splitlines():
+    for line, row in enumerate((TRANSPORTS + '\n' + SHORTCUTS).splitlines()):
         cells = [c.strip() for c in row.split('\t')] + [''] * 8
         ends = [re.fullmatch(r'(\d+) (\d+) (\d)', c) for c in cells[:2]]
         if row.startswith('#') or not all(ends): continue
@@ -173,7 +172,13 @@ def build(SOUTH, NORTH, surface):
         stood += [a, b]
         # Ladders and tunnels between two caves lead as far as they like.
         if surface and max(abs(ax - bx), abs(ay - by)) > MAX_PASSAGE and not cells[2].startswith('Follow '): continue
-        if a and b and a != b: (gated if any(cell not in ('', FREE) for cell in cells[3:8]) and 'Elkoy' not in cells[2] else links).add(a + b)
+        if not a or not b or a == b: continue
+        locked, level = any(cell not in ('', FREE) for cell in cells[3:8]), re.fullmatch(r'(\d+) Agility', cells[3])
+        if level and cells[3] != FREE and not any(cells[4:8]):
+            # Two steps a tick at a run. Without a time it is a jump.
+            climbs[a + b] = int(level[1]), 2 * int(cells[8] or 3)
+        # A cave keeps its way over the surface for players without the level of a shortcut.
+        if surface or cells[3] == FREE or line < table_rows: (gated if locked and 'Elkoy' not in cells[2] else links).add(a + b)
 
     def number(x, y):
         level, x = divmod(x, LIFT)
@@ -212,8 +217,8 @@ def build(SOUTH, NORTH, surface):
                 if any(out):
                     regions.append(rx + level * (LIFT >> 6) << 8 | ry)
                     bits += out
-    print(f'{len(regions)} regions, {len(links)} passages, {len(gated)} with a requirement')
-    return {'regions': regions, 'links': directed(links), 'gated': directed(gated), 'bits': pack(bits)}
+    print(f'{len(regions)} regions, {len(links)} passages, {len(gated)} with a requirement, {len(climbs)} shortcuts')
+    return {'regions': regions, 'links': directed(links), 'gated': directed(gated), 'climbs': sorted(ends + cost for ends, cost in climbs.items()), 'bits': pack(bits)}
 
 
 out = {'source': {'game': 'Map files of the installed game, two walking bits a tile', 'revision': str(revision),

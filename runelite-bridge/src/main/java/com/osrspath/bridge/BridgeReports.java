@@ -379,7 +379,7 @@ final class BridgeReports
 		broadcast(e);
 	}
 
-	void walkWanted(int[] from, int[] to, int level, boolean drawn)
+	void walkWanted(int[] from, int[] to, int level, int agility, boolean drawn)
 	{
 		Map<String, Object> e = new LinkedHashMap<>();
 		e.put("type", "WALK");
@@ -387,6 +387,8 @@ final class BridgeReports
 		e.put("to", point(to));
 		// The app leads around monsters that attack this level.
 		e.put("level", level);
+		// Shortcuts up to this level are open.
+		e.put("agility", agility);
 		// Shortest Path draws its own way: the app then only tells what stands on the shortest one and whether there is any.
 		e.put("plain", !drawn);
 		sendAll("data: " + bridge.gson.toJson(e) + "\n\n");

@@ -12,7 +12,7 @@ const key = (p: Point) => `${p.x},${p.y},${p.plane}`;
 
 const PIERS = new Set([...TRANSPORT.boats.map((boat) => boat.from), ...NET.fairyRings.map((ring) => ({ ...ring, plane: 0 })), ...TRANSPORT.spiritTrees?.trees ?? [], ...NET.quetzals?.trees ?? [], ...TRANSPORT.gliders?.stations ?? []].map(key));
 /** Tiles per routed target: the route, or for an enclosed target the nearest reached tile plus its labelled allowance. */
-function tilesOf(batch: RouteBatch | null, from: Point): Map<string, number> {
+function tilesOf(batch: Pick<RouteBatch, 'targets' | 'routes'> | null, from: Point): Map<string, number> {
   const out = new Map<string, number>();
   batch?.targets.forEach((target, index) => {
     const route = batch.routes[index];
@@ -23,8 +23,9 @@ function tilesOf(batch: RouteBatch | null, from: Point): Map<string, number> {
   return out;
 }
 
-/** The walk lookup for `run`'s legs between `from` and `to`; `run` is called once with a recorder to list them. A pier or a station gets a search of its own. */
-export async function routedWalk(scope: DecisionScope, from: Point, to: Point, run: (walk: Walk) => unknown): Promise<Walk> {
+/** The walk lookup for `run`'s legs between `from` and `to`; `run` is called once with a recorder to list them.
+ * One question holds every search, so a newer one never answers half of it. `agility` opens the shortcuts. A pier or a station gets a search of its own. */
+export async function routedWalk(scope: DecisionScope, from: Point, to: Point, run: (walk: Walk) => unknown, agility = 0): Promise<Walk> {
   const ends = new Map<string, Point>(), starts = new Map([[key(to), new Map<string, Point>()]]), places = new Map([[key(to), to]]);
   run((a, b) => {
     if (key(a) === key(from)) ends.set(key(b), b);
@@ -34,7 +35,9 @@ export async function routedWalk(scope: DecisionScope, from: Point, to: Point, r
     }
     return null;
   });
-  const here = tilesOf(await requestWorldRoutes(scope, from, [...ends.values()].slice(0, WORLD_ROUTE_TARGET_LIMIT)), from), there = new Map<string, Map<string, number>>();
-  for (const [place, list] of starts) there.set(place, tilesOf(await requestWorldRoutes(scope, places.get(place)!, [...list.values()].slice(0, WORLD_ROUTE_TARGET_LIMIT)), places.get(place)!));
+  const firstOf = (list: Map<string, Point>) => [...list.values()].slice(0, WORLD_ROUTE_TARGET_LIMIT);
+  const more = [...starts].map(([place, list]) => ({ from: places.get(place)!, targets: firstOf(list) }));
+  const batch = await requestWorldRoutes(scope, from, firstOf(ends), 'routes', { agility }, more), here = tilesOf(batch, from);
+  const there = new Map([...starts.keys()].map((place, i) => [place, tilesOf(batch && { targets: more[i].targets, routes: batch.more?.[i] ?? [] }, more[i].from)]));
   return (a, b) => (key(a) === key(from) ? here.get(key(b)) : there.get(key(b))?.get(key(a))) ?? null;
 }

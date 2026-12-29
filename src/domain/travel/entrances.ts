@@ -88,9 +88,9 @@ export function overground(from: WorldPoint, to: WorldPoint): { from: WorldPoint
 /** Whether a trip over the surface can start here: above ground, or in a cave whose way out is known. */
 export const hasWayOut = (p: { x: number; y: number }): boolean => !isInstancedPoint(p) && surfaceOf(p).known;
 /** The walks from a place to others, each through the way into its cave. Inside one cave no walk is known. */
-export function placeRoutes(topology: SurfaceTopology, from: WorldPoint, targets: readonly WorldPoint[]): WalkRoute[] {
+export function placeRoutes(topology: SurfaceTopology, from: WorldPoint, targets: readonly WorldPoint[], agility = 0): WalkRoute[] {
   const trips = targets.map((to) => overground(from, to)), out = trips.find((t) => t !== null);
-  const routes = out ? walkRoutes(topology, out.from, trips.map((t) => t?.to ?? out.from)) : [];
+  const routes = out ? walkRoutes(topology, out.from, trips.map((t) => t?.to ?? out.from), agility) : [];
   return trips.map((trip, i): WalkRoute => {
     if (!trip) return { status: 'UNKNOWN', source: topology.source, tiles: null, reason: 'Both places are in one cave' };
     const route = routes[i], known = route.nearest ?? (route.tiles === null ? null : { tiles: route.tiles, gap: 0 });
