@@ -11,7 +11,7 @@ import { isInstancedPoint, isOverworld } from './instances';
 import { purchaseCost, purchaseFees, type PurchaseFee } from '../items/purchaseCost';
 import { type DetourRejection, type DetourDecision, emitDecision } from './decisionLog';
 import { selectCastingStaff } from './castingStaff';
-import { NET, TELEPORTS, TRANSPORT, type CanoeStation, type CanoeType, type FairyRing, type NetNode, type Point, type SpiritTreeNet, type StopCondition, type Teleport, type TeleportItem } from './network';
+import { BOAT_SECONDS, NET, TELEPORTS, TRANSPORT, type CanoeStation, type CanoeType, type FairyRing, type NetNode, type Point, type SpiritTreeNet, type StopCondition, type Teleport, type TeleportItem } from './network';
 import { STAIRS_TILES_PER_FLOOR, dist, nearestBank } from './banks';
 export * from './network';
 export * from './banks';
@@ -752,7 +752,7 @@ function afterAWay(inp: TravelInput, ride: TravelOption | null | undefined): Tra
   const [walk, ...rest] = ride.legs, then = `${ride.title[0].toLowerCase()}${ride.title.slice(1).replace(':', '')}`;
   return travelOptions({ ...inp, to: ride.go, onDecision: undefined }, true)
     .filter((o) => o.id !== 'walk' && o.id !== ride.id && o.availability !== 'locked' && effectiveTiles(o) + MIN_SAVING_TILES <= walk.tiles).map((o) => ({
-      ...o, then, legs: [...o.legs, ...rest], walkTiles: o.walkTiles + rest[1].tiles, overheadTiles: (o.overheadTiles ?? 0) + (ride.overheadTiles ?? 0),
+      ...o, then, legs: [...o.legs, ...rest], walkTiles: o.walkTiles + rest[1].tiles, overheadTiles: (o.overheadTiles ?? 0) + (ride.overheadTiles ?? Math.round(BOAT_SECONDS * TILES_PER_SECOND)),
       needs: [...o.needs, ...ride.needs], ...(ride.availability === 'maybe' ? { availability: 'maybe' as const } : {}),
     }));
 }
@@ -760,8 +760,8 @@ function afterAWay(inp: TravelInput, ride: TravelOption | null | undefined): Tra
 const bestBoat = (boats: readonly TravelOption[]): TravelOption | undefined => boats.filter((o) => o.availability !== 'locked' && o.legs[2].tiles < NO_WALK)
   .sort((a, b) => a.legs[2].tiles - b.legs[2].tiles || a.legs[0].tiles - b.legs[0].tiles)[0];
 
-/** A teleport to buy or to fetch is worth it when its station is this much nearer. */
-const FETCH_TILES = 200;
+/** A minute of running: a second ride has to save that, and so does the station of a teleport to buy or to fetch. */
+const MINUTE_TILES = 200;
 /** Each network from the station nearest to where a teleport lands: Civitas illa Fortis, then the quetzal there. */
 function stationRides(inp: TravelInput): (TravelOption | null)[] {
   if (inp.members === false) return [];
@@ -769,7 +769,7 @@ function stationRides(inp: TravelInput): (TravelOption | null)[] {
   const lands = [
     ...readyTeleports(inp).map(({ dest }) => ({ dest, more: 0 })),
     ...[...TELEPORTS.filter((t) => t.kind === 'spell' && !closed(inp, { quest: t.quest })).map((t) => t.dest), ...NET.items.filter(mine).flatMap((it) => it.dests.filter((d) => !closed(inp, d)))]
-      .map((dest) => ({ dest, more: FETCH_TILES })),
+      .map((dest) => ({ dest, more: MINUTE_TILES })),
   ];
   const nearest = (stops: readonly (Point & { id: string })[]) => stops.map((stop) => ({ id: stop.id, tiles: Math.min(...lands.map(({ dest, more }) => dist(dest, stop) + more)) }))
     .sort((a, b) => a.tiles - b.tiles)[0]?.id;
@@ -961,7 +961,7 @@ export function travelOptions(inp: TravelInput, pier = false): TravelOption[] {
   // When every way ends behind water or a wall, the map lacks a passage: the straight lines stand in.
   if (inp.walk && out.every((o) => o.walkTiles >= NO_WALK)) return travelOptions({ ...inp, walk: undefined }, pier);
   const rank = (o: TravelOption) => (o.availability === 'ready' ? 0 : o.availability === 'maybe' ? 1 : 2);
-  return out.filter((o) => o.id === 'walk' || (o.walkTiles < NO_WALK && effectiveTiles(o) + MIN_SAVING_TILES <= direct)).sort((x, y) => rank(x) - rank(y) || effectiveTiles(x) - effectiveTiles(y))
+  return out.filter((o) => o.id === 'walk' || (o.walkTiles < NO_WALK && effectiveTiles(o) + (o.then ? MINUTE_TILES : MIN_SAVING_TILES) <= direct)).sort((x, y) => rank(x) - rank(y) || effectiveTiles(x) - effectiveTiles(y))
     // The same ring network goes straight there or to a pier.
     .filter((o, i, all) => all.findIndex((other) => other.id === o.id) === i);
 }
