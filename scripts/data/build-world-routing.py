@@ -26,7 +26,12 @@ def table(name):
     with urlopen(url, timeout=30) as answer: return answer.read().decode('utf-8')
 
 
-TRANSPORTS, SHORTCUTS = table('transports'), table('agility_shortcuts')
+TRANSPORTS = table('transports')
+# The columns of the shortcuts in the order of the other table: there the quest comes last, after the time it takes.
+SHORTCUTS = '\n'.join('\t'.join(cells[:5] + cells[8:] + cells[5:7]) for cells in (row.split('\t') for row in table('agility_shortcuts').splitlines()))
+# Everybody has level 1: the traps of Isafdar, the stepping stone to Juna.
+FREE = '1 Agility'
+EASY = '\n'.join(row for row in SHORTCUTS.splitlines() if f'\t{FREE}\t' in row)
 QUESTS = json.loads((ROOT / 'src/data/authored/questStages.json').read_text(encoding='utf-8'))['quests']
 # An upper floor of a cave lies this far east of the ground floor for each floor up.
 LIFT = 4096
@@ -36,8 +41,8 @@ WEST, EAST = 16, 62
 SURFACE, BELOW = (32, 66), (66, 200)
 # A closed room or yard is smaller, an island too: a wall is at most 2 tiles thick, water is wider.
 ROOM, WALL = 400, 2
-# A smaller patch that nothing joins has no place on it: roofs, the inside of a counter.
-MIN_LAND = 2
+# A smaller patch that nothing joins has no place on it: roofs, the inside of a counter, the gap behind a furnace.
+MIN_LAND = 6
 # A region of the sea has this many open painted tiles of its 4,096, and a paint of the sea this many of them.
 SEA, SEA_PAINT = 4000, 100
 # Fewer painted tiles than this are shallows at a shore or under a pier, where people walk.
@@ -159,7 +164,7 @@ def build(SOUTH, NORTH, surface):
     links, gated = set(MORE) if surface else set(), set()
     # Where people stand: an upper floor without them is a roof.
     stood = [standing(*line['at']) for quest in QUESTS.values() for stage in quest['stages'] for line in stage['do'] if line.get('at')]
-    for row in (TRANSPORTS + '\n' + SHORTCUTS if surface else TRANSPORTS).splitlines():
+    for row in (TRANSPORTS + '\n' + (SHORTCUTS if surface else EASY)).splitlines():
         cells = [c.strip() for c in row.split('\t')] + [''] * 8
         ends = [re.fullmatch(r'(\d+) (\d+) (\d)', c) for c in cells[:2]]
         if row.startswith('#') or not all(ends): continue
@@ -168,7 +173,7 @@ def build(SOUTH, NORTH, surface):
         stood += [a, b]
         # Ladders and tunnels between two caves lead as far as they like.
         if surface and max(abs(ax - bx), abs(ay - by)) > MAX_PASSAGE and not cells[2].startswith('Follow '): continue
-        if a and b and a != b: (gated if any(cells[3:8]) and 'Elkoy' not in cells[2] else links).add(a + b)
+        if a and b and a != b: (gated if any(cell not in ('', FREE) for cell in cells[3:8]) and 'Elkoy' not in cells[2] else links).add(a + b)
 
     def number(x, y):
         level, x = divmod(x, LIFT)

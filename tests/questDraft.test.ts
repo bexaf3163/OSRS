@@ -81,8 +81,8 @@ describe('shipped quest stages', () => {
     const quests = read('src/data/authored/questStages.json').quests as Record<string, { stages: never }>;
     const fails = Object.entries(quests).flatMap(([id, q]) =>
       replayStages(q.stages, steps.find((s) => s.id === id)?.mapLocation ?? null, topology, false).fails.map((f) => `${id} ${f}`));
-    // On your ship at sea (the Sailing quest), and the tree in the river to grapple.
-    const afloat = /^S9-128 stage \d+ "(explainJob2?|navigateShip)"|^S9-132 stage \d+ "findLongramble\.goToLongramble"/;
+    // On your ship at sea (the Sailing quest), the tree in the river to grapple, and the ladder on the Lady Zay.
+    const afloat = /^S9-128 stage \d+ "(explainJob2?|navigateShip)"|^S9-132 stage \d+ "findLongramble\.goToLongramble"|^S9-81 stage \d+ "climbLadder"/;
     expect(fails.filter((f) => !afloat.test(f))).toEqual([]);
   });
 });
