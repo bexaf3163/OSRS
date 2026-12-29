@@ -111,6 +111,7 @@ public class WalkLineTest
 		assertFalse("a dungeon from outside: its entrance comes first", WalkLine.fits(3222, 3218, 0, 3104, 9571, 0));
 		assertTrue("inside a dungeon", WalkLine.fits(3104, 9571, 0, 3117, 9640, 0));
 		assertTrue("Cam Torum lies on an upper floor", WalkLine.fits(1439, 9509, 1, 1433, 9632, 1));
+		assertTrue("above the player in a cave: the stairs may be far", WalkLine.fits(2747, 5374, 0, 2745, 5370, 1));
 		assertFalse("a few steps away", WalkLine.fits(3222, 3218, 0, 3226, 3220, 0));
 	}
 }

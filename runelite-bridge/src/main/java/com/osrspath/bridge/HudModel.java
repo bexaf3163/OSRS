@@ -518,4 +518,40 @@ final class HudModel
 		}
 		return out.isEmpty() ? null : String.join(" · ", out);
 	}
+
+	/**
+	 * A "Use X on Y" reminder for the step's first action whose item is already in the bag. null means there are no actions or
+	 * the item is not there yet (then it must be obtained first, which the "What you need" list shows).
+	 */
+	static String useLine(ActiveTarget t, ItemCounts bag)
+	{
+		if (t == null || t.getUseOn() == null || bag == null)
+		{
+			return null;
+		}
+		for (ActiveTarget.UseOn u : t.getUseOn())
+		{
+			if (bag.count(null, u.getItem()) > 0)
+			{
+				return "Use " + u.getItem() + " on " + u.getTarget();
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * A health line: shown when HP is below two max hits of the step's enemy (per the wiki) and the player's
+	 * health is known. null means all is well, the hit is unknown or the player is not in the game.
+	 */
+	static String healthLine(int hp, int hpMax, Integer maxHit)
+	{
+		// A boss that takes most of the health in one hit: from half a hit missing, not at full health.
+		if (maxHit == null || hp <= 0 || hpMax <= 0 || hp >= Math.min(2 * maxHit, hpMax - maxHit / 2))
+		{
+			return null;
+		}
+		return hp <= maxHit
+			? "HP " + hp + "/" + hpMax + " - EAT NOW! Hits up to " + maxHit
+			: "HP " + hp + "/" + hpMax + " - time to eat. Hits up to " + maxHit;
+	}
 }

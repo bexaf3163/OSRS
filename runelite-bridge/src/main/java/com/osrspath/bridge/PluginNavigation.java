@@ -286,7 +286,12 @@ final class PluginNavigation
 	void applyWalk(WalkLine w)
 	{
 		walk = w;
-		WorldPoint to = !w.isApart() ? null : new WorldPoint(w.getTo().getX(), w.getTo().getY(), w.getTo().getPlane());
+		WorldPoint asked = new WorldPoint(w.getTo().getX(), w.getTo().getY(), w.getTo().getPlane()), to = w.isApart() ? asked : null;
+		if (w.getBends() == null && !asked.equals(unmapped))
+		{
+			unmapped = asked;
+			portalFor = null;
+		}
 		if (w.crosses())
 		{
 			crossing = w;
@@ -428,7 +433,7 @@ final class PluginNavigation
 		Portals.Portal p = Navigation.isInstanced(base.getX(), base.getY()) ? null : Navigation.layer(pos.getY()) != Navigation.layer(base.getY()) ? Portals.pick(pos.getX(), pos.getY(), base.getX(), base.getY())
 			// Another floor of the same place: the staircase or ladder, not "a floor up" with nothing to climb.
 			: crossing != null && crossing.leadsTo(base.getX(), base.getY()) ? crossing.portal(pos.getX(), pos.getY())
-			: pos.getPlane() != base.getPlane() ? Portals.pickFloor(cameUp, pos, base) : null;
+			: pos.getPlane() != base.getPlane() && !mapped(pos, base) ? Portals.pickFloor(cameUp, pos, base) : null;
 		if (p == null && !Navigation.isInstanced(base.getX(), base.getY()))
 		{
 			p = Portals.back(cameIn, pos.getX(), pos.getY(), base.getX(), base.getY(), base.getPlane());
@@ -436,6 +441,13 @@ final class PluginNavigation
 		p = questEntrance(pos, base, p);
 		setPortal(p);
 		return p == null ? base : new WorldPoint(p.getX(), p.getY(), p.getPlane());
+	}
+
+	/** In a cave the app's walk leads to the right stairs, unless it has answered that it knows none. */
+	private boolean mapped(WorldPoint pos, WorldPoint base)
+	{
+		return plugin.server != null && plugin.server.streamCount() > 0 && !base.equals(unmapped)
+			&& WalkLine.fits(pos.getX(), pos.getY(), pos.getPlane(), base.getX(), base.getY(), base.getPlane());
 	}
 
 	/** The quest's own entrance for a player on the surface; a target the player chose keeps the known way. */
@@ -458,6 +470,8 @@ final class PluginNavigation
 	int[] cameUp;
 	/** The app's walk to a target behind a cave or in another one. Forgotten with the next ladder or tunnel. */
 	WalkLine crossing;
+	/** The place no walk of the app leads to. Forgotten in the same way. */
+	WorldPoint unmapped;
 	/** The place no walk leads to, for which the arrow went to the dock. */
 	WorldPoint shipped;
 
@@ -759,7 +773,7 @@ final class PluginNavigation
 		// current and the step's general figure is not warned about the whole quest.
 		Integer lineHit = currentLineMaxHit();
 		Integer hit = lineHit != null ? lineHit : plugin.target == null ? null : plugin.target.getMaxHit();
-		String health = plugin.config.hudHealth() && plugin.target != null ? healthLine(hp, hpMax, hit) : null;
+		String health = plugin.config.hudHealth() && plugin.target != null ? HudModel.healthLine(hp, hpMax, hit) : null;
 		boolean critical = health != null && hit != null && hp <= hit;
 		String chip = transportChip(plugin.snapshot.prep, plugin.navTarget != null, plugin.snapshot.navViaTransport);
 		// The funding plan's line takes the chip slot while its arrow is not on screen (then the heading already says the same).
@@ -781,7 +795,7 @@ final class PluginNavigation
 		Checklist.Row food = training ? TrainingFood.foodRow(plugin.checklist.getRows()) : null;
 		String foodLine = food == null ? null : TrainingFood.line(food.getName(), food.getHave(), food.getHeals(), plugin.pacing.getPacing().getFoodHpPerKill());
 		plugin.hud = new Hud.State(title, goal, distance, plugin.near, bag, plugin.checklist.isReady(), dangerText, inside, pace, paceGood, upgrade,
-			health, critical, chip != null ? chip : plugin.navTarget == null ? useLine(plugin.target, ItemCounts.sum(plugin.carried, plugin.noted)) : null, tiles, missing,
+			health, critical, chip != null ? chip : plugin.navTarget == null ? HudModel.useLine(plugin.target, ItemCounts.sum(plugin.carried, plugin.noted)) : null, tiles, missing,
 			training ? plugin.pacing.progress() : null, training, foodLine, food != null && TrainingFood.low(food.getHave()));
 		rebuildCard();
 	}
@@ -812,7 +826,7 @@ final class PluginNavigation
 		fightRows = fightRows();
 		runRows = runRows();
 		HudModel.Input in = new HudModel.Input(v, s, hudPace(),
-			detour, n != null && n.isPurchase(), fund, n == null ? useLine(plugin.target, ItemCounts.sum(plugin.carried, plugin.noted)) : null,
+			detour, n != null && n.isPurchase(), fund, n == null ? HudModel.useLine(plugin.target, ItemCounts.sum(plugin.carried, plugin.noted)) : null,
 			loggedIn && me != null ? plugin.quests.preBlock : null, bankOpen, p != null && p.started(), plugin.bankFromSave,
 			loggedIn && plugin.bank == null && plugin.bankLoadTicks < OsrsPathBridgePlugin.BANK_LOAD_TICKS, plugin.snapshot.decisionTitle,
 			fightRows, runRows, plugin.snapshot.first(), plugin.snapshot.after,
@@ -948,26 +962,6 @@ final class PluginNavigation
 		return navViaTransport && jumped;
 	}
 
-	/**
-	 * A "Use X on Y" reminder for the step's first action whose item is already in the bag. null means there are no actions or
-	 * the item is not there yet (then it must be obtained first, which the "What you need" list shows).
-	 */
-	static String useLine(ActiveTarget t, ItemCounts bag)
-	{
-		if (t == null || t.getUseOn() == null || bag == null)
-		{
-			return null;
-		}
-		for (ActiveTarget.UseOn u : t.getUseOn())
-		{
-			if (bag.count(null, u.getItem()) > 0)
-			{
-				return "Use " + u.getItem() + " on " + u.getTarget();
-			}
-		}
-		return null;
-	}
-
 	/** The max hit named by the stage line the cursor is on; null when the line names none or there is no stage. */
 	private Integer currentLineMaxHit()
 	{
@@ -978,21 +972,5 @@ final class PluginNavigation
 			return null;
 		}
 		return lines.get(Math.max(0, Math.min(plugin.quests.stageTracker.cursor(), lines.size() - 1))).getMh();
-	}
-
-	/**
-	 * A health line: shown when HP is below two max hits of the step's enemy (per the wiki) and the player's
-	 * health is known. null means all is well, the hit is unknown or the player is not in the game.
-	 */
-	static String healthLine(int hp, int hpMax, Integer maxHit)
-	{
-		// A boss that takes most of the health in one hit: from half a hit missing, not at full health.
-		if (maxHit == null || hp <= 0 || hpMax <= 0 || hp >= Math.min(2 * maxHit, hpMax - maxHit / 2))
-		{
-			return null;
-		}
-		return hp <= maxHit
-			? "HP " + hp + "/" + hpMax + " - EAT NOW! Hits up to " + maxHit
-			: "HP " + hp + "/" + hpMax + " - time to eat. Hits up to " + maxHit;
 	}
 }

@@ -108,9 +108,9 @@ class WalkLine
 		return client.getWorldType().contains(WorldType.MEMBERS) ? client.getBoostedSkillLevel(Skill.AGILITY) : 0;
 	}
 
-	/** Whether the app's map can answer: both ends on the ground floor of the surface or on any floor of the caves, and not side by side. */
+	/** Whether the app's map can answer: both ends on the ground floor of the surface or on any floor of the caves, and not side by side on one floor. */
 	static boolean fits(int x, int y, int plane, int toX, int toY, int toPlane)
 	{
-		return Navigation.layer(y) == Navigation.layer(toY) && (Navigation.layer(y) != 0 || plane == 0 && toPlane == 0) && Math.max(Math.abs(x - toX), Math.abs(y - toY)) >= NEAR;
+		return Navigation.layer(y) == Navigation.layer(toY) && (Navigation.layer(y) != 0 || plane == 0 && toPlane == 0) && (plane != toPlane || Math.max(Math.abs(x - toX), Math.abs(y - toY)) >= NEAR);
 	}
 }
