@@ -41,11 +41,12 @@ public class WalkLineTest
 	{
 		WalkLine w = walk("3222,3218,0 3230,3230,0");
 		assertNull(w.problem());
-		assertNull("not there yet", w.end(3222, 3218));
-		assertArrayEquals(new int[] {3230, 3230, 0}, w.end(3229, 3230));
+		assertNull("not there yet", w.end(3222, 3218, 0));
+		assertArrayEquals(new int[] {3230, 3230, 0}, w.end(3229, 3230, 0));
+		assertNull("up the ladder the app is asked again", w.end(3229, 3230, 1));
 		WalkLine home = walk("3222,3218,0 3213,3424,0");
 		assertNull(home.problem());
-		assertNull("at the place itself nothing leads on", home.end(3213, 3424));
+		assertNull("at the place itself nothing leads on", home.end(3213, 3424, 0));
 	}
 
 	@Test
@@ -90,6 +91,7 @@ public class WalkLineTest
 		assertFalse("upstairs", WalkLine.fits(3222, 3218, 1, 3213, 3424, 0));
 		assertFalse("a dungeon from outside: its entrance comes first", WalkLine.fits(3222, 3218, 0, 3104, 9571, 0));
 		assertTrue("inside a dungeon", WalkLine.fits(3104, 9571, 0, 3117, 9640, 0));
+		assertTrue("Cam Torum lies on an upper floor", WalkLine.fits(1439, 9509, 1, 1433, 9632, 1));
 		assertFalse("a few steps away", WalkLine.fits(3222, 3218, 0, 3226, 3220, 0));
 	}
 }

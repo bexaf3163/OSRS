@@ -12,7 +12,9 @@ const dir = `${fileURLToPath(new URL('../..', import.meta.url))}src/data/generat
 const read = (file: string) => JSON.parse(readFileSync(dir + file, 'utf8'));
 const whole = read('worldRouting.json'), file = read('portals.json'), { below, ...world } = { ...whole, tunnels: [] };
 // The rifts of the Abyss lead to every altar, but nobody goes to an altar through the Wilderness mage.
-const walks = (rows: number[][]) => rows.filter(([x, y]) => !(x >= 3008 && x < 3072 && y >= 4800 && y < 4864));
+// Nor does anybody go to Dorgesh-Kaan through the Kalphite Lair.
+const AVOIDED = [[3008, 4800, 3071, 4863], [2711, 5206, 2711, 5207]];
+const walks = (rows: number[][]) => rows.filter(([x, y]) => !AVOIDED.some(([left, bottom, right, top]) => x >= left && x <= right && y >= bottom && y <= top));
 const caves = { ...below, links: walks(below.links), source: world.source };
 const free = await walkingMap(caves), surface = await walkingMap(world), portals = file.portals.map(fromRow);
 file.waysIn = waysIn(surface, free, await walkingMap({ ...caves, links: walks([...below.links, ...below.gated]) }), portals);

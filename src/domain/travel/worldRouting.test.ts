@@ -188,6 +188,11 @@ describe('the shipped map', async () => {
     expect(bends.length).toBeGreaterThan(3);
     expect(bends[bends.length - 1]).toMatchObject({ plane: 0 });
     expect(walkCorners(below, point(3222, 3218), point(3018, 9850))).toBeNull();
+    // Cam Torum lies on an upper floor. The entrance in its north opens with the quest, and the way out is free.
+    const torum = { x: 1439, y: 9509, plane: 1 }, moons = { x: 1433, y: 9632, plane: 1 };
+    expect(walkCorners(below, torum, moons)?.at(-1)).toEqual({ x: 1439, y: 9599, plane: 1 });
+    // The stairs of Dorgesh-Kaan: the walk ends at their foot.
+    expect(walkCorners(below, point(2747, 5374), { x: 2702, y: 5350, plane: 1 })?.at(-1)).toEqual(point(2721, 5358));
   });
   it('gives the training spots their real walk to the bank (npm run build-bank-walks)', () => {
     const spots = [...skillingJson.spots, ...trainersJson.trainers, ...processingJson.stations] as Parameters<typeof bankWalks>[1];

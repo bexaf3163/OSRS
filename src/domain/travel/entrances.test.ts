@@ -40,8 +40,9 @@ it('a trip starts in a cave whose way out is known, and never inside the right c
 });
 
 it('a cave no table leads to starts where its quest sent you last', () => {
-  // Perilous Moons: the antechamber behind Cam Torum. Rum Deal: Pirate Pete takes you to Braindeath Island.
-  expect(surfaceOf(at(1433, 9632))).toMatchObject({ x: 1436, y: 3129, known: true });
+  // Perilous Moons: the antechamber behind Cam Torum is on the map, on an upper floor.
+  expect(surfaceOf(at(1433, 9632))).toEqual({ x: 1435, y: 3128, inside: 119, known: true });
+  // Rum Deal: Pirate Pete takes you to Braindeath Island.
   expect(surfaceOf(at(2145, 5108))).toMatchObject({ x: 3680, y: 3537, known: true });
   // Rag and Bone Man III: the dream after another dream.
   expect(hasWayOut(at(3179, 5727))).toBe(false);

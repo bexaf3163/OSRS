@@ -327,11 +327,11 @@ final class PluginNavigation
 			return null;
 		}
 		if (walk != null && walk.getBends() != null && walk.leadsTo(nav.getX(), nav.getY())
-			&& (QuestWay.next(walk.getBends(), at.getX(), at.getY(), 0) != null || walk.end(at.getX(), at.getY()) != null))
+			&& (QuestWay.next(walk.getBends(), at.getX(), at.getY(), at.getPlane()) != null || walk.end(at.getX(), at.getY(), at.getPlane()) != null))
 		{
 			return drawn ? walk.getBends() : null;
 		}
-		if (!nav.equals(walkAskedTo) || walkAskedFrom.distanceTo2D(at) >= WalkLine.ASK_AGAIN)
+		if (!nav.equals(walkAskedTo) || walkAskedFrom.getPlane() != at.getPlane() || walkAskedFrom.distanceTo2D(at) >= WalkLine.ASK_AGAIN)
 		{
 			walkAskedTo = nav;
 			walkAskedFrom = at;
@@ -360,7 +360,7 @@ final class PluginNavigation
 		int[] to = way == null ? null : QuestWay.next(way, at.getX(), at.getY(), at.getPlane());
 		if (to == null && way != null && walk != null && way == walk.getBends())
 		{
-			to = walk.end(at.getX(), at.getY());
+			to = walk.end(at.getX(), at.getY(), at.getPlane());
 		}
 		WorldPoint before = bend;
 		bend = to == null ? null : new WorldPoint(to[0], to[1], to[2]);

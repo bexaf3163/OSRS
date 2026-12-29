@@ -11,6 +11,7 @@ import base64
 import json
 import re
 import zlib
+from array import array
 from collections import Counter
 from pathlib import Path
 from urllib.request import urlopen
@@ -26,6 +27,9 @@ def table(name):
 
 
 TRANSPORTS, SHORTCUTS = table('transports'), table('agility_shortcuts')
+QUESTS = json.loads((ROOT / 'src/data/authored/questStages.json').read_text(encoding='utf-8'))['quests']
+# An upper floor of a cave lies this far east of the ground floor for each floor up.
+LIFT = 4096
 
 # Regions 16 to 61 from west to east; the surface from 32 to 65 from south to north, caves and separate areas up to 199.
 WEST, EAST = 16, 62
@@ -55,8 +59,8 @@ def directed(rows):
     return sorted({min(r, r[2:] + r[:2]) if back(r) else r + (1,) for r in rows})
 
 
-def build(SOUTH, NORTH, surface):
-    """The walking bits and passages of a band of regions."""
+def walkable(SOUTH, NORTH, level, bands, grounds, water):
+    """The open steps of one floor, the land of each tile and the tiles of each land."""
     HEIGHT = (NORTH - SOUTH) * 64
     SIZE = (EAST - WEST) * 64 * HEIGHT
     known, block, north, east, wet = (bytearray(SIZE) for _ in range(5))
@@ -70,14 +74,6 @@ def build(SOUTH, NORTH, surface):
             (north if side & 1 else east)[x * HEIGHT + y] = 1
 
 
-    bands = {group: split(raw(5, group), maps[group]) for rx in range(WEST, EAST) for ry in range(SOUTH, NORTH) if (group := rx << 8 | ry) in maps}
-    grounds = {group: blocked_ground(files[0]) for group, files in bands.items() if files.get(0)}
-    # Ships sail on the sea, so its tiles are open. Its paints fill whole regions, which no land does.
-    water = set()
-    for ground, painted in grounds.values() if surface else ():
-        paints = Counter(paint for paint, closed in zip(painted[0], ground[0]) if paint not in (0, UNDERLAY) and not closed & 1)
-        if paints.total() >= SEA: water |= {paint for paint, tiles in paints.items() if tiles >= SEA_PAINT}
-    if surface: print('paints of the sea', sorted(water))
     for rx in range(WEST, EAST):
         for ry in range(SOUTH, NORTH):
             group = rx << 8 | ry
@@ -86,11 +82,12 @@ def build(SOUTH, NORTH, surface):
             for tile in range(4096):
                 at = (bx + (tile >> 6)) * HEIGHT + by + (tile & 63)
                 known[at] = 1
-                bridge = ground[1][tile] & 2
-                block[at] |= ground[1][tile] & 1 if bridge else ground[0][tile] & 1
-                wet[at] = not bridge and painted[0][tile] in water
+                floor = min(3, level + (ground[1][tile] >> 1 & 1))
+                # Upstairs a tile without paint is a hole.
+                block[at] |= ground[floor][tile] & 1 or level > 0 and not painted[floor][tile]
+                wet[at] = painted[floor][tile] in water
             for number, x, y, plane, shape, turn in objects(files[1]) if files.get(1) else ():
-                if plane != (1 if ground[1][x << 6 | y] & 2 else 0): continue
+                if plane != level + (ground[1][x << 6 | y] >> 1 & 1): continue
                 width, length, blocks, door = OBJECTS[number]
                 x, y = bx + x, by + y
                 if not blocks: continue
@@ -122,7 +119,7 @@ def build(SOUTH, NORTH, surface):
             edges[i] = (1 if i % HEIGHT < HEIGHT - 1 and free[i + 1] and not north[i] else 0) | (2 if i + HEIGHT < SIZE and free[i + HEIGHT] and not east[i] else 0)
 
     # The lands: tiny patches leave the map.
-    land, lands = [0] * SIZE, [[]]
+    land, lands = array('i', bytes(SIZE * 4)), [[]]
     for start in range(SIZE):
         if land[start] or not free[start]: continue
         land[start] = len(lands)
@@ -133,36 +130,53 @@ def build(SOUTH, NORTH, surface):
                     land[j] = len(lands)
                     tiles.append(j)
         lands.append(tiles)
+    return edges, land, lands
 
 
-    def standing(x, y):
+def build(SOUTH, NORTH, surface):
+    """The walking bits and passages of a band of regions."""
+    HEIGHT = (NORTH - SOUTH) * 64
+    SIZE = (EAST - WEST) * 64 * HEIGHT
+    bands = {group: split(raw(5, group), maps[group]) for rx in range(WEST, EAST) for ry in range(SOUTH, NORTH) if (group := rx << 8 | ry) in maps}
+    grounds = {group: blocked_ground(files[0]) for group, files in bands.items() if files.get(0)}
+    # Ships sail on the sea, so its tiles are open. Its paints fill whole regions, which no land does.
+    water = set()
+    for ground, painted in grounds.values() if surface else ():
+        paints = Counter(paint for paint, closed in zip(painted[0], ground[0]) if paint not in (0, UNDERLAY) and not closed & 1)
+        if paints.total() >= SEA: water |= {paint for paint, tiles in paints.items() if tiles >= SEA_PAINT}
+    if surface: print('paints of the sea', sorted(water))
+    floors = [walkable(SOUTH, NORTH, level, bands, grounds, water) for level in range(1 if surface else 4)]
+
+    def standing(x, y, level):
         """The open tile of a passage's end, or the one next to it."""
+        if level >= len(floors): return None
         for dx, dy in ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1)):
             a, c = x + dx - WEST * 64, y + dy - SOUTH * 64
-            if 0 <= a * HEIGHT + c < SIZE and 0 <= c < HEIGHT and land[a * HEIGHT + c]:
-                return x + dx, y + dy
+            if 0 <= a * HEIGHT + c < SIZE and 0 <= c < HEIGHT and floors[level][1][a * HEIGHT + c]:
+                return x + dx + level * LIFT, y + dy
         return None
 
-
     links, gated = set(MORE) if surface else set(), set()
+    # Where people stand: an upper floor without them is a roof.
+    stood = [standing(*line['at']) for quest in QUESTS.values() for stage in quest['stages'] for line in stage['do'] if line.get('at')]
     for row in (TRANSPORTS + '\n' + SHORTCUTS if surface else TRANSPORTS).splitlines():
         cells = [c.strip() for c in row.split('\t')] + [''] * 8
-        ends = [re.fullmatch(r'(\d+) (\d+) 0', c) for c in cells[:2]]
+        ends = [re.fullmatch(r'(\d+) (\d+) (\d)', c) for c in cells[:2]]
         if row.startswith('#') or not all(ends): continue
-        (ax, ay), (bx, by) = ((int(m[1]), int(m[2])) for m in ends)
-        if any(not SOUTH * 64 <= y < NORTH * 64 for y in (ay, by)): continue
+        (ax, ay, ap), (bx, by, bp) = (map(int, m.groups()) for m in ends)
+        a, b = standing(ax, ay, ap), standing(bx, by, bp)
+        stood += [a, b]
         # Ladders and tunnels between two caves lead as far as they like.
         if surface and max(abs(ax - bx), abs(ay - by)) > MAX_PASSAGE and not cells[2].startswith('Follow '): continue
-        a, b = standing(ax, ay), standing(bx, by)
         if a and b and a != b: (gated if any(cells[3:8]) and 'Elkoy' not in cells[2] else links).add(a + b)
 
-
     def number(x, y):
-        return land[(x - WEST * 64) * HEIGHT + y - SOUTH * 64]
+        level, x = divmod(x, LIFT)
+        return level, floors[level][1][(x - WEST * 64) * HEIGHT + y - SOUTH * 64]
 
-
-    def unseen_door(n, tiles):
+    def unseen_door(level, n, tiles):
         """Opens the thinnest wall between a closed room and the largest land around it."""
+        edges, land, lands = floors[level]
         best = None
         for i in tiles:
             for step in (1, -1, HEIGHT, -HEIGHT):
@@ -177,29 +191,29 @@ def build(SOUTH, NORTH, surface):
             edges[at] |= 1 if abs(step) == 1 else 2
         return True
 
-
-    joined = {n for ax, ay, bx, by in links | gated for n in (number(ax, ay), number(bx, by))}
-    joined |= {n for n, tiles in enumerate(lands) if 0 < len(tiles) < ROOM and n not in joined and unseen_door(n, tiles)}
-    for n, tiles in enumerate(lands):
-        if len(tiles) < MIN_LAND and n not in joined:
-            for i in tiles: edges[i] = 0
-
+    joined = {number(*end) for ax, ay, bx, by in links | gated for end in ((ax, ay), (bx, by))}
+    used = joined | {number(*end) for end in stood if end}
     regions, bits = [], bytearray()
-    for rx in range(WEST, EAST):
-        for ry in range(SOUTH, NORTH):
-            out = bytearray(1024)
-            for tile in range(4096):
-                out[tile >> 2] |= edges[((rx - WEST) * 64 + (tile & 63)) * HEIGHT + (ry - SOUTH) * 64 + (tile >> 6)] << (tile & 3) * 2
-            if any(out):
-                regions.append(rx << 8 | ry)
-                bits += out
+    for level, (edges, land, lands) in enumerate(floors):
+        joined |= {(level, n) for n, tiles in enumerate(lands) if 0 < len(tiles) < ROOM and (level, n) not in joined and unseen_door(level, n, tiles)}
+        for n, tiles in enumerate(lands):
+            if (level, n) not in used if level else len(tiles) < MIN_LAND and (level, n) not in joined:
+                for i in tiles: edges[i] = 0
+        for rx in range(WEST, EAST):
+            for ry in range(SOUTH, NORTH):
+                out = bytearray(1024)
+                for tile in range(4096):
+                    out[tile >> 2] |= edges[((rx - WEST) * 64 + (tile & 63)) * HEIGHT + (ry - SOUTH) * 64 + (tile >> 6)] << (tile & 3) * 2
+                if any(out):
+                    regions.append(rx + level * (LIFT >> 6) << 8 | ry)
+                    bits += out
     print(f'{len(regions)} regions, {len(links)} passages, {len(gated)} with a requirement')
     return {'regions': regions, 'links': directed(links), 'gated': directed(gated), 'bits': pack(bits)}
 
 
 out = {'source': {'game': 'Map files of the installed game, two walking bits a tile', 'revision': str(revision),
                   'passages': 'Skretzo/shortest-path transports.tsv (BSD 2-Clause)'},
-       'coverage': 'Ground floor of the surface and, in `below`, of the caves and separate areas; doors count as open; passages with a requirement are listed apart, instances are left out',
+       'coverage': f'Ground floor of the surface and, in `below`, every floor of the caves and separate areas, an upper one {LIFT} tiles east for each floor up; doors count as open; passages with a requirement are listed apart, instances are left out',
        **build(*SURFACE, True), 'below': build(*BELOW, False)}
 target = ROOT / 'src/data/generated/worldRouting.json'
 # The monsters come from the Wiki (npm run build-hostiles).

@@ -5,7 +5,7 @@ import { layerOf, squareOf, type Portal } from './portals.ts';
 /** The walking map: 2 bits a tile (north open, east open), 1,024 bytes a region of 64 by 64 tiles. */
 export interface CollisionSubset {
   source: { revision: string };
-  /** Region numbers (x * 256 + y), in the order of `bits`. */
+  /** Region numbers (x * 256 + y), in the order of `bits`. An upper floor of a cave lies 64 regions east for each floor up. */
   regions: readonly number[];
   bits: Uint8Array;
   /** Free passages that are no plain step: stiles, rope bridges, the Shantay Pass. [x, y, x, y], both ways; a 1 at the end is one way (a slide). */
@@ -43,13 +43,13 @@ export function collisionSubset(data: CollisionSubset) {
   // Tiles are numbered region by region: 4,096 each, a column of 64 after the other. -1 is off the map.
   const slots = new Int16Array(65_536).fill(-1), size = data.regions.length * 4096;
   data.regions.forEach((region, slot) => { slots[region] = slot; });
-  const index = (x: number, y: number) => {
-    const slot = slots[(x >> 6) * 256 + (y >> 6)];
+  const index = (x: number, y: number, plane = 0) => {
+    const slot = slots[((x >> 6) + plane * 64) * 256 + (y >> 6)];
     return slot < 0 ? -1 : slot * 4096 + (x & 63) * 64 + (y & 63);
   };
   const pointOf = (tile: number): WorldPoint => {
     const region = data.regions[tile >> 12];
-    return { x: (region >> 8) * 64 + (tile >> 6 & 63), y: (region & 255) * 64 + (tile & 63), plane: 0 };
+    return { x: (region >> 8 & 63) * 64 + (tile >> 6 & 63), y: (region & 255) * 64 + (tile & 63), plane: region >> 14 };
   };
   const moves = DELTAS.map(([dx, dy]) => dx * 64 + dy);
   /** The tile one step away in a direction of DELTAS, also across the border of a region. */
@@ -57,7 +57,7 @@ export function collisionSubset(data: CollisionSubset) {
   const beside = (tile: number, i: number) => {
     if (inner(tile)) return tile + moves[i];
     const p = pointOf(tile);
-    return index(p.x + DELTAS[i][0], p.y + DELTAS[i][1]);
+    return index(p.x + DELTAS[i][0], p.y + DELTAS[i][1], p.plane);
   };
   const edges = new Uint8Array(size);
   for (let slot = 0; slot < data.regions.length; slot++) for (let tile = 0; tile < 4096; tile++) {
@@ -167,10 +167,12 @@ export function collisionSubset(data: CollisionSubset) {
     holes.set(b, [...holes.get(b) ?? [], [a, steps]]);
   }
   /** Lands joined by passages with a requirement carry one group number. */
-  const everyWay = new Map(links);
+  const everyWay = new Map(links), slides = (data.links ?? []).filter(row => row[4]);
   for (const [ax, ay, bx, by, oneWay] of data.gated ?? []) {
+    // The locked way back of a slide lies on one land with it.
+    const back = slides.some(([x, y, toX, toY]) => near({ x, y }, { x: bx, y: by }, MOUTH) && near({ x: toX, y: toY }, { x: ax, y: ay }, MOUTH));
     for (const [from, to] of oneWay ? [[index(ax, ay), index(bx, by)]] : [[index(ax, ay), index(bx, by)], [index(bx, by), index(ax, ay)]]) {
-      if (land[from] === land[to]) continue;
+      if (land[from] === land[to] && !back) continue;
       everyWay.set(from, [...everyWay.get(from) ?? [], to]);
       into.set(to, [...into.get(to) ?? [], from]);
       edges[from] |= LINKED;
@@ -180,7 +182,7 @@ export function collisionSubset(data: CollisionSubset) {
   }
   return {
     source: `Walking map ${data.source.revision}`,
-    covers: (p: WorldPoint) => p.plane === 0 && Number.isInteger(p.x) && Number.isInteger(p.y) && slots[(p.x >> 6) * 256 + (p.y >> 6)] >= 0,
+    covers: (p: WorldPoint) => Number.isInteger(p.x) && Number.isInteger(p.y) && index(p.x, p.y, p.plane) >= 0,
     index, pointOf, flood, depth, land, everyWay,
     /** The tile one step nearer to the start of the last flood, and its direction: the one of the step before where it can be. */
     back(tile: number, before: number): [tile: number, direction: number] {
@@ -196,9 +198,9 @@ export function collisionSubset(data: CollisionSubset) {
     /** The doors of the guilds that hold none of these places. */
     guildDoors: (places: readonly { x: number; y: number }[]): number[] => GUILDS.filter(([left, bottom, right, top]) => (
       !places.some(p => p.x >= left && p.x <= right && p.y >= bottom && p.y <= top))).flatMap(([left, , , , ...doors]) => doors.map(y => index(left, y))).filter(tile => tile >= 0),
-    canStep(x: number, y: number, dx: number, dy: number): boolean {
+    canStep(x: number, y: number, dx: number, dy: number, plane = 0): boolean {
       const i = DELTAS.findIndex(([ex, ey]) => ex === dx && ey === dy);
-      const tile = index(x, y);
+      const tile = index(x, y, plane);
       return i >= 0 && tile >= 0 && (steps[tile] & (1 << i)) !== 0;
     },
   };
@@ -215,13 +217,13 @@ export async function walkingMap(file: Omit<CollisionSubset, 'bits'> & { bits: s
 /** The tile outdoors that a place is reached from: the ground floor below it, or the ground above a dungeon. */
 const surfaceTile = (p: WorldPoint): WorldPoint => ({ x: p.x, y: isUnderground(p) ? p.y - 6400 : p.y, plane: 0 });
 
-/** The open tiles nearest to a place, all at one distance. */
+/** The open tiles nearest to a place, all at one distance. Above ground that is on the ground floor. */
 function around(topology: SurfaceTopology, p: WorldPoint) {
   for (let r = 0; r <= REACH; r++) {
     const ring: number[] = [];
     for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) {
-      const q = { x: p.x + dx, y: p.y + dy, plane: 0 };
-      if (Math.max(Math.abs(dx), Math.abs(dy)) === r && topology.covers(q) && topology.land[topology.index(q.x, q.y)]) ring.push(topology.index(q.x, q.y));
+      const q = { x: p.x + dx, y: p.y + dy, plane: layerOf(p.y) ? p.plane : 0 };
+      if (Math.max(Math.abs(dx), Math.abs(dy)) === r && topology.covers(q) && topology.land[topology.index(q.x, q.y, q.plane)]) ring.push(topology.index(q.x, q.y, q.plane));
     }
     if (ring.length) return { gap: r, ring };
   }
@@ -324,28 +326,32 @@ export function walkCorners(topology: SurfaceTopology, from: WorldPoint, to: Wor
     else noticed.clear();
   }
   const walk = tiles.map(topology.pointOf);
+  if (walk.length === 1) return null;
   /** Whether the straight line the game draws between two tiles crosses no wall. */
   const clear = (a: WorldPoint, b: WorldPoint) => {
+    if (a.plane !== b.plane) return false;
     const dx = b.x - a.x, dy = b.y - a.y, n = Math.max(Math.abs(dx), Math.abs(dy));
     for (let k = 0, x = a.x, y = a.y; k < n; k++) {
       const nx = a.x + Math.round(dx * (k + 1) / n), ny = a.y + Math.round(dy * (k + 1) / n);
-      if (!topology.canStep(x, y, nx - x, ny - y) || noticed.has(topology.index(nx, ny))) return false;
+      if (!topology.canStep(x, y, nx - x, ny - y, a.plane) || noticed.has(topology.index(nx, ny, a.plane))) return false;
       x = nx; y = ny;
     }
     return true;
   };
   const corners = [walk[0]];
   for (let i = 1; i < walk.length && corners.length < MAX_CORNERS; i++) {
-    if (!near(walk[i], walk[i - 1], JUMP) || topology.throughCave(tiles[i - 1], tiles[i])) break;
+    if (walk[i].plane !== walk[i - 1].plane || !near(walk[i], walk[i - 1], JUMP) || topology.throughCave(tiles[i - 1], tiles[i])) break;
     if (i + 1 === walk.length || !clear(corners[corners.length - 1], walk[i + 1])) corners.push(walk[i]);
   }
-  return corners;
+  // On a ladder's own tile the line is that tile.
+  return corners.length > 1 ? corners : [walk[0], walk[0]];
 }
 
 /** The monsters beside a walk that the way around could not avoid; null for none. Those at its ends are no surprise, nor more of the kind at the target. */
 export function foesOnWalk(corners: readonly WorldPoint[], to: WorldPoint, foes: readonly Foe[]): FoesOnWalk | null {
   const there = new Set(foes.filter(foe => near(foe, to, AT_THE_END)).map(foe => foe.name));
-  const passing = foes.filter(foe => !near(foe, corners[0], AT_THE_END) && !there.has(foe.name)), met = new Map<string, number>();
+  // The marks are those of the ground floor.
+  const passing = corners[0].plane ? [] : foes.filter(foe => !near(foe, corners[0], AT_THE_END) && !there.has(foe.name)), met = new Map<string, number>();
   let steps = 0, last = 0;
   for (let i = 1; i < corners.length; i++) {
     const a = corners[i - 1], b = corners[i], n = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y));
@@ -421,14 +427,14 @@ export function waysIn(surface: SurfaceTopology, caves: SurfaceTopology, gated: 
   const ground = new Map<number, number>();
   for (const land of surface.land) ground.set(land, (ground.get(land) ?? 0) + 1);
   const holes = portals.filter(way => {
-    const from = !layerOf(way.y) && layerOf(way.toY) && way.toPlane === 0 ? around(surface, { ...way, plane: 0 }) : null;
+    const from = !layerOf(way.y) && layerOf(way.toY) ? around(surface, { ...way, plane: 0 }) : null;
     return from && ground.get(surface.land[from.ring[0]])! >= MIN_GROUND;
   });
   const hole = new Int16Array(caves.depth.length).fill(-1), walk = new Uint16Array(hole.length).fill(65_535);
   for (const [map, open] of [[caves, holes.filter(way => !way.req)], [gated, holes]] as const) {
     const known = hole.slice();
     for (const way of open) {
-      const to = around(map, { x: way.toX, y: way.toY, plane: 0 });
+      const to = around(map, { x: way.toX, y: way.toY, plane: way.toPlane });
       if (!to) continue;
       map.flood(to.ring);
       const extra = inWilderness(way) ? LAST_CHOICE : 0, at = holes.indexOf(way);
@@ -462,16 +468,16 @@ const CRANDOR = { x: 2834, y: 3258 };
 /** The free ways through a cave between two lands, the shortest for each pair: [x, y, x, y, steps]. `surface` has no tunnels yet, `locked` are the doors below that need something. */
 export function tunnelsOf(surface: SurfaceTopology, caves: SurfaceTopology, portals: readonly Portal[], locked: readonly (readonly number[])[]): number[][] {
   const shut = locked.filter(isDoor).map(([x, y]) => caves.index(x, y));
-  const mouth = (map: SurfaceTopology, p: { x: number; y: number }) => {
-    const spot = around(map, { x: p.x, y: p.y, plane: 0 });
+  const mouth = (map: SurfaceTopology, p: WorldPoint) => {
+    const spot = around(map, p);
     return spot && spot.gap <= MOUTH ? spot.ring[0] : -1;
   };
-  const free = portals.filter(way => !way.req && !way.plane && !way.toPlane).map(way => ({ way, down: !layerOf(way.y) && layerOf(way.toY) > 0, up: layerOf(way.y) > 0 && !layerOf(way.toY) }));
+  const free = portals.filter(way => !way.req && (layerOf(way.y) || !way.plane) && (layerOf(way.toY) || !way.toPlane)).map(way => ({ way, down: !layerOf(way.y) && layerOf(way.toY) > 0, up: layerOf(way.y) > 0 && !layerOf(way.toY) }));
   const outs = free.filter(({ way, up }) => up && !inWilderness({ x: way.toX, y: way.toY }) && !near({ x: way.toX, y: way.toY }, CRANDOR, REACH))
-    .map(({ way }) => ({ from: mouth(caves, way), to: mouth(surface, { x: way.toX, y: way.toY }) })).filter(out => out.from >= 0 && out.to >= 0);
+    .map(({ way }) => ({ from: mouth(caves, way), to: mouth(surface, { x: way.toX, y: way.toY, plane: 0 }) })).filter(out => out.from >= 0 && out.to >= 0);
   const best = new Map<string, number[]>();
   for (const { way, down } of free) {
-    const hole = down && !inWilderness(way) && !near(way, CRANDOR, REACH) ? mouth(surface, way) : -1, inside = hole < 0 ? -1 : mouth(caves, { x: way.toX, y: way.toY });
+    const hole = down && !inWilderness(way) && !near(way, CRANDOR, REACH) ? mouth(surface, way) : -1, inside = hole < 0 ? -1 : mouth(caves, { x: way.toX, y: way.toY, plane: way.toPlane });
     if (inside < 0) continue;
     caves.flood([inside], [], undefined, shut);
     for (const out of outs) {
@@ -496,8 +502,7 @@ export function caveRooms(caves: SurfaceTopology, portals: readonly Portal[]): [
   const rooms = new Map<number, [number[], number[]]>();
   portals.forEach((way, row) => {
     if (!layerOf(way.y)) return;
-    // An exit on an upper floor belongs to the room below it.
-    const ring = way.plane ? undefined : around(caves, { ...way })?.ring.map(tile => caves.land[tile]);
+    const ring = around(caves, way)?.ring.map(tile => caves.land[tile]);
     for (const land of new Set(ring ?? [roomOf.get(squareOf(way)) ?? 0])) if (land) rooms.set(land, [[...(rooms.get(land)?.[0] ?? []), row], []]);
   });
   for (const [square, land] of [...roomOf].sort((a, b) => a[0] - b[0])) rooms.get(land)?.[1].push(square);

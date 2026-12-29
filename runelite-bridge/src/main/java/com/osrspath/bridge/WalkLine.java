@@ -63,15 +63,15 @@ class WalkLine
 	}
 
 	/** At a ladder or tunnel on the way, whose other end is far from the place itself: the arrow stays there. */
-	int[] end(int x, int y)
+	int[] end(int x, int y, int plane)
 	{
 		int[] last = bends[bends.length - 1];
-		return leadsTo(last[0], last[1]) || Math.max(Math.abs(last[0] - x), Math.abs(last[1] - y)) > 2 ? null : last;
+		return leadsTo(last[0], last[1]) || last[2] != plane || Math.max(Math.abs(last[0] - x), Math.abs(last[1] - y)) > 2 ? null : last;
 	}
 
-	/** Whether the app's map can answer: both ends on the ground floor of the surface or of the caves, and not side by side. */
+	/** Whether the app's map can answer: both ends on the ground floor of the surface or on any floor of the caves, and not side by side. */
 	static boolean fits(int x, int y, int plane, int toX, int toY, int toPlane)
 	{
-		return plane == 0 && toPlane == 0 && Navigation.layer(y) == Navigation.layer(toY) && Math.max(Math.abs(x - toX), Math.abs(y - toY)) >= NEAR;
+		return Navigation.layer(y) == Navigation.layer(toY) && (Navigation.layer(y) != 0 || plane == 0 && toPlane == 0) && Math.max(Math.abs(x - toX), Math.abs(y - toY)) >= NEAR;
 	}
 }
