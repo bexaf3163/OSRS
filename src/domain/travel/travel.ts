@@ -493,9 +493,9 @@ export function readyTeleports(inp: Omit<ReachInput, 'from'>): { via: string; de
       const spell = TELEPORTS.find((t) => t.id === tb.spell);
       if (spell && open(spell) && count(inp.carried, [tb.item]) > 0) ready.push({ via: `${tb.item} tablet`, dest: spell.dest });
     }
-    for (const it of NET.items) if (count(inp.carried, it.names) > 0) {
-      for (const dest of it.dests) if (open(dest)) ready.push({ via: heldName(it, inp as TravelInput), dest });
-    }
+  }
+  if (inp.carried) for (const it of NET.items) if ((inp.members === true || it.free) && count(inp.carried, it.names) > 0) {
+    for (const dest of it.dests) if (open(dest)) ready.push({ via: heldName(it, inp as TravelInput), dest });
   }
   return ready;
 }
@@ -649,7 +649,7 @@ function withPreparation(o: TravelOption, inp: TravelInput, direct: number, rest
  */
 function itemTeleportOptions(inp: TravelInput, direct: number): TravelOption[] {
   const out: TravelOption[] = [];
-  const entries: { id: string; item: string; title: string; dest: Teleport['dest']; note?: string; plain: boolean; charges?: Teleport['charges']; stop?: StopCondition }[] = [];
+  const entries: { id: string; item: string; title: string; dest: Teleport['dest']; note?: string; plain: boolean; free?: true; charges?: Teleport['charges']; stop?: StopCondition }[] = [];
   // Teleport tablets are members' items (the wiki's item cards): on a known free-to-play account they are not offered, in the bag or to buy.
   for (const tb of inp.members === false ? [] : NET.tablets) {
     const spell = TELEPORTS.find((t) => t.id === tb.spell);
@@ -660,11 +660,12 @@ function itemTeleportOptions(inp: TravelInput, direct: number): TravelOption[] {
     if (t.kind === 'item' && t.items?.length) entries.push({ id: t.id, item: t.items[0], title: t.name, dest: t.dest, plain: false, ...(t.note ? { note: t.note } : {}), ...(t.charges ? { charges: t.charges } : {}) });
   }
   // A ring or a necklace goes to the landing nearest the target; one that is not sold is offered only when the player has it.
-  for (const it of inp.members === false ? [] : NET.items) {
+  for (const it of NET.items) {
+    if (inp.members === false && !it.free) continue;
     const item = heldName(it, inp);
     if (!it.traded && !(inp.carried && count(inp.carried, [item]) > 0) && !inp.bank?.get(nameKey(item))) continue;
     const dest = it.dests.filter((d) => !closed(inp, d)).sort((a, b) => leg(inp, a, inp.to) - leg(inp, b, inp.to))[0];
-    if (dest) entries.push({ id: it.id, item, title: `${item} → ${dest.label}`, dest, plain: true, stop: dest });
+    if (dest) entries.push({ id: it.id, item, title: `${item} → ${dest.label}`, dest, plain: true, stop: dest, ...(it.free ? { free: it.free } : {}) });
   }
   for (const e of entries) {
     const tail = leg(inp, e.dest, inp.to);
@@ -674,8 +675,8 @@ function itemTeleportOptions(inp: TravelInput, direct: number): TravelOption[] {
       // The Chronicle in the bag is already in the plain teleport list.
       if (e.plain) {
         out.push({ id: e.id, title: e.title, legs: [{ kind: 'teleport', label: `${e.item} → ${e.dest.label}`, tiles: 0 }, { kind: 'walk', label: 'then on foot', tiles: tail }],
-          walkTiles: tail, availability: inp.members === true && quest.every((q) => q.ok) ? 'ready' : 'maybe', needs: [{ text: `${e.item} in the bag`, ok: true }, ...quest,
-            ...(inp.members === true ? [] : [{ text: 'a members account', ok: null }])] });
+          walkTiles: tail, availability: (inp.members === true || e.free) && quest.every((q) => q.ok) ? 'ready' : 'maybe', needs: [{ text: `${e.item} in the bag`, ok: true }, ...quest,
+            ...(inp.members === true || e.free ? [] : [{ text: 'a members account', ok: null }])] });
       }
       continue;
     }

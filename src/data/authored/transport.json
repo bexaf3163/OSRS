@@ -91,6 +91,35 @@
       }
     }
   ],
+  "items": [
+    { "id": "skull-sceptre", "names": ["Skull sceptre (i)", "Skull sceptre"], "traded": false, "free": true, "dests": [{ "x": 3081, "y": 3421, "plane": 0, "label": "Barbarian Village" }] },
+    { "id": "ardougne-cloak", "names": ["Ardougne cloak 4", "Ardougne cloak 3", "Ardougne cloak 2", "Ardougne cloak 1"], "traded": false, "dests": [{ "x": 2607, "y": 3221, "plane": 0, "label": "the Ardougne Monastery" }] },
+    { "id": "explorers-ring", "names": ["Explorer's ring 4", "Explorer's ring 3"], "traded": false, "dests": [{ "x": 3052, "y": 3291, "plane": 0, "label": "the cabbage field south of Falador" }] },
+    { "id": "morytania-legs", "names": ["Morytania legs 4", "Morytania legs 3"], "traded": false, "dests": [{ "x": 3482, "y": 3230, "plane": 0, "label": "Burgh de Rott" }] },
+    { "id": "desert-amulet", "names": ["Desert amulet 4"], "traded": false, "dests": [{ "x": 3426, "y": 2927, "plane": 0, "label": "Nardah" }] },
+    { "id": "western-banner", "names": ["Western banner 4"], "traded": false, "dests": [{ "x": 2332, "y": 3681, "plane": 0, "label": "the Piscatoris Fishing Colony" }] },
+    { "id": "fremennik-sea-boots", "names": ["Fremennik sea boots 4"], "traded": false, "dests": [{ "x": 2643, "y": 3675, "plane": 0, "label": "Rellekka" }] },
+    { "id": "radas-blessing", "names": ["Rada's blessing 4", "Rada's blessing 3"], "traded": false, "dests": [{ "x": 1554, "y": 3461, "plane": 0, "label": "the Kourend Woodland" }] },
+    { "id": "quest-point-cape", "names": ["Quest point cape (t)", "Quest point cape"], "traded": false, "dests": [{ "x": 2729, "y": 3348, "plane": 0, "label": "the Legends' Guild" }] },
+    { "id": "crafting-cape", "names": ["Crafting cape(t)", "Crafting cape"], "traded": false, "dests": [{ "x": 2931, "y": 3286, "plane": 0, "label": "the Crafting Guild" }] },
+    { "id": "royal-seed-pod", "names": ["Royal seed pod"], "traded": false, "dests": [{ "x": 2465, "y": 3495, "plane": 0, "label": "the Grand Tree" }] },
+    { "id": "enchanted-lyre", "names": ["Enchanted lyre(i)", "Enchanted lyre(5)", "Enchanted lyre(4)", "Enchanted lyre(3)", "Enchanted lyre(2)", "Enchanted lyre(1)"], "traded": false, "dests": [{ "x": 2662, "y": 3644, "plane": 0, "label": "Rellekka" }] },
+    { "id": "xerics-talisman", "names": ["Xeric's talisman"], "traded": false, "dests": [{ "x": 1579, "y": 3530, "plane": 0, "label": "Xeric's Lookout" }, { "x": 1752, "y": 3566, "plane": 0, "label": "Xeric's Glade" }, { "x": 1504, "y": 3815, "plane": 0, "label": "Xeric's Inferno" }, { "x": 1644, "y": 3673, "plane": 0, "label": "Xeric's Heart" }] },
+    { "id": "kharedsts-memoirs", "names": ["Kharedst's memoirs", "Book of the dead"], "traded": false, "dests": [{ "x": 1714, "y": 3611, "plane": 0, "label": "Hosidius", "quest": "The Depths of Despair" }, { "x": 1803, "y": 3748, "plane": 0, "label": "Port Piscarilius", "quest": "The Queen of Thieves" }, { "x": 1478, "y": 3576, "plane": 0, "label": "Shayzien", "quest": "Tale of the Righteous" }, { "x": 1544, "y": 3761, "plane": 0, "label": "Lovakengj", "quest": "The Forsaken Tower" }, { "x": 1681, "y": 3746, "plane": 0, "label": "Arceuus", "quest": "The Ascent of Arceuus" }] },
+    { "id": "slayer-ring", "names": ["Slayer ring (eternal)", "Slayer ring (8)", "Slayer ring (7)", "Slayer ring (6)", "Slayer ring (5)", "Slayer ring (4)", "Slayer ring (3)", "Slayer ring (2)", "Slayer ring (1)"], "traded": false, "dests": [{ "x": 2431, "y": 3422, "plane": 0, "label": "Stronghold Slayer Cave" }, { "x": 3421, "y": 3537, "plane": 0, "label": "Slayer Tower" }] },
+    { "id": "nardah-teleport", "names": ["Nardah teleport"], "traded": true, "dests": [{ "x": 3419, "y": 2917, "plane": 0, "label": "Nardah" }] },
+    { "id": "digsite-teleport", "names": ["Digsite teleport"], "traded": true, "dests": [{ "x": 3325, "y": 3412, "plane": 0, "label": "the Digsite" }] },
+    { "id": "feldip-hills-teleport", "names": ["Feldip hills teleport"], "traded": true, "dests": [{ "x": 2541, "y": 2925, "plane": 0, "label": "the Feldip Hills" }] },
+    { "id": "lunar-isle-teleport", "names": ["Lunar isle teleport"], "traded": true, "dests": [{ "x": 2094, "y": 3913, "plane": 0, "label": "Lunar Isle", "quest": "Lunar Diplomacy" }] },
+    { "id": "mortton-teleport", "names": ["Mort'ton teleport"], "traded": true, "dests": [{ "x": 3488, "y": 3288, "plane": 0, "label": "Mort'ton", "quest": "Priest in Peril" }] },
+    { "id": "pest-control-teleport", "names": ["Pest control teleport"], "traded": true, "dests": [{ "x": 2658, "y": 2659, "plane": 0, "label": "the Void Knights' Outpost" }] },
+    { "id": "piscatoris-teleport", "names": ["Piscatoris teleport"], "traded": true, "dests": [{ "x": 2339, "y": 3649, "plane": 0, "label": "Piscatoris" }] },
+    { "id": "tai-bwo-wannai-teleport", "names": ["Tai bwo wannai teleport"], "traded": true, "dests": [{ "x": 2789, "y": 3066, "plane": 0, "label": "Tai Bwo Wannai", "quest": "Tai Bwo Wannai Trio" }] },
+    { "id": "iorwerth-camp-teleport", "names": ["Iorwerth camp teleport"], "traded": true, "dests": [{ "x": 2194, "y": 3258, "plane": 0, "label": "the Iorwerth Camp", "quest": "Regicide" }] },
+    { "id": "mos-leharmless-teleport", "names": ["Mos le'harmless teleport"], "traded": true, "dests": [{ "x": 3701, "y": 2996, "plane": 0, "label": "Mos Le'Harmless", "quest": "Cabin Fever" }] },
+    { "id": "lumberyard-teleport", "names": ["Lumberyard teleport"], "traded": true, "dests": [{ "x": 3302, "y": 3487, "plane": 0, "label": "the Lumber Yard" }] },
+    { "id": "zul-andra-teleport", "names": ["Zul-andra teleport"], "traded": true, "dests": [{ "x": 2196, "y": 3056, "plane": 0, "label": "Zul-Andra", "quest": "Regicide" }] }
+  ],
   "minigames": [
     { "id": "minigame-burthorpe", "kind": "minigame", "name": "Minigame Teleport (Burthorpe Games Room)", "dest": { "x": 2899, "y": 3553, "plane": 0, "label": "Burthorpe" }, "castSeconds": 15 },
     { "id": "minigame-castle-wars", "kind": "minigame", "name": "Minigame Teleport (Castle Wars)", "dest": { "x": 2442, "y": 3093, "plane": 0, "label": "Castle Wars" }, "castSeconds": 15 },
@@ -1177,6 +1206,7 @@
       "Edgeville Monastery": "Monastery",
       "Grand Exchange entrance": "Grand Exchange",
       "Falador Park": "Falador",
+      "Port Piscarilius": "Piscarilius",
       "Karamja Shipyard": "Shipyard"
     },
     "ringLog": {

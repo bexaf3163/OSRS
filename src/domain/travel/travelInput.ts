@@ -39,7 +39,8 @@ export function transportWatch(mode: GameMode): string[] {
   // The Cowbell amulet (free-to-play): the bag and the bank are counted like the other teleport items; empty or charged comes from the item id.
   if (TRANSPORT.cowbell) out.add(TRANSPORT.cowbell.item);
   // Tablets are members' items: a free-to-play account is not asked about them.
-  if (mode === 'members') for (const name of [...NET.tablets.map((t) => t.item), ...NET.items.flatMap((t) => t.names)]) out.add(name);
+  if (mode === 'members') for (const tablet of NET.tablets) out.add(tablet.item);
+  for (const item of NET.items) if (mode === 'members' || item.free) for (const name of item.names) out.add(name);
   return [...out];
 }
 

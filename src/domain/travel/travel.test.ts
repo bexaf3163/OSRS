@@ -55,6 +55,18 @@ describe('how to get there', () => {
     expect(varrock!.legs.at(-1)!.tiles).toBe(2 * dist(TRANSPORT.teleports.find((t) => t.id === 'varrock-teleport')!.dest, base.to));
   });
 
+  it('uses the teleport items of diaries, quests and scrolls that the player has', () => {
+    const cape = (over: Partial<TravelInput>) => travelOptions(input({ from: at(3165, 3487), to: at(2729, 3340), members: true, carried: bag(['Quest point cape', 1]), bankSeen: true, minigameCooldownSec: 600, ...over }));
+    expect(cape({})[0]).toMatchObject({ id: 'quest-point-cape', availability: 'ready' });
+    expect(cape({ carried: [] }).some((o) => o.id.startsWith('quest-point-cape'))).toBe(false);
+    const memoirs = (questsDone: string[]) => travelOptions(input({ from: at(3165, 3487), to: at(1714, 3611), members: true, carried: bag(["Kharedst's memoirs", 1]), bankSeen: true, questsDone })).find((o) => o.id === 'kharedsts-memoirs')?.legs[0].label;
+    expect(memoirs(['The Depths of Despair'])).toMatch(/Hosidius/);
+    expect(memoirs([])).toBeUndefined();
+    // The Skull sceptre is the one of them for a free account.
+    const free = (name: string) => travelOptions(input({ from: at(3222, 3218), to: at(3081, 3415), members: false, carried: bag([name, 1]), bankSeen: true }))[0];
+    expect(free('Skull sceptre')).toMatchObject({ id: 'skull-sceptre', availability: 'ready' });
+    expect(free('Quest point cape').id).not.toBe('quest-point-cape');
+  });
   it('offers the free teleports to minigames, when their levels, quests and cooldown allow', () => {
     const trip = (over: Partial<TravelInput>) => travelOptions(input({ from: at(3165, 3487), to: at(2660, 3170), members: true, levels: { fishing: 15 }, carried: [], bankSeen: true, ...over }));
     const best = trip({});

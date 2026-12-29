@@ -25,7 +25,7 @@ export interface Teleport {
   check?: string;
 }
 /** A teleport item (a ring, a necklace, a quest reward): its names, the most charges first, and where it lands. */
-export interface TeleportItem { id: string; names: string[]; traded: boolean; dests: (Point & StopCondition & { label: string })[] }
+export interface TeleportItem { id: string; names: string[]; traded: boolean; /** A free account can use it too. */ free?: true; dests: (Point & StopCondition & { label: string })[] }
 
 export interface CanoeStation { id: string; name: string; x: number; y: number; plane: number; wakaOnly?: boolean; /** The station attendant (River Dougne). */ npc?: string }
 
@@ -107,7 +107,8 @@ export interface CharterPort extends StopCondition { id: string; name: string; x
 export interface Tablet { id: string; item: string; spell: string }
 
 /** Fairy rings, charter ports with the fare table and the teleport tablets: generated from the wiki by scripts/data/build-transport-net.ts. */
-export const NET = netJson as unknown as {
+/** The generated networks, with the teleport items of diaries, quests and scrolls (transport.json, `items`): https://oldschool.runescape.wiki/w/Teleportation_items */
+export const NET = { ...netJson, items: [...netJson.items, ...transportJson.items] } as unknown as {
   checked: string;
   fairyRings: FairyRing[];
   charter: { ports: CharterPort[]; fares: (number | null)[][] };
