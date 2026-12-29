@@ -96,7 +96,7 @@ The bundled item icons in `public/item-icons` are copies of the image URLs alrea
 
 ## Walking map
 
-The walking bits in `src/data/generated/worldRouting.json` (can you step north, can you step east) are read from the map files of the installed game by `scripts/data/build-world-routing.py`. The map belongs to Jagex. No game artwork, model, name or animation is stored. The passages in that file (stiles, gates, bridges) are rows of the transport table of [Skretzo/shortest-path](https://github.com/Skretzo/shortest-path/tree/ede6ea3ada70bd5b19c54fa6c69afe6836ed0524). Upstream repository license (retained verbatim):
+The walking bits in `src/data/generated/worldRouting.json` (can you step north, can you step east) are read from the map files of the installed game by `scripts/data/build-world-routing.py`. The map belongs to Jagex. No game artwork, model, name or animation is stored. The passages in that file (stiles, gates, bridges, ladders between cave floors, agility shortcuts with their level and time) are rows of the transport tables of [Skretzo/shortest-path](https://github.com/Skretzo/shortest-path/tree/ede6ea3ada70bd5b19c54fa6c69afe6836ed0524). Upstream repository license (retained verbatim):
 
 ```text
 BSD 2-Clause License

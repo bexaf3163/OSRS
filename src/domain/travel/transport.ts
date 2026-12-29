@@ -197,7 +197,7 @@ export function recommendedTransport(options: readonly TravelOption[]): Recommen
       ...r, interactionId: 0, state, summary, savedTiles: saved,
       ...(check ? { check } : {}),
       ...(actions.length ? { actions, text: `${r.text}. First: ${actions.join(', ')}` } : {}),
-      ...(prepare ? { prepare, text: `${name} ${tail}. ${prepare.text}`, chip: chipOf(`${cap(stopText(first!))}`) } : {}),
+      ...(prepare ? { prepare, text: `${name}${then} ${tail}. ${prepare.text}`, chip: chipOf(`${cap(stopText(first!))}`) } : {}),
       // The first stop of a preparation is where the arrow leads; the transport's own stop comes after it.
       ...(first ? { tile: first.point } : {}),
     };
