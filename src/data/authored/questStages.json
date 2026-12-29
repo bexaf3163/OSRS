@@ -64283,11 +64283,11 @@
      ],
      "notes": {
       "0": [
-       "You will need to exchange some of the tokens to obtain certain values.."
+       "You will need to exchange some of the tokens to obtain certain values."
       ],
       "2": [
        "You need to fill up every slot, the first puzzle's single slot, the second's two slots, and the last puzzle's three slots.",
-       "You will need to exchange some of the tokens to obtain certain values.."
+       "You will need to exchange some of the tokens to obtain certain values."
       ]
      }
     },
@@ -77392,7 +77392,7 @@
        }
       },
       {
-       "t": "Return to Lalli and use a onion, cabbage, potato, and pet rock on their stew. You can find the vegetables growing in the south east of Rellekka.",
+       "t": "Return to Lalli and use an onion, cabbage, potato, and pet rock on their stew. You can find the vegetables growing in the south east of Rellekka.",
        "s": "Give Lalli an onion, cabbage, potato and pet rock for his stew.",
        "k": "useOnion",
        "at": [
@@ -82895,8 +82895,8 @@
        }
       },
       {
-       "t": "Use the karambwan paste on a iron or better spear.",
-       "s": "Use the karambwan paste on a iron or better spear.",
+       "t": "Use the karambwan paste on an iron or better spear.",
+       "s": "Use the karambwan paste on an iron or better spear.",
        "k": "usePasteOnSpear",
        "hl": {
         "item": [
@@ -95638,8 +95638,8 @@
      "at": 0,
      "do": [
       {
-       "t": "Climb up the stairs to the first floor on the Falador Castle.",
-       "s": "Climb up the stairs to the first floor on the Falador Castle.",
+       "t": "Climb up the stairs to the first floor of Falador Castle.",
+       "s": "Climb up the stairs to the first floor of Falador Castle.",
        "k": "climbBottomSteps",
        "at": [
         2955,
@@ -145377,7 +145377,7 @@
      "at": 0,
      "do": [
       {
-       "t": "Talk to Larrissa outside the Lighthouse north of the Barbarian Outpost. You can get here by Fairy Ring (alp), by jumping over the basalt rocks from the Barbarian Outpost, or from the Fremennik Province.",
+       "t": "Talk to Larrissa outside the Lighthouse north of the Barbarian Outpost. You can get here by fairy ring ALP, by jumping over the basalt rocks from the Barbarian Outpost, or from the Fremennik Province.",
        "s": "Talk to Larrissa outside the Lighthouse north of Barbarian Outpost.",
        "k": "talkToLarrissa",
        "at": [
@@ -191830,7 +191830,7 @@
        }
       },
       {
-       "t": "Use a emerald on the west carved rock. If you have already, search it instead.",
+       "t": "Use an emerald on the west carved rock. If you have already, search it instead.",
        "s": "Use an emerald on the west carved rock, or search it if done.",
        "k": "useEmerald",
        "at": [
@@ -192305,7 +192305,7 @@
        }
       },
       {
-       "t": "Use a emerald on the west carved rock. If you have already, search it instead.",
+       "t": "Use an emerald on the west carved rock. If you have already, search it instead.",
        "s": "Use an emerald on the west carved rock, or search it if done.",
        "k": "useEmerald",
        "at": [
@@ -192780,7 +192780,7 @@
        }
       },
       {
-       "t": "Use a emerald on the west carved rock. If you have already, search it instead.",
+       "t": "Use an emerald on the west carved rock. If you have already, search it instead.",
        "s": "Use an emerald on the west carved rock, or search it if done.",
        "k": "useEmerald",
        "at": [
@@ -193255,7 +193255,7 @@
        }
       },
       {
-       "t": "Use a emerald on the west carved rock. If you have already, search it instead.",
+       "t": "Use an emerald on the west carved rock. If you have already, search it instead.",
        "s": "Use an emerald on the west carved rock, or search it if done.",
        "k": "useEmerald",
        "at": [
@@ -242973,8 +242973,8 @@
        ]
       },
       {
-       "t": "Use a earth rune on the old battered door.",
-       "s": "Use a earth rune on the old battered door.",
+       "t": "Use an earth rune on the old battered door.",
+       "s": "Use an earth rune on the old battered door.",
        "k": "useEarthRuneOnDoor",
        "at": [
         4210,
@@ -242993,8 +242993,8 @@
        ]
       },
       {
-       "t": "Use a air rune on the old battered door.",
-       "s": "Use a air rune on the old battered door.",
+       "t": "Use an air rune on the old battered door.",
+       "s": "Use an air rune on the old battered door.",
        "k": "useAirRuneOnDoor",
        "at": [
         4210,

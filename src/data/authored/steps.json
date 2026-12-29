@@ -2061,7 +2061,7 @@
       {
         "nameEn": "Bones",
         "amount": 25,
-        "howToGet": "For Traiborn. They drop from cows, chickens and goblins. Bank everything else first: 25 bones leave almost no room in the bag. You can hand them in in parts.",
+        "howToGet": "For Traiborn. They drop from cows, chickens and goblins. Bank everything else first: 25 bones leave almost no room in the bag. You can hand in a part at a time.",
         "wikiItemId": 526,
         "iconUrl": "https://oldschool.runescape.wiki/images/Bones.png"
       },
@@ -2238,7 +2238,7 @@
           {
             "nameEn": "Bones",
             "amount": 25,
-            "note": "can be handed in in parts"
+            "note": "can be handed in a part at a time"
           }
         ],
         "leave": [

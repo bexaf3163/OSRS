@@ -89,7 +89,7 @@ final class HudActivity
 		TargetStages.StageLine line = lines.get(cur);
 		String shown = headlineOf(GuideList.withoutDoneErrands(v, line.shown()));
 		int or = GuideList.alternativeAt(shown);
-		a.headline = or > 0 ? shown.substring(0, or) : shown;
+		a.headline = or > 0 ? shown.substring(0, or).replaceAll(",$", "") : shown;
 		String place = far(s) ? s.getDistance() : null;
 		a.status = join(stage.isPeeking() ? "Viewing an earlier line" : stageLabel(stage), place);
 		// The whole line when the headline is shorter (its recipe, the other way); otherwise the other way alone.
