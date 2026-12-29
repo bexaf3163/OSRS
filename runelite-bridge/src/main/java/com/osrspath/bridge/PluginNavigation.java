@@ -362,6 +362,7 @@ final class PluginNavigation
 		{
 			to = walk.end(at.getX(), at.getY(), at.getPlane());
 		}
+		plugin.highlights.passage(way != null && walk != null && way == walk.getBends() ? walk.passage(to, at.getX(), at.getY()) : null);
 		WorldPoint before = bend;
 		bend = to == null ? null : new WorldPoint(to[0], to[1], to[2]);
 		if (!Objects.equals(before, bend))
@@ -721,7 +722,7 @@ final class PluginNavigation
 				tiles = left;
 			}
 			// Where the arrow goes when it is not the line's own place: a way in or out, or Quest Helper's step (a ladder, a hole).
-			Portals.Portal portal = plugin.portalShown;
+			Portals.Portal portal = plugin.portalShown != null ? plugin.portalShown : plugin.highlights.passage();
 			QhVia.Via via = plugin.stageVia;
 			if (portal != null)
 			{

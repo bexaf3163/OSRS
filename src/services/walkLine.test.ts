@@ -25,9 +25,9 @@ describe('the walk line of the game', () => {
     await answerWalk({ from, to }, t as never);
     expect(t.request).toHaveBeenLastCalledWith('POST', '/walk', { to, way: '', apart: true });
     // Through a cave: the bends end at its hole (plugin 2.342.0).
-    request.mockResolvedValue({ corners: [from], cave: true });
+    request.mockResolvedValue({ corners: [from], cave: true, acts: [{ i: 0, id: 7, action: 'Enter Cave' }] });
     await answerWalk({ from, to }, t as never);
-    expect(t.request).toHaveBeenLastCalledWith('POST', '/walk', expect.objectContaining({ cave: true }));
+    expect(t.request).toHaveBeenLastCalledWith('POST', '/walk', expect.objectContaining({ cave: true, acts: [{ i: 0, id: 7, action: 'Enter Cave' }] }));
     t.request.mockClear();
     request.mockResolvedValue(null);
     await answerWalk({ from, to }, t as never);

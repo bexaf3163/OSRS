@@ -44,6 +44,23 @@ final class PluginHighlights
 		this.plugin = plugin;
 	}
 
+	/** The passage the walk comes to next (a stile, a shortcut): outlined as a ladder is. */
+	private Portals.Portal passage;
+
+	Portals.Portal passage()
+	{
+		return passage;
+	}
+
+	void passage(Portals.Portal next)
+	{
+		if (!java.util.Objects.equals(passage, next))
+		{
+			passage = next;
+			plugin.clientThread.invokeLater(this::rescan);
+		}
+	}
+
 	/** Dozens of ore veins in one hall: more than this many, and only those within reach get an outline, for the eye and the frame rate. */
 	static final int CROWD = 12;
 	static final int CROWD_REACH = 8;
@@ -165,6 +182,11 @@ final class PluginHighlights
 		return c.getName();
 	}
 
+	private boolean isWay(Portals.Portal way, TileObject o, String name, WorldPoint at)
+	{
+		return way != null && at != null && way.isObject(o.getId(), name, at.getX(), at.getY(), at.getPlane(), plugin.client.getTopLevelWorldView().isInstance());
+	}
+
 	private void track(TileObject o)
 	{
 		ActiveTarget step = plugin.target;
@@ -172,22 +194,22 @@ final class PluginHighlights
 		Set<String> navObjects = nav == null ? Collections.emptySet() : nav.getObjectNameSet();
 		List<Integer> patches = plugin.quests.run == null ? Collections.emptyList() : ActiveTarget.nonNull(plugin.quests.run.getObjects());
 		Portals.Portal portal = plugin.portalShown;
-		if (o == null || (step == null && portal == null && navObjects.isEmpty() && patches.isEmpty() && work == Clicks.NONE))
+		if (o == null || (step == null && portal == null && passage == null && navObjects.isEmpty() && patches.isEmpty() && work == Clicks.NONE))
 		{
 			return;
 		}
 		TargetStages.LineHighlight line = lineHl;
 		Set<Integer> stepIds = step == null ? Collections.emptySet() : step.getObjectIdSet();
 		Set<String> stepNames = step == null ? Collections.emptySet() : step.getObjectNameSet();
-		if (portal == null && stepIds.isEmpty() && stepNames.isEmpty() && line.objectIds.isEmpty() && line.objectNames.isEmpty() && navObjects.isEmpty() && patches.isEmpty()
+		if (portal == null && passage == null && stepIds.isEmpty() && stepNames.isEmpty() && line.objectIds.isEmpty() && line.objectNames.isEmpty() && navObjects.isEmpty() && patches.isEmpty()
 			&& work.getObjectKeys().isEmpty())
 		{
 			return;
 		}
 		String name = objectName(o);
 		WorldPoint at = o.getWorldLocation();
-		boolean byId = patches.contains(o.getId()) || stepIds.contains(o.getId()) || line.objectIds.contains(o.getId()) || (portal != null && at != null
-			&& portal.isObject(o.getId(), name, at.getX(), at.getY(), at.getPlane(), plugin.client.getTopLevelWorldView().isInstance()));
+		boolean byId = patches.contains(o.getId()) || stepIds.contains(o.getId()) || line.objectIds.contains(o.getId())
+			|| isWay(portal, o, name, at) || isWay(passage, o, name, at);
 		boolean byName = name != null && (stepNames.contains(ActiveTarget.nameKey(name)) || line.objectNames.contains(ActiveTarget.nameKey(name))
 			|| navObjects.contains(ActiveTarget.nameKey(name)) || work.getObjectKeys().contains(ActiveTarget.nameKey(name)));
 		if (byId || byName)

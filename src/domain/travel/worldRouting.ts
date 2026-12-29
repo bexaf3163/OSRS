@@ -16,6 +16,8 @@ export interface CollisionSubset {
   gated?: readonly (readonly number[])[];
   /** Agility shortcuts, one way each: [x, y, x, y, level, steps]. */
   climbs?: readonly (readonly number[])[];
+  /** The game's words for a passage and its object, "Climb-over Stile 7527", with the tiles it starts at: x, y, x, y. */
+  acts?: Readonly<Record<string, readonly number[]>>;
 }
 export interface WalkRoute {
   status: 'ESTIMATED' | 'UNKNOWN'; source: string; tiles: number | null; reason: string;
@@ -103,7 +105,7 @@ export function collisionSubset(data: CollisionSubset) {
     levels.set(agility, { out, back });
     return { out, back };
   };
-  let climbs = climbsOf(0);
+  let climbs = climbsOf(0), words: Map<number, string> | undefined;
   /** The ways out ahead of a flood, with their depth. */
   let ahead: [tile: number, depth: number][] = [];
   const comeOut = (now: number, tail: number) => {
@@ -215,6 +217,13 @@ export function collisionSubset(data: CollisionSubset) {
     isHole: (p: WorldPoint) => caves.has(index(p.x, p.y)),
     throughCave: (a: number, b: number) => caves.get(a)?.some(([tile]) => tile === b) ?? false,
     groupOf: (tile: number) => group[land[tile]],
+    /** What the player does at the passage from `a` to `b`, or to somewhere far; null for a plain step. */
+    actAt(a: WorldPoint, b?: WorldPoint): string | null {
+      const at = index(a.x, a.y, a.plane), ends = [...everyWay.get(at) ?? [], ...(climbs.out.get(at) ?? []).map(([end]) => end)];
+      if (b && !ends.includes(index(b.x, b.y, b.plane))) return null;
+      words ??= new Map(Object.entries(data.acts ?? {}).flatMap(([act, starts]) => starts.flatMap((x, i): [number, string][] => (i % 2 ? [] : [[index(x, starts[i + 1]), act]]))));
+      return words.get(at) ?? null;
+    },
     /** The doors of the guilds that hold none of these places. */
     guildDoors: (places: readonly { x: number; y: number }[]): number[] => GUILDS.filter(([left, bottom, right, top]) => (
       !places.some(p => p.x >= left && p.x <= right && p.y >= bottom && p.y <= top))).flatMap(([left, , , , ...doors]) => doors.map(y => index(left, y))).filter(tile => tile >= 0),
@@ -365,6 +374,17 @@ export function walkCorners(topology: SurfaceTopology, from: WorldPoint, to: Wor
   }
   // On a ladder's own tile the line is that tile.
   return corners.length > 1 ? corners : [walk[0], walk[0]];
+}
+
+/** A passage on a walk: the bend it starts at, the object and what the player does with it. */
+export interface Act { i: number; id: number; action: string }
+export function actsOnWalk(topology: SurfaceTopology, corners: readonly WorldPoint[], to: WorldPoint): Act[] {
+  return corners.flatMap((at, i) => {
+    // The last bend is one only when the walk goes on from the other end of it.
+    if (i + 1 === corners.length && at.plane === to.plane && near(at, to, REACH)) return [];
+    const words = /^(.*) (\d+)$/.exec(topology.actAt(at, corners[i + 1]) ?? '');
+    return words ? [{ i, id: Number(words[2]), action: words[1] }] : [];
+  });
 }
 
 /** The monsters beside a walk that the way around could not avoid; null for none. Those at its ends are no surprise, nor more of the kind at the target. */

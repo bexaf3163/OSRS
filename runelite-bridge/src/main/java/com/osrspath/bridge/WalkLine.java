@@ -1,5 +1,6 @@
 package com.osrspath.bridge;
 
+import java.util.List;
 import lombok.Data;
 import net.runelite.api.Client;
 import net.runelite.api.Skill;
@@ -28,11 +29,22 @@ class WalkLine
 	private String foes;
 	/** The steps left when the last of them is behind. */
 	private int foesLeft;
+	/** The passages on the walk: stiles, shortcuts, ladders of a cave (since 2.345.0). */
+	private List<Act> acts;
 	private transient int[][] bends;
+
+	/** The bend a passage starts at, its object and the game's words for it: "Climb-over Crumbling wall". */
+	@Data
+	static class Act
+	{
+		private int i;
+		private int id;
+		private String action;
+	}
 
 	String problem()
 	{
-		if (to == null || way == null || ActiveTarget.tooLong(foes))
+		if (to == null || way == null || ActiveTarget.tooLong(foes) || ActiveTarget.nonNull(acts).stream().anyMatch(a -> a == null || ActiveTarget.tooLong(a.action)))
 		{
 			return "invalid walk";
 		}
@@ -70,6 +82,24 @@ class WalkLine
 	{
 		int[] last = bends[bends.length - 1];
 		return leadsTo(last[0], last[1]) || last[2] != plane || Math.max(Math.abs(last[0] - x), Math.abs(last[1] - y)) > 2 ? null : last;
+	}
+
+	/** The passage the player comes to next, or stands at, with `next` as the next bend; null for none near. */
+	Portals.Portal passage(int[] next, int x, int y)
+	{
+		for (Act a : ActiveTarget.nonNull(acts))
+		{
+			if (a.i < 0 || a.i >= bends.length || bends[a.i] == null)
+			{
+				continue;
+			}
+			int[] from = bends[a.i], on = a.i + 1 < bends.length && bends[a.i + 1] != null ? bends[a.i + 1] : from;
+			if ((next == from || next == on) && Math.max(Math.abs(from[0] - x), Math.abs(from[1] - y)) <= NEAR)
+			{
+				return new Portals.Portal(from[0], from[1], from[2], on[0], on[1], on[2], a.id, a.action, "");
+			}
+		}
+		return null;
 	}
 
 	/** The level for the shortcuts, with a boost; none on a free world. */

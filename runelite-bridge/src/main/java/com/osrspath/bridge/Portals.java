@@ -60,7 +60,7 @@ final class Portals
 		{
 			int from = Navigation.layer(y);
 			int to = Navigation.layer(toY);
-			String way = from == to ? (toPlane > plane ? "Way up" : "Way down")
+			String way = from == to ? (toPlane > plane ? "Way up" : toPlane < plane ? "Way down" : "Next")
 				: from == 0 && to == 2 ? "Way down" : from == 2 && to == 0 ? "Way up" : from == 0 ? "Way in" : to == 0 ? "Way out" : "Way through";
 			return action == null || action.isEmpty() ? way : way + ": " + action;
 		}

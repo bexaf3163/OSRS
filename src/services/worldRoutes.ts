@@ -1,11 +1,11 @@
 // Shared asynchronous route service. Static topology work stays off the renderer thread.
 import type { DecisionScope } from '../domain/planning/contracts';
 import type { WorldPoint } from '../domain/player/playerState';
-import type { FoesOnWalk, WalkRoute } from '../domain/travel/worldRouting';
+import type { Act, FoesOnWalk, WalkRoute } from '../domain/travel/worldRouting';
 
 /** The walks from one place to others. */
 export interface RouteSearch { from: WorldPoint; targets: readonly WorldPoint[] }
-export interface RouteBatch { scope: DecisionScope; from: WorldPoint; targets: readonly WorldPoint[]; routes: readonly WalkRoute[]; /** The answers of the other searches asked for with it. */ more?: readonly (readonly WalkRoute[])[]; /** The bends of the walk to the first target, when asked for. */ corners?: readonly WorldPoint[] | null; /** No passage joins the two. */ apart?: boolean; /** The bends end at a hole: the way goes on through its cave. */ cave?: boolean; /** Monsters the walk cannot avoid. */ foes?: FoesOnWalk | null }
+export interface RouteBatch { scope: DecisionScope; from: WorldPoint; targets: readonly WorldPoint[]; routes: readonly WalkRoute[]; /** The answers of the other searches asked for with it. */ more?: readonly (readonly WalkRoute[])[]; /** The bends of the walk to the first target, when asked for. */ corners?: readonly WorldPoint[] | null; /** No passage joins the two. */ apart?: boolean; /** The bends end at a hole: the way goes on through its cave. */ cave?: boolean; /** The passages on it. */ acts?: readonly Act[]; /** Monsters the walk cannot avoid. */ foes?: FoesOnWalk | null }
 export interface RouteRequest { id: number; scope: DecisionScope; from: WorldPoint; targets: readonly WorldPoint[]; corners?: true; walker?: Walker; more?: readonly RouteSearch[] }
 /** The player's combat level, for the monsters that would attack. `plain` when another plugin draws the way: the shortest one, whoever stands there. `agility` opens the shortcuts. */
 export interface Walker { level?: number; plain?: boolean; agility?: number }

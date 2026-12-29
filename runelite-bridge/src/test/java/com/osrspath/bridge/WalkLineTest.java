@@ -50,6 +50,25 @@ public class WalkLineTest
 	}
 
 	@Test
+	public void thePassageOnTheWayIsNamedBeforeItAndNotAfterIt()
+	{
+		WalkLine w = new Gson().fromJson("{\"to\":{\"x\":2900,\"y\":3355,\"plane\":0},\"way\":\"2960,3355,0 2936,3355,0 2934,3355,0 2900,3355,0\","
+			+ "\"acts\":[{\"i\":1,\"id\":24222,\"action\":\"Climb-over Crumbling wall\"}]}", WalkLine.class);
+		assertNull(w.problem());
+		assertNull("far away", passage(w, 2955));
+		Portals.Portal wall = passage(w, 2940);
+		assertEquals("Next: Climb-over Crumbling wall", wall.label());
+		assertTrue(wall.isObject(24222, "Crumbling wall", 2935, 3355, 0, false));
+		assertEquals("at the wall itself", wall, passage(w, 2936));
+		assertNull("behind it", passage(w, 2933));
+	}
+
+	private static Portals.Portal passage(WalkLine w, int x)
+	{
+		return w.passage(QuestWay.next(w.getBends(), x, 3355, 0), x, 3355);
+	}
+
+	@Test
 	public void theWarningEndsBehindTheMonsters()
 	{
 		WalkLine w = new Gson().fromJson("{\"to\":{\"x\":3100,\"y\":3000,\"plane\":0},\"way\":\"3000,3000,0 3100,3000,0\",\"foes\":\"White wolf (level 25)\",\"foesLeft\":40}", WalkLine.class);

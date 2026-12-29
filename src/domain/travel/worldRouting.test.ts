@@ -4,7 +4,7 @@ import { allSteps, majorLocationsJson, processingJson, questStagesJson, skilling
 import { STAIRS_TILES_PER_FLOOR, nearestBank } from './banks';
 import { TRANSPORT } from './network';
 import { worldRoutingJson } from '../../data/worldRouting';
-import { apartOnFoot, bankTable, bankWalks, caveRooms, foesOnWalk, collisionSubset, questPlaces, walkCorners, walkingMap, walkRoutes, waysIn, type CollisionSubset } from './worldRouting';
+import { actsOnWalk, apartOnFoot, bankTable, bankWalks, caveRooms, foesOnWalk, collisionSubset, questPlaces, walkCorners, walkingMap, walkRoutes, waysIn, type CollisionSubset } from './worldRouting';
 
 const point = (x: number, y: number) => ({ x, y, plane: 0 });
 /** One region drawn from rows of text, the first row in the south. Two letters side by side are joined, a dot is blocked. */
@@ -35,7 +35,12 @@ describe('walking on the map', () => {
     const tiles = (steps: number, agility: number) => walkRoutes(map(steps), point(4, 9), [point(6, 9)], agility)[0].tiles;
     // Around the wall it is 20 steps.
     expect([tiles(8, 19), tiles(8, 20), tiles(30, 20)]).toEqual([20, 8, 20]);
-    expect(walkCorners(map(8), point(0, 9), point(11, 9), [], 20)).toEqual([point(0, 9), point(4, 9), point(6, 9), point(11, 9)]);
+    const bends = walkCorners(map(8), point(0, 9), point(11, 9), [], 20)!;
+    expect(bends).toEqual([point(0, 9), point(4, 9), point(6, 9), point(11, 9)]);
+    // The game's words for it reach the plugin, for the outline and the card.
+    const named = drawn(wall, { climbs: [[4, 9, 6, 9, 20, 8]], acts: { 'Climb-over Crumbling wall 24222': [4, 9] } });
+    walkCorners(named, point(0, 9), point(11, 9), [], 20);
+    expect(actsOnWalk(named, bends, point(11, 9))).toEqual([{ i: 1, id: 24222, action: 'Climb-over Crumbling wall' }]);
   });
   it('goes through a cave at its real length, one way, and ends the arrow at its hole', () => {
     const wall = ['x'.repeat(12), ...Array<string>(9).fill('xxxxx.xxxxxx'), 'xxxxx.xxxxxx'], tunnels = [[4, 9, 6, 9, 7]];

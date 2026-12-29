@@ -161,7 +161,7 @@ def build(SOUTH, NORTH, surface):
                 return x + dx + level * LIFT, y + dy
         return None
 
-    links, gated, climbs, table_rows = set(MORE) if surface else set(), set(), {}, len(TRANSPORTS.splitlines())
+    links, gated, climbs, acts, table_rows = set(MORE) if surface else set(), set(), {}, {}, len(TRANSPORTS.splitlines())
     # Where people stand: an upper floor without them is a roof.
     stood = [standing(*line['at']) for quest in QUESTS.values() for stage in quest['stages'] for line in stage['do'] if line.get('at')]
     for line, row in enumerate((TRANSPORTS + '\n' + SHORTCUTS).splitlines()):
@@ -178,6 +178,8 @@ def build(SOUTH, NORTH, surface):
         if level and cells[3] != FREE and not any(cells[4:8]):
             # Two steps a tick at a run. Without a time it is a jump.
             climbs[a + b] = int(level[1]), 2 * int(cells[8] or 3)
+        # The game's words for it and the object: "Climb-over Stile 7527".
+        if re.search(r' \d+$', cells[2]): acts.setdefault(cells[2], set()).add(a)
         # A cave keeps its way over the surface for players without the level of a shortcut.
         if surface or cells[3] == FREE or line < table_rows: (gated if locked and 'Elkoy' not in cells[2] else links).add(a + b)
 
@@ -219,7 +221,8 @@ def build(SOUTH, NORTH, surface):
                     regions.append(rx + level * (LIFT >> 6) << 8 | ry)
                     bits += out
     print(f'{len(regions)} regions, {len(links)} passages, {len(gated)} with a requirement, {len(climbs)} shortcuts')
-    return {'regions': regions, 'links': directed(links), 'gated': directed(gated), 'climbs': sorted(ends + cost for ends, cost in climbs.items()), 'bits': pack(bits)}
+    return {'regions': regions, 'links': directed(links), 'gated': directed(gated), 'climbs': sorted(ends + cost for ends, cost in climbs.items()),
+            'acts': {act: [n for start in sorted(starts) for n in start] for act, starts in sorted(acts.items())}, 'bits': pack(bits)}
 
 
 out = {'source': {'game': 'Map files of the installed game, two walking bits a tile', 'revision': str(revision),
