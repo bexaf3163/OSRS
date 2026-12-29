@@ -41,6 +41,9 @@ describe('walking on the map', () => {
     const named = drawn(wall, { climbs: [[4, 9, 6, 9, 20, 8]], acts: { 'Climb-over Crumbling wall 24222': [4, 9] } });
     walkCorners(named, point(0, 9), point(11, 9), [], 20);
     expect(actsOnWalk(named, bends, point(11, 9))).toEqual([{ i: 1, id: 24222, action: 'Climb-over Crumbling wall' }]);
+    // Nothing else leads there: the name tells the level that is missing.
+    const only = drawn(['xxxxx.xxxxxx'], { climbs: [[4, 0, 6, 0, 20, 8]], gated: [[4, 0, 6, 0]], acts: { 'Climb-over Crumbling wall 24222': [4, 0] } });
+    expect(actsOnWalk(only, walkCorners(only, point(0, 0), point(11, 0), [], 19)!, point(11, 0))[0].action).toBe('Climb-over Crumbling wall (20 Agility)');
   });
   it('goes through a cave at its real length, one way, and ends the arrow at its hole', () => {
     const wall = ['x'.repeat(12), ...Array<string>(9).fill('xxxxx.xxxxxx'), 'xxxxx.xxxxxx'], tunnels = [[4, 9, 6, 9, 7]];

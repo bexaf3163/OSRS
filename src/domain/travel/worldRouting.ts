@@ -92,15 +92,16 @@ export function collisionSubset(data: CollisionSubset) {
   /** The way out of each cave that begins at a tile, and the steps to it; `holes` is the same from the way out. */
   const caves = new Map<number, [tile: number, steps: number][]>(), holes = new Map<number, [tile: number, steps: number][]>();
   /** The shortcuts of an Agility level, from each end: [other end, steps]. */
-  const levels = new Map<number, { out: Map<number, [tile: number, steps: number][]>; back: Map<number, [tile: number, steps: number][]> }>();
+  type Climbs = Map<number, [tile: number, steps: number, level: number][]>;
+  const levels = new Map<number, { out: Climbs; back: Climbs }>();
   const climbsOf = (agility: number) => {
     const known = levels.get(agility);
     if (known) return known;
-    const out: typeof caves = new Map(), back: typeof caves = new Map();
+    const out: Climbs = new Map(), back: Climbs = new Map();
     for (const [ax, ay, bx, by, level, steps] of data.climbs ?? []) if (level <= agility) {
       const a = index(ax, ay), b = index(bx, by);
-      out.set(a, [...out.get(a) ?? [], [b, steps]]);
-      back.set(b, [...back.get(b) ?? [], [a, steps]]);
+      out.set(a, [...out.get(a) ?? [], [b, steps, level]]);
+      back.set(b, [...back.get(b) ?? [], [a, steps, level]]);
     }
     levels.set(agility, { out, back });
     return { out, back };
@@ -217,6 +218,12 @@ export function collisionSubset(data: CollisionSubset) {
     isHole: (p: WorldPoint) => caves.has(index(p.x, p.y)),
     throughCave: (a: number, b: number) => caves.get(a)?.some(([tile]) => tile === b) ?? false,
     groupOf: (tile: number) => group[land[tile]],
+    /** The Agility level that the passage from `a` to `b` asks for and the last search did not have. */
+    needAt(a: WorldPoint, b?: WorldPoint): number | undefined {
+      const at = index(a.x, a.y, a.plane), end = b && index(b.x, b.y, b.plane);
+      if (links.get(at)?.some((to) => to === end) || climbs.out.get(at)?.some(([to]) => to === end)) return undefined;
+      return climbsOf(99).out.get(at)?.find(([to]) => to === end)?.[2];
+    },
     /** What the player does at the passage from `a` to `b`, or to somewhere far; null for a plain step. */
     actAt(a: WorldPoint, b?: WorldPoint): string | null {
       const at = index(a.x, a.y, a.plane), ends = [...everyWay.get(at) ?? [], ...(climbs.out.get(at) ?? []).map(([end]) => end)];
@@ -382,8 +389,8 @@ export function actsOnWalk(topology: SurfaceTopology, corners: readonly WorldPoi
   return corners.flatMap((at, i) => {
     // The last bend is one only when the walk goes on from the other end of it.
     if (i + 1 === corners.length && at.plane === to.plane && near(at, to, REACH)) return [];
-    const words = /^(.*) (\d+)$/.exec(topology.actAt(at, corners[i + 1]) ?? '');
-    return words ? [{ i, id: Number(words[2]), action: words[1] }] : [];
+    const words = /^(.*) (\d+)$/.exec(topology.actAt(at, corners[i + 1]) ?? ''), need = topology.needAt(at, corners[i + 1]);
+    return words ? [{ i, id: Number(words[2]), action: `${words[1]}${need ? ` (${need} Agility)` : ''}` }] : [];
   });
 }
 
