@@ -97,6 +97,15 @@ describe('how to get there', () => {
     expect(trip({ from: at(2650, 3680) })[0]).toMatchObject({ id: 'rellekka-jatizso' });
     expect(trip({ questsDone: [] }).some((o) => /Jatizso/.test(`${o.title}${o.then}`))).toBe(false);
   });
+  it('rides on from the station where a teleport lands', () => {
+    // The Heart of Darkness: a quetzal flies from Civitas illa Fortis to The Teomat, and nobody walks 440 tiles.
+    const trip = (over: Partial<TravelInput>) => travelOptions(input({ from: at(3165, 3487), to: at(1453, 3173), members: true, questsDone: ["Twilight's Promise"], carried: bag(['Dramen staff', 1], ['Civitas illa fortis teleport', 1]), walk: (a) => (a.x === 3165 ? NO_WALK : null), ...over }))[0];
+    expect(trip({})).toMatchObject({ availability: 'ready', then: 'quetzal Civitas illa Fortis → The Teomat' });
+    expect(recommendedTransport([...travelOptions(input({ from: at(3165, 3487), to: at(1453, 3173) })).filter((o) => o.id === 'walk'), trip({})])?.summary).toContain('then quetzal');
+    expect(trip({ questsDone: [] })?.then ?? '').not.toContain('quetzal');
+    // Without real walks nothing is joined.
+    expect(trip({ walk: undefined })?.then).toBeUndefined();
+  });
 
   it('distance — in a straight line with the diagonal', () => {
     expect(dist(at(0, 0), at(3, 4))).toBe(4);

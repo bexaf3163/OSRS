@@ -108,7 +108,7 @@ export interface TravelOption {
   overheadTiles?: number;
   /** The first place to go to: the fairy ring, the port, the bank or the exchange. The "lead here" button uses it. */
   go?: Point & { label: string };
-  /** The boat after this way, when the target lies across the sea: "boat Rellekka to Jatizso". */
+  /** The second ride, from where this way lands: "boat Rellekka to Jatizso", "quetzal Civitas illa Fortis → The Teomat". */
   then?: string;
 }
 
@@ -294,15 +294,14 @@ function stopNeeds(inp: QuestsDone, name: string, c: StopCondition): Need[] {
   return quest.length || !c.note ? quest : [{ text: `${name}: ${c.note}`, ok: null }];
 }
 /** A fairy ring pair: the nearest ring to the player and the ring nearest to the target (surface rings only: a straight line says nothing underground). */
-function fairyOption(inp: TravelInput): TravelOption | null {
-  const rings = NET.fairyRings.filter((r) => !r.underground && !closed(inp, r));
+const openRings = (inp: TravelInput) => NET.fairyRings.filter((r) => !r.underground && !closed(inp, r));
+function fairyOption(inp: TravelInput, start?: string): TravelOption | null {
+  // Each walk once: the pairs are 2,500.
+  const rings = openRings(inp).map((r) => ({ ...r, plane: 0, there: leg(inp, inp.from, { ...r, plane: 0 }), on: leg(inp, { ...r, plane: 0 }, inp.to) }));
   let best: { a: FairyRing; b: FairyRing; tiles: number } | null = null;
   for (const a of rings) {
-    for (const b of rings) {
-      if (a.code === b.code) continue;
-      const tiles = leg(inp, inp.from, { ...a, plane: 0 }) + leg(inp, { ...b, plane: 0 }, inp.to);
-      if (!best || tiles < best.tiles) best = { a, b, tiles };
-    }
+    if (start && a.code !== start) continue;
+    for (const b of rings) if (a.code !== b.code && (!best || a.there + b.on < best.tiles)) best = { a, b, tiles: a.there + b.on };
   }
   if (!best) return null;
   const { a, b } = best;
@@ -341,13 +340,13 @@ const availabilityOf = (needs: readonly Need[]): Availability => (needs.some((n)
  * A members' network where any stop leads to any other: the spirit trees (Tree Gnome Village; the Stronghold tree is left from only after The Grand
  * Tree) and the quetzals of Varlamore.
  */
-function stopsOption(inp: TravelInput, net: SpiritTreeNet | undefined, id: string, what: string): TravelOption | null {
+function stopsOption(inp: TravelInput, net: SpiritTreeNet | undefined, id: string, what: string, start?: string): TravelOption | null {
   if (!net || inp.members === false) return null;
   const overhead = Math.round(net.overheadSeconds * TILES_PER_SECOND);
   let best: { a: NetNode; b: NetNode; tiles: number } | null = null;
   for (const a of net.trees) {
     for (const b of net.trees) {
-      if (a.id === b.id || a.arriveOnly) continue;
+      if (a.id === b.id || a.arriveOnly || (start && a.id !== start)) continue;
       const tiles = nodeTiles(inp, inp.from, a, a) + nodeTiles(inp, b, inp.to, b);
       if (!best || tiles < best.tiles) best = { a, b, tiles };
     }
@@ -371,7 +370,7 @@ function stopsOption(inp: TravelInput, net: SpiritTreeNet | undefined, id: strin
 }
 
 /** Gnome gliders (members, The Grand Tree): the hub flies everywhere, every other station to the hub; two outer stations are two flights. */
-function gliderOption(inp: TravelInput): TravelOption | null {
+function gliderOption(inp: TravelInput, start?: string): TravelOption | null {
   const net = TRANSPORT.gliders;
   if (!net || inp.members === false) return null;
   const hub = net.stations.find((s) => s.id === net.hub);
@@ -379,7 +378,7 @@ function gliderOption(inp: TravelInput): TravelOption | null {
   const perFlight = Math.round(net.overheadSeconds * TILES_PER_SECOND);
   let best: { a: NetNode; b: NetNode; tiles: number; flights: number } | null = null;
   for (const a of net.stations) {
-    if (a.arriveOnly) continue;
+    if (a.arriveOnly || (start && a.id !== start)) continue;
     for (const b of net.stations) {
       if (a.id === b.id) continue;
       const flights = a.id === hub.id || b.id === hub.id ? 1 : 2;
@@ -745,17 +744,43 @@ function itemTeleportOptions(inp: TravelInput, direct: number): TravelOption[] {
 }
 
 /** The possible ways to get there: the available ones first, within them by tiles on foot. The useless ones (not shorter on foot) are not shown. */
-/** A pier farther away than this is worth a ride of its own. */
+/** A pier or a station farther away than this is worth a ride of its own. */
 const FAR_PIER = 150;
-/** The best boat of a trip across the sea, after each way that is quicker to its pier than running there. Only with real walks: on straight lines every island looks near. */
-function toThePier(inp: TravelInput, boats: readonly TravelOption[]): TravelOption[] {
-  const [boat] = !inp.walk ? [] : boats.filter((o) => o.availability !== 'locked' && o.legs[2].tiles < NO_WALK).sort((a, b) => a.legs[2].tiles - b.legs[2].tiles || a.legs[0].tiles - b.legs[0].tiles);
-  if (!boat?.go || boat.legs[0].tiles < FAR_PIER) return [];
-  const [walk, ...rest] = boat.legs, then = `${boat.title[0].toLowerCase()}${boat.title.slice(1).replace(':', '')}`;
-  return travelOptions({ ...inp, to: boat.go, onDecision: undefined }, true).filter((o) => o.id !== 'walk' && o.availability !== 'locked' && effectiveTiles(o) + MIN_SAVING_TILES <= walk.tiles).map((o) => ({
-    ...o, then, legs: [...o.legs, ...rest], walkTiles: o.walkTiles + rest[1].tiles,
-    needs: [...o.needs, ...boat.needs], ...(boat.availability === 'maybe' ? { availability: 'maybe' as const } : {}),
-  }));
+/** A ride after each way that is quicker to its start than running there. */
+function afterAWay(inp: TravelInput, ride: TravelOption | null | undefined): TravelOption[] {
+  if (!ride?.go || ride.availability === 'locked' || ride.legs[0].tiles < FAR_PIER) return [];
+  const [walk, ...rest] = ride.legs, then = `${ride.title[0].toLowerCase()}${ride.title.slice(1).replace(':', '')}`;
+  return travelOptions({ ...inp, to: ride.go, onDecision: undefined }, true)
+    .filter((o) => o.id !== 'walk' && o.id !== ride.id && o.availability !== 'locked' && effectiveTiles(o) + MIN_SAVING_TILES <= walk.tiles).map((o) => ({
+      ...o, then, legs: [...o.legs, ...rest], walkTiles: o.walkTiles + rest[1].tiles, overheadTiles: (o.overheadTiles ?? 0) + (ride.overheadTiles ?? 0),
+      needs: [...o.needs, ...ride.needs], ...(ride.availability === 'maybe' ? { availability: 'maybe' as const } : {}),
+    }));
+}
+/** The best boat of a trip across the sea. */
+const bestBoat = (boats: readonly TravelOption[]): TravelOption | undefined => boats.filter((o) => o.availability !== 'locked' && o.legs[2].tiles < NO_WALK)
+  .sort((a, b) => a.legs[2].tiles - b.legs[2].tiles || a.legs[0].tiles - b.legs[0].tiles)[0];
+
+/** A teleport to buy or to fetch is worth it when its station is this much nearer. */
+const FETCH_TILES = 200;
+/** Each network from the station nearest to where a teleport lands: Civitas illa Fortis, then the quetzal there. */
+function stationRides(inp: TravelInput): (TravelOption | null)[] {
+  if (inp.members === false) return [];
+  const mine = (it: TeleportItem) => it.traded || Boolean(inp.carried && count(inp.carried, it.names) > 0);
+  const lands = [
+    ...readyTeleports(inp).map(({ dest }) => ({ dest, more: 0 })),
+    ...[...TELEPORTS.filter((t) => t.kind === 'spell' && !closed(inp, { quest: t.quest })).map((t) => t.dest), ...NET.items.filter(mine).flatMap((it) => it.dests.filter((d) => !closed(inp, d)))]
+      .map((dest) => ({ dest, more: FETCH_TILES })),
+  ];
+  const nearest = (stops: readonly (Point & { id: string })[]) => stops.map((stop) => ({ id: stop.id, tiles: Math.min(...lands.map(({ dest, more }) => dist(dest, stop) + more)) }))
+    .sort((a, b) => a.tiles - b.tiles)[0]?.id;
+  const open = (nodes: readonly NetNode[] = []) => nodes.filter((n) => !n.arriveOnly && !closed(inp, { quest: n.departQuest ?? n.quest }));
+  const { spiritTrees, gliders } = TRANSPORT;
+  return [
+    inp.fairyRings === false ? null : fairyOption(inp, nearest(openRings(inp).map((r) => ({ id: r.code, x: r.x, y: r.y, plane: 0 })))),
+    stopsOption(inp, spiritTrees, 'spirit-tree', 'Spirit tree', nearest(open(spiritTrees?.trees))),
+    stopsOption(inp, NET.quetzals, 'quetzal', 'Quetzal', nearest(open(NET.quetzals?.trees))),
+    gliderOption(inp, nearest(open(gliders?.stations))),
+  ];
 }
 
 /** `pier`: only the way to a pier is asked for, so no boat. */
@@ -907,7 +932,8 @@ export function travelOptions(inp: TravelInput, pier = false): TravelOption[] {
     }));
     if (prepared) out.push(prepared);
   }
-  out.push(...toThePier(inp, boats));
+  // Only with real walks: on straight lines every island looks near.
+  if (inp.walk && !pier) out.push(...[bestBoat(boats), ...stationRides(inp)].flatMap((ride) => afterAWay(inp, ride)));
 
   // Fairy rings and charter ships (members), and the tablets that may have to be fetched first.
   // On a known free-to-play account the members-only ways are left out: they are noise there, not "not yet".

@@ -25,11 +25,11 @@ self.addEventListener('message', async (event: MessageEvent<RouteRequest>) => {
     }
     const key = JSON.stringify([from, targets]);
     let routes = cache.get(key);
-    if (!routes) {
-      routes = placeRoutes(await topology, from, targets);
-      if (cache.size >= 8) cache.delete(cache.keys().next().value!);
-      cache.set(key, routes);
-    }
+    if (routes) cache.delete(key);
+    else routes = placeRoutes(await topology, from, targets);
+    // One question for travel advice asks up to 7 times, and only the player's own place changes.
+    if (cache.size >= 32) cache.delete(cache.keys().next().value!);
+    cache.set(key, routes);
     self.postMessage({ id, result: { scope, from, targets, routes } satisfies RouteBatch });
   } catch { self.postMessage({ id, result: null }); }
 });
