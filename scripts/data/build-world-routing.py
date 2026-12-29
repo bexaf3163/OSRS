@@ -5,22 +5,27 @@ north, can you step east. No picture, name or model of the game is stored. The f
 bridges, the Shantay Pass) are the rows without a requirement in the transport table of Shortest Path
 (Skretzo/shortest-path, BSD 2-Clause, the commit of build-portals.ts). Rows with one are kept apart as `gated`,
 and so are the agility shortcuts above ground. A cave keeps its way over the surface for players without the level.
-Run after a game update: npm run build-world-routing -- --transports <transports.tsv> --shortcuts <agility_shortcuts.tsv>
+Run after a game update, with a network: npm run build-world-routing
 """
-import argparse
 import base64
 import json
 import re
 import zlib
 from collections import Counter
 from pathlib import Path
+from urllib.request import urlopen
 from game_map import OBJECTS, UNDERLAY, blocked_ground, maps, objects, raw, revision, split
 
 ROOT = Path(__file__).resolve().parents[2]
-parser = argparse.ArgumentParser()
-parser.add_argument('--transports', type=Path, required=True)
-parser.add_argument('--shortcuts', type=Path, required=True)
-args = parser.parse_args()
+COMMIT = re.search(r"COMMIT = '(\w+)'", (ROOT / 'scripts/data/build-portals.ts').read_text(encoding='utf-8'))[1]
+
+
+def table(name):
+    url = f'https://raw.githubusercontent.com/Skretzo/shortest-path/{COMMIT}/src/main/resources/transports/{name}.tsv'
+    with urlopen(url, timeout=30) as answer: return answer.read().decode('utf-8')
+
+
+TRANSPORTS, SHORTCUTS = table('transports'), table('agility_shortcuts')
 
 # Regions 16 to 61 from west to east; the surface from 32 to 65 from south to north, caves and separate areas up to 199.
 WEST, EAST = 16, 62
@@ -140,8 +145,7 @@ def build(SOUTH, NORTH, surface):
 
 
     links, gated = set(MORE) if surface else set(), set()
-    tables = [args.transports] + ([args.shortcuts] if surface else [])
-    for row in '\n'.join(table.read_text(encoding='utf-8') for table in tables).splitlines():
+    for row in (TRANSPORTS + '\n' + SHORTCUTS if surface else TRANSPORTS).splitlines():
         cells = [c.strip() for c in row.split('\t')] + [''] * 8
         ends = [re.fullmatch(r'(\d+) (\d+) 0', c) for c in cells[:2]]
         if row.startswith('#') or not all(ends): continue

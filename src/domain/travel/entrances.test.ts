@@ -38,3 +38,11 @@ it('a trip starts in a cave whose way out is known, and never inside the right c
   expect([mine, at(3222, 3218), at(1650, 4820), at(1000, 9400)].map(hasWayOut)).toEqual([true, true, false, false]);
   expect([inOneCave(mine, shop), inOneCave(mine, sewers), inOneCave(mine, at(3061, 3376))]).toEqual([true, false, false]);
 });
+
+it('a cave no table leads to starts where its quest sent you last', () => {
+  // Perilous Moons: the antechamber behind Cam Torum. Rum Deal: Pirate Pete takes you to Braindeath Island.
+  expect(surfaceOf(at(1433, 9632))).toMatchObject({ x: 1436, y: 3129, known: true });
+  expect(surfaceOf(at(2145, 5108))).toMatchObject({ x: 3680, y: 3537, known: true });
+  // Rag and Bone Man III: the dream after another dream.
+  expect(hasWayOut(at(3179, 5727))).toBe(false);
+});

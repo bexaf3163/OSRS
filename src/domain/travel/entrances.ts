@@ -1,5 +1,5 @@
 // The surface tile above every cave and separate area: where its way in starts. The world map draws both thousands of tiles away.
-import { portalsJson } from '../../data';
+import { portalsJson, questStagesJson } from '../../data';
 import type { WorldPoint } from '../player/playerState';
 import { isInstancedPoint, isOverworld } from './instances';
 import { AREA_REACH, DUNGEON_REACH, fromRow, layerOf, squareOf, type Portal, type PortalRow } from './portals';
@@ -17,6 +17,30 @@ const WALKED = new Map(Object.entries((portalsJson as unknown as { waysIn: Recor
   return squares.flatMap((square, i): [number, Surface][] => (i % 2 ? [] : [[square, { x, y, inside: squares[i + 1], known: true }]]));
 }));
 
+/**
+ * Regions no table leads to (Lunar Isle's dream, Braindeath Island): the last known place a quest names before its
+ * first line there, as the plugin's arrow does (Portals.entrance).
+ */
+let led: Map<number, Surface> | undefined;
+const regionOf = (p: { x: number; y: number }): number => (p.x >> 6) * 1024 + (p.y >> 6);
+function ledBy(p: { x: number; y: number }): Surface | undefined {
+  if (!led) {
+    led = new Map();
+    for (const { stages } of Object.values(questStagesJson.quests as unknown as Record<string, { stages: { do: { at?: number[] }[] }[] }>)) {
+      let last: Surface | null = null;
+      for (const { at } of stages.flatMap(stage => stage.do)) {
+        if (!at) continue;
+        const spot = { x: at[0], y: at[1] }, here = surfaceOf(spot);
+        if (isInstancedPoint(spot)) last = null;
+        else if (here.known) last = here;
+        else if (last) led.set(regionOf(spot), last);
+      }
+    }
+    surfaces.clear();
+  }
+  return led.get(regionOf(p));
+}
+
 /** Where the way down to a cave or a separate area starts above ground, and the tiles from its end to the point. The Motherlode Mine starts in a cave itself. */
 export function surfaceOf(p: { x: number; y: number }, nested = true): Surface {
   const layer = layerOf(p.y);
@@ -29,7 +53,7 @@ export function surfaceOf(p: { x: number; y: number }, nested = true): Surface {
     .sort((a, b) => tilesTo(a, p) - tilesTo(b, p))[0];
   const way = nearest((w) => !layerOf(w.y)) ?? (nested ? nearest((w) => layerOf(w.y) !== layer) : undefined);
   // Without a known way a cave is taken to lie under the same place.
-  const up = way ? surfaceOf(way, false) : { x: p.x, y: layer === 2 ? p.y - 6400 : p.y, inside: 0, known: false };
+  const up = way ? surfaceOf(way, false) : ledBy(p) ?? { x: p.x, y: layer === 2 ? p.y - 6400 : p.y, inside: 0, known: false };
   const out = { ...up, inside: up.inside + (way ? tilesTo(way, p) : 0) };
   surfaces.set(key, out);
   return out;
