@@ -242,7 +242,8 @@ export function walkRoutes(topology: SurfaceTopology, from: WorldPoint, targets:
     const place = surfaceTile(target);
     if (!topology.covers(place)) return null;
     const { gap, ring } = around(topology, place) ?? { gap: 0, ring: [] }, joined = ring.filter(tile => lands.has(topology.land[tile]));
-    const locked = joined.length ? [] : ring.filter(tile => groups.has(topology.groupOf(tile)));
+    // A place that is too far in a straight line needs no search.
+    const locked = joined.length || !near(place, start, LOCKED_WALK) ? [] : ring.filter(tile => groups.has(topology.groupOf(tile)));
     return { gap, ring: joined.length ? joined : locked, locked: locked.length > 0, apart: !joined.length };
   });
   const tiles = new Map<number, number>(), doors = topology.guildDoors([start, ...targets]);
@@ -310,7 +311,7 @@ export function walkCorners(topology: SurfaceTopology, from: WorldPoint, to: Wor
     return tiles.reverse();
   };
   let tiles = search(doors), over: typeof topology.everyWay | undefined;
-  if (!tiles) tiles = search(doors, over = topology.everyWay);
+  if (!tiles && near(from, to, LOCKED_WALK)) tiles = search(doors, over = topology.everyWay);
   if (!tiles || (over && tiles.length > LOCKED_WALK)) return null;
   const noticed = new Set(foes.filter(foe => !near(foe, from, AT_THE_END) && !near(foe, to, AT_THE_END)).flatMap(foe => {
     const out: number[] = [];
